@@ -299,6 +299,8 @@ config.addChangeListener(new ConfigChangeListener() {
 
 ![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
 
+上图简要描述了Apollo的总体设计
+
 * 基于Eureka和Spring Cloud Netflix提供服务注册和发现
 * Config Service和Admin Service会向meta server注册服务，并保持心跳
 * Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port），在Portal侧做load balance、错误重试
