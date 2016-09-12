@@ -71,21 +71,21 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 **Cluster Precedence**（集群顺序）
 
-1. 如果apollo.cluster和idc同时指定：
-    * 我们会首先尝试从apollo.cluster指定的集群加载配置
-    * 如果没找到任何配置，会尝试从idc指定的集群加载配置
-    * 如果还是没找到，会从默认的集群（default）加载
+1. 如果`apollo.cluster`和`idc`同时指定：
+    * 我们会首先尝试从`apollo.cluster`指定的集群加载配置
+    * 如果没找到任何配置，会尝试从`idc`指定的集群加载配置
+    * 如果还是没找到，会从默认的集群（`default`）加载
 
-2. 如果只指定了apollo.cluster：
-    * 我们会首先尝试从apollo.cluster指定的集群加载配置
-    * 如果没找到，会从默认的集群（default）加载
+2. 如果只指定了`apollo.cluster`：
+    * 我们会首先尝试从`apollo.cluster`指定的集群加载配置
+    * 如果没找到，会从默认的集群（`default`）加载
 
-3. 如果只指定了idc：
-    * 我们会首先尝试从idc指定的集群加载配置
-    * 如果没找到，会从默认的集群（default）加载
+3. 如果只指定了`idc`：
+    * 我们会首先尝试从`idc`指定的集群加载配置
+    * 如果没找到，会从默认的集群（`default`）加载
 
-4. 如果apollo.cluster和idc都没有指定：
-    * 我们会从默认的集群（default）加载配置
+4. 如果`apollo.cluster`和`idc`都没有指定：
+    * 我们会从默认的集群（`default`）加载配置
 
 #二、Maven Dependency
 ```
