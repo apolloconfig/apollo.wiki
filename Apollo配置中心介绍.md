@@ -222,11 +222,30 @@ Namespace创建完，需要选择在哪些环境和集群下使用
 
 对自定义namespace的配置获取，稍有不同，需要程序传入namespace的名字。更多客户端使用说明请参见XXX。
 
-<script src="https://gist.github.com/nobodyiam/32e77d92849c13d035943e249c82ddcf.js"></script>
+```
+Config config = ConfigService.getConfig("FX.Hermes.Producer");
+Integer defaultSenderBatchSize = 200;
+Integer senderBatchSize = config.getIntProperty("sender.batchsize", defaultSenderBatchSize);
+```
 
 ### 4.3.6 客户端监听Namespace配置变化
 
-<script src="https://gist.github.com/nobodyiam/06bd94f5d253525ca9d3b37189229271.js"></script>
+```
+Config config = ConfigService.getConfig("FX.Hermes.Producer");
+config.addChangeListener(new ConfigChangeListener() {
+  @Override
+  public void onChange(ConfigChangeEvent changeEvent) {
+    System.out.println("Changes for namespace " + changeEvent.getNamespace());
+    for (String key : changeEvent.changedKeys()) {
+      ConfigChange change = changeEvent.getChange(key);
+      System.out.println(String.format(
+        "Found change - key: %s, oldValue: %s, newValue: %s, changeType: %s",
+        change.getPropertyName(), change.getOldValue(),
+        change.getNewValue(), change.getChangeType()));
+     }
+  }
+});
+```
 
 ## 4.4 配置获取规则
 
