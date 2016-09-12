@@ -65,8 +65,8 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     * 注意key为全大写
 
 2. 通过配置文件
-    * 数据中心信息默认从`/opt/settings/server.properties`（Mac/Linux）或`C:\opt\settings\server.properties`（Windows）读取
-    * 在这个文件中，可以设置数据中心，如`idc=xxx`
+    * 首先确保`/opt/settings/server.properties`（Mac/Linux）或`C:\opt\settings\server.properties`（Windows）在目标机器上存在
+    * 在这个文件中，可以设置数据中心集群，如`idc=xxx`
     * 注意key为全大写
 
 **Cluster Precedence**（集群顺序）
