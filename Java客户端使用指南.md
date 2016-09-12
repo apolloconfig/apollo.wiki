@@ -95,3 +95,102 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
         <version>0.1.1</version>
     </dependency>
 ```
+
+#三、客户端用法
+
+##3.1 获取默认namespace的配置（application）
+```
+Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
+String someKey = "someKeyFromDefaultNamespace";
+String someDefaultValue = "someDefaultValueForTheKey";
+String value = config.getProperty(someKey, someDefaultValue);
+```
+通过上述的_**config.getProperty**_可以获取到someKey对应的实时最新的配置值。
+
+另外，配置值从内存中获取，所以不需要应用自己做缓存。
+
+##3.2 监听配置变化事件
+
+监听配置变化事件只在应用真的关心配置变化，需要在配置变化时得到通知时使用，比如：数据库连接串变化后需要重建连接等。
+
+如果只是希望每次都取到最新的配置的话，只需要按照上面的例子，调用_**config.getProperty**_即可。
+```
+Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
+config.addChangeListener(new ConfigChangeListener() {
+    @Override
+    public void onChange(ConfigChangeEvent changeEvent) {
+        System.out.println("Changes for namespace " + changeEvent.getNamespace());
+        for (String key : changeEvent.changedKeys()) {
+            ConfigChange change = changeEvent.getChange(key);
+            System.out.println(String.format("Found change - key: %s, oldValue: %s, newValue: %s, changeType: %s", change.getPropertyName(), change.getOldValue(), change.getNewValue(), change.getChangeType()));
+        }
+    }
+});
+```
+
+##3.3 获取公共Namespace的配置
+```
+String somePublicNamespace = "CAT";
+Config config = ConfigService.getConfig(somePublicNamespace); //config instance is singleton for each namespace and is never null
+String someKey = "someKeyFromPublicNamespace";
+String someDefaultValue = "someDefaultValueForTheKey";
+String value = config.getProperty(someKey, someDefaultValue);
+```
+
+#四、客户端设计
+![client-architecture](https://github.com/ctripcorp/apollo/raw/master/doc/images/client-architecture.png)
+
+上图简要描述了Apollo客户端的实现原理：
+
+1. 客户端会定时从Apollo配置中心服务端拉取应用的最新配置，并保存在内存中
+2. 客户端还和服务端保持了一个长连接，从而能第一时间获得配置更新的推送。（通过Http Long Polling实现）
+3. 客户端会把从服务端获取到的配置在本地文件系统缓存一份
+    * 在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置
+4. 应用程序可以从Apollo客户端获取最新的配置、订阅配置更新通知
+
+#五、本地开发模式
+
+Apollo客户端还支持本地开发模式，这个主要用于当开发环境无法连接Apollo服务器的时候，比如在邮轮、飞机上做相关功能开发。
+
+在本地开发模式下，Apollo只会从本地文件读取配置信息，不会从Apollo服务器读取配置。
+
+可以通过下面的步骤开启Apollo本地开发模式。
+
+##5.1 修改环境
+修改/opt/settings/server.properties（Mac/Linux）或C:\opt\settings\server.properties（Windows）文件，设置env为Local：
+```
+env=Local
+```
+
+##准备本地配置文件
+在本地开发模式下，Apollo客户端会从本地读取文件，所以我们需要事先准备好配置文件。
+
+###5.2.1 本地配置目录
+本地配置目录位于：
+**Mac/Linux**: /opt/data/{appId}/config-cache
+**Windows**: C:\opt\data\{appId}\config-cache
+
+appId就是应用的appId，如100004458。
+
+请确保该目录存在，且应用程序对该目录有读权限。
+
+**【小技巧】**推荐的方式是先在普通模式下使用Apollo，这样Apollo会自动创建该目录并在目录下生成配置文件。
+
+###5.2.2 本地配置文件
+本地配置文件需要按照一定的文件名格式放置于本地配置目录下，文件名格式如下：
+
+**_{appId}+{cluster}+{namespace}.properties_**
+
+    * appId就是应用自己的appId，如100004458
+    * cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
+    * namespace就是应用使用配置namespace，一般是application
+![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
+
+文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
+```
+request.timeout=2000
+batch=2000
+```
+
+###5.3 修改配置
+在本地开发模式下，Apollo不会实时监测文件内容是否有变化，所以如果修改了配置，需要重启应用生效。
