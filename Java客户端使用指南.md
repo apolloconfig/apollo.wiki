@@ -167,8 +167,8 @@ env=Local
 
 ###5.2.1 本地配置目录
 本地配置目录位于：
-* **Mac/Linux**: /opt/data/{appId}/config-cache
-* **Windows**: C:\opt\data\{appId}\config-cache
+* **Mac/Linux**: /opt/data/_{appId}_/config-cache
+* **Windows**: C:\opt\data\_{appId}_\config-cache
 
 appId就是应用的appId，如100004458。
 
