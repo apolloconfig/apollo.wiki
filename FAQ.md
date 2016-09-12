@@ -18,4 +18,17 @@ Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/
 ##6. 我有多个应用需要使用同一份配置，Apollo是否能支持？
 Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)中的[多个AppId使用同一份配置](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E5%9B%9B%E5%A4%9A%E4%B8%AAappid%E4%BD%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%BB%BD%E9%85%8D%E7%BD%AE)
 
-##7. Apollo和Spring Cloud Config相比有啥优势？
+##7. Apollo和Spring Cloud Config相比有啥优势和劣势？
+
+Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然的把配置的修改、权限、版本等问题隔离在外。通过这个设计使得Spring Cloud Config整体很简单，不过也带来了一些不便之处。下面尝试做一个简单的小结：
+
+| 功能点           | Apollo                                     | Spring Cloud Config                             | 备注                                                                       |
+|------------------|--------------------------------------------|-------------------------------------------------|----------------------------------------------------------------------------|
+| 配置界面         | 一个界面管理不同环境、不同集群配置         | 无，需要通过git操作                             |                                                                            |
+| 配置生效时间     | 实时                                       | 重启生效                                        | Spring Cloud Config需要通过Git webhook，加上额外的消息队列才能支持实时生效 |
+| 版本管理         | 界面上直接提供发布历史和回滚按钮           | 无，需要通过git操作                             |                                                                            |
+| 灰度发布         | 支持（开发中）                             | 不支持                                          |                                                                            |
+| 授权、审核、审计 | 界面上直接支持，而且支持修改、发布权限分离 | 需要通过git仓库设置，且不支持修改、发布权限分离 |                                                                            |
+| 实例配置监控     | 可以方便的看到当前哪些应用的使用哪些配置   | 不支持                                          |                                                                            |
+| 客户端支持       | 支持所有Java应用，提供API支持其它语言应用  | 支持Spring应用，提供annotation获取配置          | 对于Spring应用，使用Spring Cloud Config的客户端更方便                      |
+
