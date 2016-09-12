@@ -49,7 +49,7 @@ Apollo（阿波罗）是携程框架部门研发的配置管理平台，能够�
   * 分布式部署指南（敬请期待）
 
 #FAQ
-  * [常见问题](https://github.com/ctripcorp/apollo/wiki/FAQ)
+  * [常见问题回答](https://github.com/ctripcorp/apollo/wiki/FAQ)
 
 #Contribution
   * Source Code: https://github.com/ctripcorp/apollo
