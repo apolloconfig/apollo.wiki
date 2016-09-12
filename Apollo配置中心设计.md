@@ -1,1 +1,106 @@
-TBD
+#一、总体设计
+##1.1 基础模型
+![basic-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/basic-architecture.png)
+
+##1.2 架构模块
+![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
+
+##1.3 各模块概要介绍
+###1.3.1 Config Service
+
+* 提供配置获取接口
+* 提供配置更新推送接口（基于Http long polling）
+    * 服务端使用[http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/context/request/async/DeferredResult.html](Spring DeferredResult)实现异步化，从而大大增加长连接数量
+* 接口服务对象为Apollo客户端
+
+###1.3.2 Admin Service
+
+* 提供配置管理接口
+* 提供配置修改、发布等接口
+* 接口服务对象为Portal
+
+###1.3.3 Meta Server
+
+* 基于[Eureka](https://github.com/Netflix/eureka)和[Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)提供服务注册和发现
+* Config Service和Admin Service会向meta server注册服务，并保持心跳
+* Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port）
+* Client通过域名访问Meta Server获取Config Service服务列表（IP+Port）
+
+###1.3.4 Portal
+
+* 提供Web界面供用户管理配置
+* 通过Meta Server获取Admin Service服务列表（IP+Port），通过IP+Port访问服务
+* 在Portal侧做load balance、错误重试
+
+###1.3.5 Client
+
+* Apollo提供的客户端程序，为应用提供配置获取、实时更新等功能
+* 通过Meta Server获取Config Service服务列表（IP+Port），通过IP+Port访问服务
+* 在Client侧做load balance、错误重试
+
+##1.4 E-R Diagram
+###1.4.1 主体E-R Diagram
+![apollo-erd](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-erd.png)
+
+* **App**
+    * App信息
+* **AppNamespace**
+    * App下Namespace的元信息
+* **Cluster**
+    * 集群信息
+* **Namespace**
+    * 集群下的namespace
+* **Item**
+    * Namespace的配置，每个Item是一个key, value组合
+* **Release**
+    * Namespace发布的配置，每个发布包含发布时该Namespace的所有配置
+* **Commit**
+    * Namespace下的配置更改记录
+* **Audit**
+    * 审计信息，记录用户在何时使用何种方式操作了哪个实体。
+
+###1.4.2 权限相关E-R Diagram
+![apollo-erd-role-permission](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-erd-role-permission.png)
+
+* **User**
+    * Apollo portal用户
+* **UserRole**
+    * 用户和角色的关系
+* **Role**
+    * 角色
+* **RolePermission**
+    * 角色和权限的关系
+* **Permission**
+    * 权限
+    * 对应到具体的实体资源和操作，如修改NamespaceA的配置，发布NamespaceB的配置等。
+* **Consumer**
+    * 第三方应用
+* **ConsumerToken**
+    * 发给第三方应用的token
+* **ConsumerRole**
+    * 第三方应用和角色的关系
+* **ConsumerAudit**
+    * 第三方应用访问审计
+
+#二、客户端设计
+![client-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/client-architecture.png)
+
+上图简要描述了Apollo客户端的实现原理：
+
+1. 客户端会定时从Apollo配置中心服务端拉取应用的最新配置，并保存在内存中
+2. 客户端还和服务端保持了一个长连接，从而能第一时间获得配置更新的推送。（通过Http Long Polling实现）
+3. 客户端会把从服务端获取到的配置在本地文件系统缓存一份
+	* 在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置
+4. 应用程序可以从Apollo客户端获取最新的配置、订阅配置更新通知
+
+#三、可用性考虑
+
+| 场景                   | 影响                                 | 降级                                  | 原因                                                                                    |
+|------------------------|--------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------|
+| 某台config service下线 | 无影响                               |                                       | Config service无状态，客户端重连其它config service                                      |
+| 所有config service下线 | 客户端无法读取最新配置，Portal无影响 | 客户端重启时,可以读取本地缓存配置文件 |                                                                                         |
+| 某台admin service下线  | 无影响                               |                                       | Admin service无状态，Portal重连其它admin service                                        |
+| 所有admin service下线  | 客户端无影响，portal无法更新配置     |                                       |                                                                                         |
+| 某台portal下线         | 无影响                               |                                       | Portal域名通过slb绑定多台服务器，重试后指向可用的服务器                                 |
+| 全部portal下线         | 客户端无影响，portal无法更新配置     |                                       |                                                                                         |
+| 某个数据中心下线       | 无影响                               |                                       | 多数据中心部署，数据完全同步，Meta Server/Portal域名通过slb自动切换到其它存活的数据中心 |
