@@ -98,7 +98,11 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 配置发布后，就能在客户端获取到了，以Java为例，获取配置的示例代码如下。更多客户端使用说明请参见XXX。
 
-<script src="https://gist.github.com/nobodyiam/3d6753b3839bee3c32bd0373c037b2cc.js"></script>
+```
+Config config = ConfigService.getAppConfig();
+Integer defaultRequestTimeout = 200;
+Integer requestTimeout = config.getIntProperty("requestTimeout", defaultRequestTimeout);
+```
 
 ## 3.5 客户端监听配置变化
 
@@ -106,7 +110,21 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 不过在某些场景下，应用还需要在配置变化时获得通知，比如数据库连接的切换等，所以Apollo还提供了监听配置变化的功能，Java示例如下：
 
-<script src="https://gist.github.com/nobodyiam/723aa16ea33f552f794806c5f62648b5.js"></script>
+```
+Config config = ConfigService.getAppConfig();
+config.addChangeListener(new ConfigChangeListener() {
+  @Override
+  public void onChange(ConfigChangeEvent changeEvent) {
+    for (String key : changeEvent.changedKeys()) {
+      ConfigChange change = changeEvent.getChange(key);
+      System.out.println(String.format(
+        "Found change - key: %s, oldValue: %s, newValue: %s, changeType: %s",
+        change.getPropertyName(), change.getOldValue(),
+        change.getNewValue(), change.getChangeType()));
+     }
+  }
+});
+```
 
 # 4、Apollo in depth
 
