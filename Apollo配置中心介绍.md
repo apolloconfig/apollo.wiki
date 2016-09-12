@@ -1,4 +1,3 @@
-
 # 1、What is Apollo
 
 ## 1.1 Apollo简介
@@ -84,7 +83,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 ## 3.2 添加/修改配置项
 
-用户可以通过配置中心界面方便的添加/修改配置项，更多使用说明请参见XXX
+用户可以通过配置中心界面方便的添加/修改配置项，更多使用说明请参见[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
 ![edit-item-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/edit-item-entry.png)
 ![edit-item](https://github.com/ctripcorp/apollo/blob/master/doc/images/edit-item.png)
 
@@ -96,7 +95,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 ## 3.4 客户端获取配置
 
-配置发布后，就能在客户端获取到了，以Java为例，获取配置的示例代码如下。更多客户端使用说明请参见XXX。
+配置发布后，就能在客户端获取到了，以Java为例，获取配置的示例代码如下。更多客户端使用说明请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 ```
 Config config = ConfigService.getAppConfig();
@@ -138,16 +137,16 @@ config.addChangeListener(new ConfigChangeListener() {
 
 1. **application (应用)**
 	* 使用配置的应用，每个应用管理自己应用所用到的所有配置。
-	* 应用需要有唯一标识 - appId，appId通过app.properties指定，具体信息请参见XXX。
+	* 应用需要有唯一标识 - appId，appId通过app.properties指定，具体信息请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 2. **environment (环境)**
 	* 配置对应的环境，同一个配置在不同的环境可以有不一样的值。
-	* 应用在运行时需要指定环境，环境可以通过System Property或server.properties指定，具体信息请参见XXX。
+	* 应用在运行时需要指定环境，环境可以通过System Property或server.properties指定，具体信息请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 3. **cluster (集群)**
 	* 一个应用下不同实例的分组，比如典型的可以按照数据中心分，把A机房的应用实例分为一个集群，把B机房的应用实例分为另一个集群。
 	* 对不同的cluster，同一个配置可以有不一样的值，如数据库地址。
-	* 应用在运行时可以指定集群，集群可以通过System Property或server.properties指定，具体信息请参见XXX。
+	* 应用在运行时可以指定集群，集群可以通过System Property或server.properties指定，具体信息请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 4. **namespace (命名空间)**
 	* 一个应用下不同配置的分组，每个应用在Apollo创建后都会有一个默认的namespace - application。
@@ -220,7 +219,7 @@ Namespace创建完，需要选择在哪些环境和集群下使用
 
 ### 4.3.5 客户端获取Namespace配置
 
-对自定义namespace的配置获取，稍有不同，需要程序传入namespace的名字。更多客户端使用说明请参见XXX。
+对自定义namespace的配置获取，稍有不同，需要程序传入namespace的名字。更多客户端使用说明请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 ```
 Config config = ConfigService.getConfig("FX.Hermes.Producer");
