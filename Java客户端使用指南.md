@@ -50,3 +50,48 @@ env=DEV
 * FAT
 * UAT
 * PRO
+
+###1.2.3 可选设置
+
+**Cluster**（集群）
+
+Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
+
+如果需要使用这个功能，你可以通过以下方式来指定运行时的集群：
+
+1. 通过Java System Property
+    * 我们可以通过Java的System Property设置`apollo.cluster`来指定运行时集群（注意key为全小写）
+    * 例如，可以在程序启动时通过`-Dapollo.cluster=SomeCluster`来指定运行时的集群为SomeCluster
+    * 注意key为全大写
+
+2. 通过配置文件
+    * 数据中心信息默认从`/opt/settings/server.properties`（Mac/Linux）或`C:\opt\settings\server.properties`（Windows）读取
+    * 在这个文件中，可以设置数据中心，如`idc=xxx`
+    * 注意key为全大写
+
+**Cluster Precedence**（集群顺序）
+
+1. 如果apollo.cluster和idc同时指定：
+    * 我们会首先尝试从apollo.cluster指定的集群加载配置
+    * 如果没找到任何配置，会尝试从idc指定的集群加载配置
+    * 如果还是没找到，会从默认的集群（default）加载
+
+2. 如果只指定了apollo.cluster：
+    * 我们会首先尝试从apollo.cluster指定的集群加载配置
+    * 如果没找到，会从默认的集群（default）加载
+
+3. 如果只指定了idc：
+    * 我们会首先尝试从idc指定的集群加载配置
+    * 如果没找到，会从默认的集群（default）加载
+
+4. 如果apollo.cluster和idc都没有指定：
+    * 我们会从默认的集群（default）加载配置
+
+#二、Maven Dependency
+```
+    <dependency>
+        <groupId>com.ctrip.framework.apollo</groupId>
+        <artifactId>apollo-client</artifactId>
+        <version>0.1.1</version>
+    </dependency>
+```
