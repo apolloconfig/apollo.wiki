@@ -55,4 +55,4 @@ Apollo（阿波罗）是携程框架部门研发的配置管理平台，能够�
   * Issue Tracker: https://github.com/ctripcorp/apollo/issues
 
 #License
-The project is licensed under the Apache 2 license.
+The project is licensed under the [Apache 2 license](https://github.com/ctripcorp/apollo/blob/master/LICENSE).
