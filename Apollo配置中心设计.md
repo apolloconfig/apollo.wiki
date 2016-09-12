@@ -10,7 +10,7 @@
 
 * 提供配置获取接口
 * 提供配置更新推送接口（基于Http long polling）
-    * 服务端使用[http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/context/request/async/DeferredResult.html](Spring DeferredResult)实现异步化，从而大大增加长连接数量
+    * 服务端使用[Spring DeferredResult](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/context/request/async/DeferredResult.html)实现异步化，从而大大增加长连接数量
 * 接口服务对象为Apollo客户端
 
 ###1.3.2 Admin Service
