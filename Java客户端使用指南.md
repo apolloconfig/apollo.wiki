@@ -167,8 +167,8 @@ env=Local
 
 ###5.2.1 本地配置目录
 本地配置目录位于：
-* **Mac/Linux**: /opt/data/_{appId}_/config-cache
-* **Windows**: C:\opt\data\_{appId}_\config-cache
+* **Mac/Linux**: /opt/data/{_appId_}/config-cache
+* **Windows**: C:\opt\data\{_appId_}\config-cache
 
 appId就是应用的appId，如100004458。
 
@@ -181,9 +181,9 @@ appId就是应用的appId，如100004458。
 
 **_{appId}+{cluster}+{namespace}.properties_**
 
-    * appId就是应用自己的appId，如100004458
-    * cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
-    * namespace就是应用使用配置namespace，一般是application
+* appId就是应用自己的appId，如100004458
+* cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
+* namespace就是应用使用配置namespace，一般是application
 ![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
 
 文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
