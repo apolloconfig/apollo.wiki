@@ -16,7 +16,7 @@ Apollo（阿波罗）是携程框架部门研发的配置管理平台，能够�
 Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)中的`三、集群独立配置说明`
 
 ##6. 我有多个应用需要使用同一份配置，Apollo是否能支持？
-Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)中的`多个AppId使用同一份配置`
+Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)中的`四、多个AppId使用同一份配置`
 
 ##7. Apollo和Spring Cloud Config相比有啥优势和劣势？
 
