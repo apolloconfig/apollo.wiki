@@ -153,7 +153,7 @@ config.addChangeListener(new ConfigChangeListener() {
 
 3. **cluster (集群)**
 	* 一个应用下不同实例的分组，比如典型的可以按照数据中心分，把A机房的应用实例分为一个集群，把B机房的应用实例分为另一个集群。
-	* 对不同的cluster，同一个配置可以有不一样的值，如数据库地址。
+	* 对不同的cluster，同一个配置可以有不一样的值，如zookeeper地址。
 	* 应用在运行时可以指定集群，集群可以通过System Property或server.properties指定，具体信息请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
 4. **namespace (命名空间)**
