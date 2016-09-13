@@ -32,5 +32,5 @@ Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然�
 | 灰度发布         | 支持（开发中）                             | 不支持                                          |                                                                            |
 | 授权、审核、审计 | 界面上直接支持，而且支持修改、发布权限分离 | 需要通过git仓库设置，且不支持修改、发布权限分离 |                                                                            |
 | 实例配置监控     | 可以方便的看到当前哪些应用的使用哪些配置   | 不支持                                          |                                                                            |
-| 客户端支持       | 支持所有Java应用，提供API支持其它语言应用  | 支持Spring应用，提供annotation获取配置          | 对于Spring应用，使用Spring Cloud Config的客户端相对更方便一些                      |
+| 客户端支持       | 支持所有Java应用，提供API支持其它语言应用  | 支持Spring应用，提供annotation获取配置          | 对于Spring应用，Spring Cloud Config的客户端相对更方便一些                      |
 
