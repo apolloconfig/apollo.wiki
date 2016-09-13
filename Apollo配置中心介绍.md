@@ -84,13 +84,21 @@ Apollo支持4个维度管理Key-Value格式的配置：
 ## 3.2 添加/修改配置项
 
 用户可以通过配置中心界面方便的添加/修改配置项，更多使用说明请参见[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
+
 ![edit-item-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/edit-item-entry.png)
+
+输入配置信息：
+
 ![edit-item](https://github.com/ctripcorp/apollo/blob/master/doc/images/edit-item.png)
 
 ## 3.3 发布配置
 
-通过配置中心发布配置
+通过配置中心发布配置：
+
 ![publish-items](https://github.com/ctripcorp/apollo/blob/master/doc/images/publish-items-entry.png)
+
+填写发布信息：
+
 ![publish-items](https://github.com/ctripcorp/apollo/blob/master/doc/images/publish-items.png)
 
 ## 3.4 客户端获取配置
