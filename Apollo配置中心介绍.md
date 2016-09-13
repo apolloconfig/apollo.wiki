@@ -308,7 +308,7 @@ config.addChangeListener(new ConfigChangeListener() {
 
 上图简要描述了Apollo的总体设计
 
-* 基于Eureka和Spring Cloud Netflix提供服务注册和发现
+* MetaServer基于Eureka和Spring Cloud Netflix提供服务注册和发现
 * Config Service和Admin Service会向meta server注册服务，并保持心跳
 * Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port），在Portal侧做load balance、错误重试
 * Client通过域名访问Meta Server获取Config Service服务列表（IP+Port），在Client侧做load balance、错误重试
