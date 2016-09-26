@@ -161,7 +161,7 @@ config.addChangeListener(new ConfigChangeListener() {
 	* 应用也可以引入公共组件的配置namespace，如DAL，Hermes等，一旦引入过来，就可以对公共组件的配置做调整，如hermes producer的batch size。
 
 ## 4.2 自定义Cluster
-
+> 【本节内容仅对应用需要对不同集群应用不同配置才需要，如没有相关需求，可以跳过本节】
 比如我们有应用在A数据中心和B数据中心都有部署，那么如果希望两个数据中心的配置不一样的话，我们可以通过新建cluster来解决。
 
 ### 4.2.1 新建Cluster
@@ -192,7 +192,7 @@ Apollo会默认使用应用实例所在的数据中心作为cluster，所以如�
 * 这里注意`apollo.cluster`为全小写
 
 ## 4.3 自定义Namespace
-
+> 【本节仅对公共组件配置或需要多个应用共享配置才需要，如没有相关需求，可以跳过本节】
 如果应用有公共组件（如hermes-producer，cat-client等）供其它应用使用，就需要通过自定义namespace来实现公共组件的配置。
 
 ### 4.3.1 新建Namespace
@@ -255,7 +255,7 @@ config.addChangeListener(new ConfigChangeListener() {
 ```
 
 ## 4.4 配置获取规则
-
+> 本节仅当应用自定义了集群或namespace才需要，如无相关需求，可以跳过本节】
 在有了cluster概念后，配置的规则就显得重要了。
 
 比如应用部署在A机房，但是并没有在Apollo新建cluster，这个时候Apollo的行为是怎样的？
