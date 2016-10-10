@@ -180,3 +180,14 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 > [SimpleApolloConfigDemo] Loading key : timeout with value: 200
 ```
 
+## 4.2 使用新的项目
+### 4.2.1 应用接入Apollo
+这部分可以参考[普通应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E4%B8%80%E6%99%AE%E9%80%9A%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
+
+### 4.2.2 运行客户端程序
+由于使用了新的项目，所以客户端需要修改appId信息。
+
+编辑`client/META-INF/app.properties`，修改app.id为你新创建的app id。
+```
+app.id=你的appId
+```
