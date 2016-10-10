@@ -102,3 +102,28 @@ apollo_portal_db_password=密码（如果没有密码，留空即可）
 ```
 
 > 注意：不要修改build.sh的其它部分
+
+# 三、启动Apollo配置中心
+## 3.1 确保端口未被占用
+Quick Start脚本会在本地启动3个服务，分别使用8070, 8080, 8090端口，请确保这3个端口当前没有被使用。
+
+例如，在Linux/Mac下，可以通过如下命令检查：
+`lsof -i:8080`
+
+## 3.2 执行启动脚本
+`./build.sh start`
+
+当看到如下输出后，就说明启动成功了！
+```
+==== starting service ====
+Started [14309]
+Waiting for config service startup......
+Config service started. You may visit http://localhost:8080 for service status now!
+Waiting for admin service startup...
+Admin service started
+==== starting portal ====
+Started [14370]
+Waiting for portal startup.......
+Portal started. You can visit http://localhost:8070 now!
+```
+
