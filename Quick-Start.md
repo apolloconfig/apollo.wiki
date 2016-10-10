@@ -1,1 +1,47 @@
-敬请期待
+为了让大家更快的上手了解Apollo配置中心，我们这里准备了一个Quick Start，能够在几分钟内在本地环境部署、启动Apollo配置中心。
+
+不过这里需要注意的是，Quick Start只针对本地测试使用，如果要部署到生产环境，还请另行参考[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)。
+
+# 一、准备工作
+## 1.1 Java
+
+* Apollo服务端：1.8+
+* Apollo客户端：1.7+
+
+由于Quick Start会在本地同时启动服务端和客户端，所以需要在本地安装Java 1.8+。
+
+在配置好后，可以通过如下命令检查：
+
+`java -version`
+
+> java version "1.8.0_74"
+
+> Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
+
+> Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+
+## 1.2 MySQL
+
+* 版本要求：5.5+
+
+Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
+
+连接上MySQL后，可以通过如下命令检查：
+
+`SHOW VARIABLES WHERE Variable_name = 'version';`
+
+| Variable_name | Value  |
+|---------------|--------|
+| version       | 5.7.11 |
+
+## 1.3 下载Quick Start安装包
+我们准备好了一个Quick Start安装包，大家只需要下载到本地，就可以直接使用，免去了编译、打包过程。
+安装包共64M，如果访问github网速不给力的话，可以从百度网盘下载。
+
+1. 从Github下载
+    * checkout或下载[build-scripts分支](https://github.com/ctripcorp/apollo/tree/build-scripts)
+2. 从百度网盘下载
+    * 通过[网盘链接](https://pan.baidu.com/s/1eRMwh82)下载
+    * 下载到本地后，在本地解压apollo-build.zip
+3. 为啥安装包要64M这么大？
+    * 因为这是一个可以自启动的jar包，里面包含了所有依赖jar包以及一个内置的tomcat容器
