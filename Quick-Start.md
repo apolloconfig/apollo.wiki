@@ -131,4 +131,29 @@ Portal started. You can visit http://localhost:8070 now!
 如果启动遇到了异常，可以分别查看service和portal目录下的log文件排查问题。
 
 # 四、使用Apollo配置中心
-## 4.1 使用配置中心界面
+## 4.1 使用样例项目
+
+### 4.1.1 查看样例配置
+1. 打开http://localhost:8070
+
+
+2. 点击SampleApp，可以看到当前有一个配置timeout=100
+
+### 4.1.2 运行客户端程序
+我们准备了一个简单的Demo客户端来演示从Apollo配置中心获取配置。
+
+程序很简单，就是用户输入一个key的名字，程序会输出这个key对应的值。
+
+如果没找到这个key，则输出undefined。
+
+运行`./build.sh client`启动Demo客户端，忽略前面的调试信息，可以看到如下提示：
+```
+Apollo Config Demo. Please input key to get the value. Input quit to exit.
+>
+```
+输入`timeout`，会看到如下信息：
+```
+> timeout
+> [apollo-demo][main]2016-10-10 18:40:24,138 INFO  [SimpleApolloConfigDemo] Loading key : timeout with value: 100
+```
+
