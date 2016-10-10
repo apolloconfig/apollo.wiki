@@ -127,3 +127,8 @@ Waiting for portal startup.......
 Portal started. You can visit http://localhost:8070 now!
 ```
 
+## 3.3 异常排查
+如果启动遇到了异常，可以分别查看service和portal目录下的log文件排查问题。
+
+# 四、使用Apollo配置中心
+## 4.1 使用配置中心界面
