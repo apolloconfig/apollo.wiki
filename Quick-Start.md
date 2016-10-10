@@ -146,6 +146,8 @@ Portal started. You can visit http://localhost:8070 now!
 
 如果没找到这个key，则输出undefined。
 
+同时，客户端还会监听配置变化事件，一旦有变化就会输出变化的配置信息。
+
 运行`./build.sh client`启动Demo客户端，忽略前面的调试信息，可以看到如下提示：
 ```
 Apollo Config Demo. Please input key to get the value. Input quit to exit.
@@ -154,6 +156,27 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 输入`timeout`，会看到如下信息：
 ```
 > timeout
-> [apollo-demo][main]2016-10-10 18:40:24,138 INFO  [SimpleApolloConfigDemo] Loading key : timeout with value: 100
+> [SimpleApolloConfigDemo] Loading key : timeout with value: 100
+```
+
+### 4.1.3 修改配置并发布
+
+1. 点击编辑
+
+2. 把值改成200并提交
+
+3. 点击发布
+
+### 4.1.4 客户端查看修改后的值
+如果客户端一直在运行的话，会监听到配置变化，并输出修改的配置信息：
+```
+[SimpleApolloConfigDemo] Changes for namespace application
+[SimpleApolloConfigDemo] Change - key: timeout, oldValue: 100, newValue: 200, changeType: MODIFIED
+```
+
+再次输入`timeout`，会看到如下信息：
+```
+> timeout
+> [SimpleApolloConfigDemo] Loading key : timeout with value: 200
 ```
 
