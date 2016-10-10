@@ -11,8 +11,9 @@
 由于Quick Start会在本地同时启动服务端和客户端，所以需要在本地安装Java 1.8+。
 
 在配置好后，可以通过如下命令检查：
-
-`java -version`
+```
+java -version
+```
 
 样例输出：
 ```
@@ -28,8 +29,9 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
 Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
 
 连接上MySQL后，可以通过如下命令检查：
-
-`SHOW VARIABLES WHERE Variable_name = 'version';`
+```
+SHOW VARIABLES WHERE Variable_name = 'version';
+```
 
 | Variable_name | Value  |
 |---------------|--------|
@@ -58,12 +60,14 @@ Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，
 通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloportaldb.sql)即可。
 
 下面以MySQL原生客户端为例：
-
-`source /your_local_path/sql/apolloportaldb.sql`
+```
+source /your_local_path/sql/apolloportaldb.sql
+```
 
 导入成功后，可以通过执行以下sql语句来验证：
-
-`select Id, AppId, Name from ApolloPortalDB.App;`
+```
+select Id, AppId, Name from ApolloPortalDB.App;
+```
 
 | Id | AppId     | Name       |
 |----|-----------|------------|
@@ -73,13 +77,14 @@ Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，
 通过各种MySQL客户端导入[sql/apolloconfigdb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloconfigdb.sql)即可。
 
 下面以MySQL原生客户端为例：
-
-`source /your_local_path/sql/apolloconfigdb.sql`
+```
+source /your_local_path/sql/apolloconfigdb.sql
+```
 
 导入成功后，可以通过执行以下sql语句来验证：
-
-`select `NamespaceId`, `Key`, `Value`, `Comment` from ApolloConfigDB.Item;`
-
+```
+select `NamespaceId`, `Key`, `Value`, `Comment` from ApolloConfigDB.Item;
+```
 | NamespaceId | Key     | Value | Comment            |
 |-------------|---------|-------|--------------------|
 | 1           | timeout | 100   | sample timeout配置 |
@@ -108,10 +113,14 @@ apollo_portal_db_password=密码（如果没有密码，留空即可）
 Quick Start脚本会在本地启动3个服务，分别使用8070, 8080, 8090端口，请确保这3个端口当前没有被使用。
 
 例如，在Linux/Mac下，可以通过如下命令检查：
-`lsof -i:8080`
+```
+lsof -i:8080
+```
 
 ## 3.2 执行启动脚本
-`./build.sh start`
+```
+./build.sh start
+```
 
 当看到如下输出后，就说明启动成功了！
 ```
