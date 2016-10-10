@@ -36,6 +36,7 @@ Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
 
 ## 1.3 下载Quick Start安装包
 我们准备好了一个Quick Start安装包，大家只需要下载到本地，就可以直接使用，免去了编译、打包过程。
+
 安装包共64M，如果访问github网速不给力的话，可以从百度网盘下载。
 
 1. 从Github下载
@@ -45,3 +46,39 @@ Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
     * 下载到本地后，在本地解压apollo-build.zip
 3. 为啥安装包要64M这么大？
     * 因为这是一个可以自启动的jar包，里面包含了所有依赖jar包以及一个内置的tomcat容器
+
+# 二、安装步骤
+## 2.1 创建数据库
+Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，我们把数据库、表的创建和样例数据都分别准备了sql文件，只需要导入数据库即可。
+
+### 2.1.1 创建ApolloPortalDB
+通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloportaldb.sql)即可。
+
+下面以MySQL原生客户端为例：
+
+`source /your_local_path/sql/apolloportaldb.sql`
+
+导入成功后，可以通过执行以下sql语句来验证：
+
+`select Id, AppId, Name from ApolloPortalDB.App;`
+
+| Id | AppId     | Name       |
+|----|-----------|------------|
+| 1  | SampleApp | Sample App |
+
+### 2.1.2 创建ApolloConfigDB
+通过各种MySQL客户端导入[sql/apolloconfigdb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloconfigdb.sql)即可。
+
+下面以MySQL原生客户端为例：
+
+`source /your_local_path/sql/apolloconfigdb.sql`
+
+导入成功后，可以通过执行以下sql语句来验证：
+
+`select `NamespaceId`, `Key`, `Value`, `Comment` from ApolloConfigDB.Item;`
+
+| NamespaceId | Key     | Value | Comment            |
+|-------------|---------|-------|--------------------|
+| 1           | timeout | 100   | sample timeout配置 |
+
+
