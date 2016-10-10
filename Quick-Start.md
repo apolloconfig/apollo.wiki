@@ -191,3 +191,4 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 ```
 app.id=你的appId
 ```
+运行`./build.sh client`启动Demo客户端即可。
