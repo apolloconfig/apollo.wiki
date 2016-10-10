@@ -14,11 +14,12 @@
 
 `java -version`
 
-> java version "1.8.0_74"
-
-> Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
-
-> Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+样例输出：
+```
+java version "1.8.0_74"
+Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
+Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
+```
 
 ## 1.2 MySQL
 
@@ -51,6 +52,8 @@ Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
 ## 2.1 创建数据库
 Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，我们把数据库、表的创建和样例数据都分别准备了sql文件，只需要导入数据库即可。
 
+> 注意：如果你本地已经创建过Apollo数据库，请注意备份数据。我们准备的sql文件会清空Apollo相关的表。
+
 ### 2.1.1 创建ApolloPortalDB
 通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloportaldb.sql)即可。
 
@@ -81,4 +84,21 @@ Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，
 |-------------|---------|-------|--------------------|
 | 1           | timeout | 100   | sample timeout配置 |
 
+## 2.2 配置数据库连接信息
+Apollo服务端需要知道如何连接到你前面创建的数据库，所以需要编辑[build.sh](https://github.com/ctripcorp/apollo/blob/build-scripts/build.sh)，修改ApolloPortalDB和ApolloConfigDB相关的数据库连接串信息。
 
+> 注意：填入的用户需要具备对ApolloPortalDB和ApolloConfigDB数据的读写权限。
+
+```
+#apollo config db info
+apollo_config_db_url=jdbc:mysql://localhost:3306/ApolloConfigDB?characterEncoding=utf8
+apollo_config_db_username=用户名
+apollo_config_db_password=密码（如果没有密码，留空即可）
+
+# apollo portal db info
+apollo_portal_db_url=jdbc:mysql://localhost:3306/ApolloPortalDB?characterEncoding=utf8
+apollo_portal_db_username=用户名
+apollo_portal_db_password=密码（如果没有密码，留空即可）
+```
+
+> 注意：不要修改build.sh的其它部分
