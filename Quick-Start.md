@@ -43,7 +43,7 @@ SHOW VARIABLES WHERE Variable_name = 'version';
 安装包共64M，如果访问github网速不给力的话，可以从百度网盘下载。
 
 1. 从Github下载
-    * checkout或下载[build-scripts分支](https://github.com/ctripcorp/apollo/tree/build-scripts)
+    * checkout或下载[apollo-build-scripts项目](https://github.com/nobodyiam/apollo-build-scripts)
 2. 从百度网盘下载
     * 通过[网盘链接](https://pan.baidu.com/s/1pL8MTqb)下载
     * 下载到本地后，在本地解压apollo-build-scripts.zip
@@ -57,7 +57,7 @@ Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，
 > 注意：如果你本地已经创建过Apollo数据库，请注意备份数据。我们准备的sql文件会清空Apollo相关的表。
 
 ### 2.1.1 创建ApolloPortalDB
-通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloportaldb.sql)即可。
+通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/nobodyiam/apollo-build-scripts/blob/master/sql/apolloportaldb.sql)即可。
 
 下面以MySQL原生客户端为例：
 ```
@@ -74,7 +74,7 @@ select Id, AppId, Name from ApolloPortalDB.App;
 | 1  | SampleApp | Sample App |
 
 ### 2.1.2 创建ApolloConfigDB
-通过各种MySQL客户端导入[sql/apolloconfigdb.sql](https://github.com/ctripcorp/apollo/blob/build-scripts/sql/apolloconfigdb.sql)即可。
+通过各种MySQL客户端导入[sql/apolloconfigdb.sql](https://github.com/nobodyiam/apollo-build-scripts/blob/master/sql/apolloconfigdb.sql)即可。
 
 下面以MySQL原生客户端为例：
 ```
@@ -90,7 +90,7 @@ select `NamespaceId`, `Key`, `Value`, `Comment` from ApolloConfigDB.Item;
 | 1           | timeout | 100   | sample timeout配置 |
 
 ## 2.2 配置数据库连接信息
-Apollo服务端需要知道如何连接到你前面创建的数据库，所以需要编辑[build.sh](https://github.com/ctripcorp/apollo/blob/build-scripts/build.sh)，修改ApolloPortalDB和ApolloConfigDB相关的数据库连接串信息。
+Apollo服务端需要知道如何连接到你前面创建的数据库，所以需要编辑[build.sh](https://github.com/nobodyiam/apollo-build-scripts/blob/master/build.sh)，修改ApolloPortalDB和ApolloConfigDB相关的数据库连接串信息。
 
 > 注意：填入的用户需要具备对ApolloPortalDB和ApolloConfigDB数据的读写权限。
 
@@ -144,10 +144,10 @@ Portal started. You can visit http://localhost:8070 now!
 
 ### 4.1.1 查看样例配置
 1. 打开http://localhost:8070
-![首页](https://github.com/ctripcorp/apollo/blob/build-scripts/images/apollo-sample-home.png)
+![首页](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/apollo-sample-home.png)
 
 2. 点击SampleApp进入配置界面，可以看到当前有一个配置timeout=100
-![配置界面](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-config.png)
+![配置界面](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-config.png)
 
 ### 4.1.2 运行客户端程序
 我们准备了一个简单的Demo客户端来演示从Apollo配置中心获取配置。
@@ -172,15 +172,15 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 ### 4.1.3 修改配置并发布
 
 1. 在配置界面点击timeout这一项的编辑按钮
-![编辑配置](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-modify-config.png)
+![编辑配置](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-modify-config.png)
 
 2. 在弹出框中把值改成200并提交
-![配置修改](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-submit-config.png)
+![配置修改](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-submit-config.png)
 
 3. 点击发布按钮，并填写发布信息
-![发布](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-release-config.png)
+![发布](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-release-config.png)
 
-![发布信息](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-release-detail.png)
+![发布信息](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-release-detail.png)
 
 ### 4.1.4 客户端查看修改后的值
 如果客户端一直在运行的话，在配置发布后就会监听到配置变化，并输出修改的配置信息：
