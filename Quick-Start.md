@@ -150,7 +150,7 @@ Portal started. You can visit http://localhost:8070 now!
 ![配置界面](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-config.png)
 
 ### 4.1.2 运行客户端程序
-我们准备了一个简单的Demo客户端来演示从Apollo配置中心获取配置。
+我们准备了一个简单的[Demo客户端](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/SimpleApolloConfigDemo.java)来演示从Apollo配置中心获取配置。
 
 程序很简单，就是用户输入一个key的名字，程序会输出这个key对应的值。
 
@@ -168,6 +168,13 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 > timeout
 > [SimpleApolloConfigDemo] Loading key : timeout with value: 100
 ```
+
+> 如果运行客户端遇到问题，可以通过修改`client/log4j2.xml`中的level为DEBUG来查看更详细日志信息
+> ```
+> <logger name="com.ctrip.framework.apollo" additivity="false" level="trace">
+>     <AppenderRef ref="Async" level="DEBUG"/>
+> </logger>
+> ```
 
 ### 4.1.3 修改配置并发布
 
