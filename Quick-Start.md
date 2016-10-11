@@ -149,6 +149,8 @@ Portal started. You can visit http://localhost:8070 now!
 2. 点击SampleApp进入配置界面，可以看到当前有一个配置timeout=100
 ![配置界面](https://github.com/nobodyiam/apollo-build-scripts/blob/master/images/sample-app-config.png)
 
+> 如果提示`系统出错，请重试或联系系统负责人`，请稍后几秒钟重试一下，因为通过Eureka注册的服务有一个刷新的延时。
+
 ### 4.1.2 运行客户端程序
 我们准备了一个简单的[Demo客户端](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/SimpleApolloConfigDemo.java)来演示从Apollo配置中心获取配置。
 
