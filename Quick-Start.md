@@ -144,9 +144,10 @@ Portal started. You can visit http://localhost:8070 now!
 
 ### 4.1.1 查看样例配置
 1. 打开http://localhost:8070
+![首页](https://github.com/ctripcorp/apollo/blob/build-scripts/images/apollo-sample-home.png)
 
-
-2. 点击SampleApp，可以看到当前有一个配置timeout=100
+2. 点击SampleApp进入配置界面，可以看到当前有一个配置timeout=100
+![配置界面](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-config.png)
 
 ### 4.1.2 运行客户端程序
 我们准备了一个简单的Demo客户端来演示从Apollo配置中心获取配置。
@@ -170,20 +171,25 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 
 ### 4.1.3 修改配置并发布
 
-1. 点击编辑
+1. 在配置界面点击timeout这一项的编辑按钮
+![编辑配置](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-modify-config.png)
 
-2. 把值改成200并提交
+2. 在弹出框中把值改成200并提交
+![配置修改](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-submit-config.png)
 
-3. 点击发布
+3. 点击发布按钮，并填写发布信息
+![发布](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-release-config.png)
+
+![发布信息](https://github.com/ctripcorp/apollo/blob/build-scripts/images/sample-app-release-detail.png)
 
 ### 4.1.4 客户端查看修改后的值
-如果客户端一直在运行的话，会监听到配置变化，并输出修改的配置信息：
+如果客户端一直在运行的话，在配置发布后就会监听到配置变化，并输出修改的配置信息：
 ```
 [SimpleApolloConfigDemo] Changes for namespace application
 [SimpleApolloConfigDemo] Change - key: timeout, oldValue: 100, newValue: 200, changeType: MODIFIED
 ```
 
-再次输入`timeout`，会看到如下信息：
+再次输入`timeout`查看对应的值，会看到如下信息：
 ```
 > timeout
 > [SimpleApolloConfigDemo] Loading key : timeout with value: 200
