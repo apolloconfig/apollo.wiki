@@ -92,7 +92,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
         <artifactId>apollo-client</artifactId>
-        <version>0.1.1</version>
+        <version>0.2.0</version>
     </dependency>
 ```
 
