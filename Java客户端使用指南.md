@@ -40,7 +40,7 @@ Environment可以通过以下3种方式的任意一个配置：
     * 对于Windows，文件位置为`C:\opt\settings\server.properties`
 
 文件内容形如：
-```
+```properties
 env=DEV
 ```
 
@@ -88,7 +88,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     * 我们会从默认的集群（`default`）加载配置
 
 #二、Maven Dependency
-```
+```xml
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
         <artifactId>apollo-client</artifactId>
@@ -99,7 +99,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 #三、客户端用法
 
 ##3.1 获取默认namespace的配置（application）
-```
+```java
 Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
 String someKey = "someKeyFromDefaultNamespace";
 String someDefaultValue = "someDefaultValueForTheKey";
@@ -114,7 +114,7 @@ String value = config.getProperty(someKey, someDefaultValue);
 监听配置变化事件只在应用真的关心配置变化，需要在配置变化时得到通知时使用，比如：数据库连接串变化后需要重建连接等。
 
 如果只是希望每次都取到最新的配置的话，只需要按照上面的例子，调用_**config.getProperty**_即可。
-```
+```java
 Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
 config.addChangeListener(new ConfigChangeListener() {
     @Override
@@ -129,7 +129,7 @@ config.addChangeListener(new ConfigChangeListener() {
 ```
 
 ##3.3 获取公共Namespace的配置
-```
+```java
 String somePublicNamespace = "CAT";
 Config config = ConfigService.getConfig(somePublicNamespace); //config instance is singleton for each namespace and is never null
 String someKey = "someKeyFromPublicNamespace";
@@ -158,7 +158,7 @@ Apollo客户端还支持本地开发模式，这个主要用于当开发环境�
 
 ##5.1 修改环境
 修改/opt/settings/server.properties（Mac/Linux）或C:\opt\settings\server.properties（Windows）文件，设置env为Local：
-```
+```properties
 env=Local
 ```
 
@@ -187,7 +187,7 @@ appId就是应用的appId，如100004458。
 ![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
 
 文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
-```
+```properties
 request.timeout=2000
 batch=2000
 ```
