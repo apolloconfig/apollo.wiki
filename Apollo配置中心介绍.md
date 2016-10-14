@@ -105,7 +105,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 配置发布后，就能在客户端获取到了，以Java为例，获取配置的示例代码如下。更多客户端使用说明请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
-```
+```java
 Config config = ConfigService.getAppConfig();
 Integer defaultRequestTimeout = 200;
 Integer requestTimeout = config.getIntProperty("requestTimeout", defaultRequestTimeout);
@@ -117,7 +117,7 @@ Integer requestTimeout = config.getIntProperty("requestTimeout", defaultRequestT
 
 不过在某些场景下，应用还需要在配置变化时获得通知，比如数据库连接的切换等，所以Apollo还提供了监听配置变化的功能，Java示例如下：
 
-```
+```java
 Config config = ConfigService.getAppConfig();
 config.addChangeListener(new ConfigChangeListener() {
   @Override
@@ -231,7 +231,7 @@ Namespace创建完，需要选择在哪些环境和集群下使用
 
 对自定义namespace的配置获取，稍有不同，需要程序传入namespace的名字。更多客户端使用说明请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
-```
+```java
 Config config = ConfigService.getConfig("FX.Hermes.Producer");
 Integer defaultSenderBatchSize = 200;
 Integer senderBatchSize = config.getIntProperty("sender.batchsize", defaultSenderBatchSize);
@@ -239,7 +239,7 @@ Integer senderBatchSize = config.getIntProperty("sender.batchsize", defaultSende
 
 ### 4.3.6 客户端监听Namespace配置变化
 
-```
+```java
 Config config = ConfigService.getConfig("FX.Hermes.Producer");
 config.addChangeListener(new ConfigChangeListener() {
   @Override
@@ -291,7 +291,9 @@ config.addChangeListener(new ConfigChangeListener() {
 
 以***FX.Hermes.Producer***为例，hermes producer是hermes发布的公共组件。当使用下面的语句获取配置时，我们称之为获取公共组件的配置。
 
-	Config config = ConfigService.getConfig("FX.Hermes.Producer");
+```java
+Config config = ConfigService.getConfig("FX.Hermes.Producer");
+```
 
 对这种情况的配置获取规则，简而言之如下：
 
