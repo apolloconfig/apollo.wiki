@@ -11,12 +11,12 @@
 由于Quick Start会在本地同时启动服务端和客户端，所以需要在本地安装Java 1.8+。
 
 在配置好后，可以通过如下命令检查：
-```
+```sh
 java -version
 ```
 
 样例输出：
-```
+```sh
 java version "1.8.0_74"
 Java(TM) SE Runtime Environment (build 1.8.0_74-b02)
 Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
@@ -29,7 +29,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.74-b02, mixed mode)
 Apollo的表结构使用了`utf8mb4`，所以需要5.5以上版本。
 
 连接上MySQL后，可以通过如下命令检查：
-```
+```sql
 SHOW VARIABLES WHERE Variable_name = 'version';
 ```
 
@@ -60,12 +60,12 @@ Apollo服务端共需要两个数据库：`ApolloPortalDB`和`ApolloConfigDB`，
 通过各种MySQL客户端导入[sql/apolloportaldb.sql](https://github.com/nobodyiam/apollo-build-scripts/blob/master/sql/apolloportaldb.sql)即可。
 
 下面以MySQL原生客户端为例：
-```
+```sql
 source /your_local_path/sql/apolloportaldb.sql
 ```
 
 导入成功后，可以通过执行以下sql语句来验证：
-```
+```sql
 select Id, AppId, Name from ApolloPortalDB.App;
 ```
 
@@ -77,12 +77,12 @@ select Id, AppId, Name from ApolloPortalDB.App;
 通过各种MySQL客户端导入[sql/apolloconfigdb.sql](https://github.com/nobodyiam/apollo-build-scripts/blob/master/sql/apolloconfigdb.sql)即可。
 
 下面以MySQL原生客户端为例：
-```
+```sql
 source /your_local_path/sql/apolloconfigdb.sql
 ```
 
 导入成功后，可以通过执行以下sql语句来验证：
-```
+```sql
 select `NamespaceId`, `Key`, `Value`, `Comment` from ApolloConfigDB.Item;
 ```
 | NamespaceId | Key     | Value | Comment            |
@@ -94,7 +94,7 @@ Apollo服务端需要知道如何连接到你前面创建的数据库，所以�
 
 > 注意：填入的用户需要具备对ApolloPortalDB和ApolloConfigDB数据的读写权限。
 
-```
+```sh
 #apollo config db info
 apollo_config_db_url=jdbc:mysql://localhost:3306/ApolloConfigDB?characterEncoding=utf8
 apollo_config_db_username=用户名
@@ -113,17 +113,17 @@ apollo_portal_db_password=密码（如果没有密码，留空即可）
 Quick Start脚本会在本地启动3个服务，分别使用8070, 8080, 8090端口，请确保这3个端口当前没有被使用。
 
 例如，在Linux/Mac下，可以通过如下命令检查：
-```
+```sh
 lsof -i:8080
 ```
 
 ## 3.2 执行启动脚本
-```
+```sh
 ./build.sh start
 ```
 
 当看到如下输出后，就说明启动成功了！
-```
+```sh
 ==== starting service ====
 Started [14309]
 Waiting for config service startup......
@@ -161,18 +161,18 @@ Portal started. You can visit http://localhost:8070 now!
 同时，客户端还会监听配置变化事件，一旦有变化就会输出变化的配置信息。
 
 运行`./build.sh client`启动Demo客户端，忽略前面的调试信息，可以看到如下提示：
-```
+```sh
 Apollo Config Demo. Please input key to get the value. Input quit to exit.
 >
 ```
 输入`timeout`，会看到如下信息：
-```
+```sh
 > timeout
 > [SimpleApolloConfigDemo] Loading key : timeout with value: 100
 ```
 
 > 如果运行客户端遇到问题，可以通过修改`client/log4j2.xml`中的level为DEBUG来查看更详细日志信息
-> ```
+> ```xml
 > <logger name="com.ctrip.framework.apollo" additivity="false" level="trace">
 >     <AppenderRef ref="Async" level="DEBUG"/>
 > </logger>
@@ -193,13 +193,13 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 
 ### 4.1.4 客户端查看修改后的值
 如果客户端一直在运行的话，在配置发布后就会监听到配置变化，并输出修改的配置信息：
-```
+```sh
 [SimpleApolloConfigDemo] Changes for namespace application
 [SimpleApolloConfigDemo] Change - key: timeout, oldValue: 100, newValue: 200, changeType: MODIFIED
 ```
 
 再次输入`timeout`查看对应的值，会看到如下信息：
-```
+```sh
 > timeout
 > [SimpleApolloConfigDemo] Loading key : timeout with value: 200
 ```
@@ -212,7 +212,7 @@ Apollo Config Demo. Please input key to get the value. Input quit to exit.
 由于使用了新的项目，所以客户端需要修改appId信息。
 
 编辑`client/META-INF/app.properties`，修改app.id为你新创建的app id。
-```
+```properties
 app.id=你的appId
 ```
 运行`./build.sh client`启动Demo客户端即可。
