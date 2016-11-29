@@ -170,9 +170,9 @@ Apollo本地开发需要以下组件：
 
 Apollo Portal默认的用户实现是全局只有apollo一个账号，所以如果需要真实用户账号的话，需要接入SSO或其它类似的用户服务。
 
-我们在Portal定义了统一的User相关的接口，只需要自行实现即可。可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.auth](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/auth)这个包下面的两个实现：
+我们在Portal定义了统一的User相关的接口，只需要自行实现即可。可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的两个实现：
 
 1. defaultimpl：默认实现，全局只有apollo一个账号
 2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
 
-实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/configuration/AuthConfiguration.java)在运行时替换默认的实现。
+实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)在运行时替换默认的实现。
