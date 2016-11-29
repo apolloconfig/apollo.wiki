@@ -124,7 +124,7 @@ Apollo本地开发需要以下组件：
 > 对于公共Namespace的配置，没有AppId也可以获取到配置，但是就失去了应用覆盖公共Namespace配置的能力。
 
 ### 2.3.2 新建运行配置
-![apollo-demo-overview](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/apollo-demo-overview.png)
+![NewConfiguration-Application](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/NewConfiguration-Application.png)
 
 ### 2.3.3 Main class配置
 `SimpleApolloConfigDemo`
@@ -139,7 +139,11 @@ Apollo本地开发需要以下组件：
 >
 >注2：对dev环境，需要指定dev环境的meta server地址，也就是`apollo-configservice`的地址。
 
-### 2.3.5 运行
+### 2.3.5 概览
+
+![apollo-demo-overview](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/apollo-demo-overview.png)
+
+### 2.3.6 运行
 对新建的运行配置点击Run或Debug皆可。
 
 ![apollo-demo-run](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/apollo-demo-run.png)
@@ -154,7 +158,7 @@ Apollo本地开发需要以下组件：
     > timeout
     > [SimpleApolloConfigDemo] Loading key : timeout with value: 100
 
-> 如果客户端日志级别默认是`DEBUG`，如果需要调整，可以通过修改`apollo-demo/src/main/resources/log4j2.xml`中的level
+> 客户端日志级别默认是`DEBUG`，如果需要调整，可以通过修改`apollo-demo/src/main/resources/log4j2.xml`中的level配置
 > ```xml
 > <logger name="com.ctrip.framework.apollo" additivity="false" level="trace">
 >     <AppenderRef ref="Async" level="DEBUG"/>
