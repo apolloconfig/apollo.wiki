@@ -6,7 +6,7 @@ Apollo本地开发需要以下组件：
 2. MySQL: 5.6.5+
 3. IDE: 没有特殊要求
 
-其中MySQL需要创建Apollo数据库并导入数据。
+其中MySQL需要创建Apollo数据库并导入基础数据。
 具体步骤请参考[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)中的以下部分：
 
 1. [一、准备工作](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97#%E4%B8%80%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
