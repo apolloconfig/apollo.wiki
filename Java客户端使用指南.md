@@ -51,7 +51,14 @@ env=DEV
 * UAT
 * PRO
 
-###1.2.3 可选设置
+###1.2.3 本地缓存路径
+Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
+
+本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
+* **Mac/Linux**: /opt/data/{_appId_}/config-cache
+* **Windows**: C:\opt\data\{_appId_}\config-cache
+
+###1.2.4 可选设置
 
 **Cluster**（集群）
 
