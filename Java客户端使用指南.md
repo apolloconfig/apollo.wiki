@@ -46,7 +46,6 @@ env=DEV
 
 目前，`env`支持以下几个值（大小写不敏感）：
 * DEV
-* FWS
 * FAT
 * UAT
 * PRO
