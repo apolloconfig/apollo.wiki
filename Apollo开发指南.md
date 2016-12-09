@@ -193,8 +193,6 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 ### 2.3.6 运行
 启动`ApolloConfigDemo.cs`即可。
 
-![apollo-demo-run](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/apollo-demo-run.png)
-
 启动完后，忽略前面的调试信息，可以看到如下提示：
 
     Apollo Config Demo. Please input key to get the value. Input quit to exit.
