@@ -191,7 +191,7 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 ![apollo-net-server-url-config](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/apollo-net-server-url-config.png)
 
 ### 2.4.3 运行
-启动`ApolloConfigDemo.cs`即可。
+运行`ApolloConfigDemo.cs`即可。
 
 启动完后，忽略前面的调试信息，可以看到如下提示：
 
