@@ -185,12 +185,12 @@ Apollo本地开发需要以下组件：
 
 > 对于公共Namespace的配置，没有AppId也可以获取到配置，但是就失去了应用覆盖公共Namespace配置的能力。
 
-### 2.4.1 配置服务地址
+### 2.4.2 配置服务地址
 Apollo客户端针对不同的环境会从不同的服务器获取配置，所以我们需要在app.config或web.config配置服务器地址(Apollo.{ENV}.Meta)。假设DEV环境的配置服务(apollo-configservice)地址是11.22.33.44，那么我们就做如下配置：
 
 ![apollo-net-server-url-config](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/apollo-net-server-url-config.png)
 
-### 2.3.6 运行
+### 2.4.3 运行
 启动`ApolloConfigDemo.cs`即可。
 
 启动完后，忽略前面的调试信息，可以看到如下提示：
