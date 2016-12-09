@@ -201,7 +201,7 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 输入你之前在Portal上配置的值，如我们的Demo项目中配置了`timeout`，会看到如下信息：
 
     > timeout
-    > Loading key : timeout with value: 100
+    > Loading key: timeout with value: 100
 
 >注：Apollo .Net客户端开源版目前默认会把日志直接输出到Console，大家可以自己实现Logging相关功能。
 >
