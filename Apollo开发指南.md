@@ -205,7 +205,7 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 
 >注：Apollo .Net客户端开源版目前默认会把日志直接输出到Console，大家可以自己实现Logging相关功能。
 >
-> 详见[https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging](https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging)
+> 详见[https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging/Spi](https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging/Spi)
 
 # 三、开发
 ## 3.1 Portal接入SSO
