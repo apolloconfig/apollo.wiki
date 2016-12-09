@@ -68,12 +68,11 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 1. 通过Java System Property
     * 我们可以通过Java的System Property设置`apollo.cluster`来指定运行时集群（注意key为全小写）
     * 例如，可以在程序启动时通过`-Dapollo.cluster=SomeCluster`来指定运行时的集群为SomeCluster
-    * 注意key为全大写
 
 2. 通过配置文件
     * 首先确保`/opt/settings/server.properties`（Mac/Linux）或`C:\opt\settings\server.properties`（Windows）在目标机器上存在
     * 在这个文件中，可以设置数据中心集群，如`idc=xxx`
-    * 注意key为全大写
+    * 注意key为全小写
 
 **Cluster Precedence**（集群顺序）
 
