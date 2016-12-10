@@ -55,7 +55,7 @@ Apollo客户端会把从服务端获取到的配置在本地文件系统缓存�
 
 本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
 * **Mac/Linux**: /opt/data/{_appId_}/config-cache
-* **Windows**: C:\opt\data\{_appId_}\config-cache
+* **Windows**: C:\opt\data\\{_appId_}\config-cache
 
 ###1.2.4 可选设置
 
