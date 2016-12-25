@@ -33,5 +33,5 @@ Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然�
 | 授权、审核、审计 | 界面上直接支持，而且支持修改、发布权限分离 | 需要通过git仓库设置，且不支持修改、发布权限分离 |                                                                            |
 | 实例配置监控     | 可以方便的看到当前哪些客户端在使用哪些配置   | 不支持                                          |                                                                            |
 | 配置获取性能     | 快，通过数据库访问，还有缓存支持         | 较慢，需要从git clone repository，然后从文件系统读取 |                                                                            |
-| 客户端支持       | 原生支持所有Java和.Net应用，提供API支持其它语言应用  | 支持Spring应用，提供annotation获取配置          | 对于Spring应用，Spring Cloud Config的客户端相对更方便一些。Apollo后续会支持和Spring整合                      |
+| 客户端支持       | 原生支持所有Java和.Net应用，提供API支持其它语言应用  | 支持Spring应用，提供annotation获取配置          | 对于Spring应用，Spring Cloud Config的客户端相对更方便一些。Apollo后续会支持和Spring整合。                      |
 
