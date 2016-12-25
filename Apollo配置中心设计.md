@@ -25,6 +25,7 @@
 * Config Service和Admin Service会向meta server注册服务，并保持心跳
 * Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port）
 * Client通过域名访问Meta Server获取Config Service服务列表（IP+Port）
+* Meta Server只是一个逻辑角色，在部署时和Config Service是在一个JVM进程中的
 
 ###1.3.4 Portal
 
