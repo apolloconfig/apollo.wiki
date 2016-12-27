@@ -234,8 +234,11 @@ Apollo Portal默认的用户实现是全局只有apollo一个账号，所以如�
   * **apollo.portal.address** Apollo Portal的地址。方便用户从邮件点击跳转到Apollo Portal查看详细的发布信息。
   * **email.supported.envs** 支持发送邮件的环境列表，英文逗号隔开。我们不希望发布邮件变成用户的垃圾邮件，只有某些环境下的发布动作才会发送邮件。
   * **email.sender** 邮件的发送人。
-  * **email.template.release** 发布邮件内容模板。将邮件内容模板化、可配置化，方便管理和变更邮件内容。
-  * **email.template.rollback**  回滚邮件内容模板。我们提供了[邮件模板样例](https://github.com/ctripcorp/apollo/wiki/%E9%82%AE%E4%BB%B6%E6%A8%A1%E6%9D%BF%E6%A0%B7%E4%BE%8B)，方便大家使用。
+  * **email.template.framework** 邮件内容模板框架。将邮件内容模板化、可配置化，方便管理和变更邮件内容。
+  * **email.template.release.module.diff** 发布邮件的diff模块。
+  * **email.template.rollback.module.diff** 回滚邮件的diff模块。
+  * **email.template.release.module.rules** 灰度发布的灰度规则模块。
+   我们提供了以上[邮件模板样例](https://github.com/ctripcorp/apollo/wiki/%E9%82%AE%E4%BB%B6%E6%A8%A1%E6%9D%BF%E6%A0%B7%E4%BE%8B)，方便大家使用。
 
 >注：运行时使用不同的实现是通过[Profiles](http://docs.spring.io/autorepo/docs/spring-boot/current/reference/html/boot-features-profiles.html)实现的，比如你自己的Email实现是在`custom` profile中的话，在打包脚本中可以指定-Dapollo_profile=dev,custom。其中`dev`是Apollo必须的一个profile，用于数据库的配置，`custom`是你自己实现的profile。同时需要注意在[EmailConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/EmailConfiguration.java)中修改默认实现的条件`@Profile({"!ctrip","!custom"})`。
 
