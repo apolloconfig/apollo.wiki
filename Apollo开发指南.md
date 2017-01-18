@@ -212,7 +212,14 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 
 Apollo Portal默认的用户实现是全局只有apollo一个账号，所以如果需要真实用户账号的话，需要接入SSO或其它类似的用户服务。
 
-我们在Portal定义了统一的User相关的接口，只需要自行实现即可。可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的两个实现：
+我们在Portal定义了统一的User相关的接口，只需要自行实现即可。
+接口说明如下：
+* UserService（Required）：用户服务，用来给Portal提供用户搜索相关功能
+* UserInfoHolder（Required）：从ThreadLocal上获取当前登录用户信息，SSO一般都是把当前登录用户信息放在线程ThreadLocal上
+* LogoutHandler（Optional）：用来实现登出功能
+* SsoHeartbeatHandler（Optional）：Portal页面如果长时间不刷新，登录信息会过期。通过此接口来刷新登录信息
+
+可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的两个实现：
 
 1. defaultimpl：默认实现，全局只有apollo一个账号
 2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
