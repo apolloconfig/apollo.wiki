@@ -19,6 +19,8 @@ AppId是应用的身份信息，是从服务端获取配置的一个重要信息
 
 ![app-id-location](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/app-id-location.png)
 
+> 注：app.id是用来标识应用身份的唯一id，格式为string。
+
 ###1.2.2 Environment
 
 Apollo支持应用在不同的环境有不同的配置，所以Environment是另一个从服务器获取配置的重要信息。
