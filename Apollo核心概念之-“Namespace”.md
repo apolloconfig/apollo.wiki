@@ -22,10 +22,10 @@ Apollo在创建项目的时候，都会默认创建一个“application”的Nam
 ### 4. Namespace的获取权限分类
 Namespace的获取权限分为两种：
   
-  * private (私有的)
+  * private （私有的）
   * public （公共的）
   
-这里的获取权限是相对于Apollo客户端来说的。类似于linux系统的文件访问权限，有些文件只能被所属的用户查看，有些文件则可以被所有的用户查看。
+这里的获取权限是相对于Apollo客户端来说的。
 
 #### 4.1 private权限
 private权限的Namespace，只能被所属的应用获取到。一个应用尝试获取其它应用private的Namespace，Apollo会报“404”异常。
