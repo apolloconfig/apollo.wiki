@@ -219,6 +219,8 @@ Spring的配置是有顺序的，如果多个property source都有同一个key�
 ```
 
 #### 3.2.1.1 基于Java的配置（推荐）
+相对于基于XML的配置，基于Java的配置是目前比较流行的方式，也是Spring Boot的默认配置方式。
+
 注意`@EnableApolloConfig`要和`@Configuration`一起使用，不然不会生效。
 
 1.注入默认namespace的配置到Spring中
