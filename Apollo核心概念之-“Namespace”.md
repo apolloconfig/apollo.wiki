@@ -19,19 +19,19 @@ Apollo在创建项目的时候，都会默认创建一个“application”的Nam
 ### 3. Namespace的格式有哪些？
 我们都知道配置文件有多种格式，例如：properties、xml、yml、yaml、json等。同样Namespace也具有这些格式。在Portal UI中可以看到“application”的Namespace上有一个“properties”标签。目前，考虑到其它格式使用场景较少，其它格式的Namespace只有超级管理员才能创建，后面考虑会把权限放开。
 
-### 4. Namespace的访问权限分类
-Namespace的访问权限有两种：
+### 4. Namespace的获取权限分类
+Namespace的获取权限分为两种：
   
   * private (私有的)
   * public （公共的）
   
-这里的访问权限是相对于Apollo客户端来说的。类似于linux系统的文件访问权限，有些文件只能被所属的用户编辑，有些文件则可以被所有的用户编辑。
+这里的获取权限是相对于Apollo客户端来说的。类似于linux系统的文件访问权限，有些文件只能被所属的用户查看，有些文件则可以被所有的用户查看。
 
 #### 4.1 private权限
-private权限的Namespace，只能被所属的应用访问。一个应用尝试访问其它应用private的Namespace，Apollo会报“404”异常。
+private权限的Namespace，只能被所属的应用获取到。一个应用尝试获取其它应用private的Namespace，Apollo会报“404”异常。
 
 #### 4.2 public权限
-public权限的Namespace，能被任何应用访问。
+public权限的Namespace，能被任何应用获取。
 
 ### 5. Namespace的分类
 
