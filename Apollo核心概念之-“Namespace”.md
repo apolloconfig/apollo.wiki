@@ -64,11 +64,13 @@ Namespace类型有三种：
 
 关联类型又可称为继承类型，关联类型具有private权限。关联类型的Namespace继承于公共类型的Namespace，用于覆盖公共Namespace的某些配置。例如公共的Namespace有两个配置项 
 ```
-k1 = v1, k2 = v2
+k1 = v1
+k2 = v2
 ```
 然后应用A有一个关联类型的Namespace关联了此公共Namespace，且覆盖了配置项k1=v3。那么在应用A实际运行时，获取到的公共Namespace的配置为：
 ```
-k1 = v3, k2 = v2
+k1 = v3
+k2 = v2
 ```
 
 ##### 5.3.2 使用场景
