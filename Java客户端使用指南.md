@@ -105,7 +105,9 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 #三、客户端用法
 
-##3.1 获取默认namespace的配置（application）
+## 3.1 API使用方式
+
+### 3.1.1 获取默认namespace的配置（application）
 ```java
 Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
 String someKey = "someKeyFromDefaultNamespace";
@@ -116,7 +118,7 @@ String value = config.getProperty(someKey, someDefaultValue);
 
 另外，配置值从内存中获取，所以不需要应用自己做缓存。
 
-##3.2 监听配置变化事件
+### 3.1.2 监听配置变化事件
 
 监听配置变化事件只在应用真的关心配置变化，需要在配置变化时得到通知时使用，比如：数据库连接串变化后需要重建连接等。
 
@@ -135,13 +137,263 @@ config.addChangeListener(new ConfigChangeListener() {
 });
 ```
 
-##3.3 获取公共Namespace的配置
+### 3.1.3 获取公共Namespace的配置
 ```java
 String somePublicNamespace = "CAT";
 Config config = ConfigService.getConfig(somePublicNamespace); //config instance is singleton for each namespace and is never null
 String someKey = "someKeyFromPublicNamespace";
 String someDefaultValue = "someDefaultValueForTheKey";
 String value = config.getProperty(someKey, someDefaultValue);
+```
+
+## 3.2 Spring整合方式
+
+### 3.2.1 配置
+Apollo也支持和Spring整合（Spring 3.1.1+），只需要做一些简单的配置就可以了。
+
+Apollo目前既支持比较传统的**_基于XML_**的配置，也支持目前比较流行的_**基于Java（推荐）**_的配置。
+
+#### 3.2.1.1 基于XML的配置
+_**注意要把apollo相关的xml namespace加到配置文件头上，不然会报xml语法错误。**_
+
+1.注入默认namespace的配置到Spring中
+
+```xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:apollo="http://www.ctrip.com/schema/apollo"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
+    <!-- 这个是最简单的配置形式，一般应用用这种形式就可以了，用来指示Apollo注入application namespace的配置到Spring环境中 -->
+    <apollo:config/>
+    <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
+        <property name="timeout" value="${timeout:100}"/>
+        <property name="batch" value="${batch:200}"/>
+    </bean>
+</beans>
+```
+
+2.注入多个namespace的配置到Spring中
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:apollo="http://www.ctrip.com/schema/apollo"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
+    <!-- 这个是最简单的配置形式，一般应用用这种形式就可以了，用来指示Apollo注入application namespace的配置到Spring环境中 -->
+    <apollo:config/>
+    <!-- 这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中 -->
+    <apollo:config namespaces="FX.apollo,FX.soa"/>
+    <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
+        <property name="timeout" value="${timeout:100}"/>
+        <property name="batch" value="${batch:200}"/>
+    </bean>
+</beans>
+```
+
+3.注入多个namespace，并且指定顺序
+
+Spring的配置是有顺序的，如果多个property source都有同一个key，那么最终是顺序在前的配置生效。
+
+<apollo:config>如果不指定order，那么默认是最低优先级。
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:apollo="http://www.ctrip.com/schema/apollo"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
+    <apollo:config order="2"/>
+    <!-- 这个是最复杂的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中，并且顺序在application前面 -->
+    <apollo:config namespaces="FX.apollo,FX.soa" order="1"/>
+    <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
+        <property name="timeout" value="${timeout:100}"/>
+        <property name="batch" value="${batch:200}"/>
+    </bean>
+</beans>
+```
+
+#### 3.2.1.1 基于Java的配置（推荐）
+注意`@EnableApolloConfig`要和`@Configuration`一起使用，不然不会生效。
+
+1.注入默认namespace的配置到Spring中
+
+```java
+//这个是最简单的配置形式，一般应用用这种形式就可以了，用来指示Apollo注入application namespace的配置到Spring环境中
+@Configuration
+@EnableApolloConfig
+public class AppConfig {
+  @Bean
+  public TestJavaConfigBean javaConfigBean() {
+    return new TestJavaConfigBean();
+  }
+}
+```
+
+2.注入多个namespace的配置到Spring中
+
+```java
+@Configuration
+@EnableApolloConfig
+public class SomeAppConfig {
+  @Bean
+  public TestJavaConfigBean javaConfigBean() {
+    return new TestJavaConfigBean();
+  }
+}
+   
+//这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中
+@Configuration
+@EnableApolloConfig({"FX.apollo", "FX.soa"})
+public class AnotherAppConfig {}
+```
+
+3.注入多个namespace，并且指定顺序
+
+```java
+//这个是最复杂的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中，并且顺序在application前面
+@Configuration
+@EnableApolloConfig(order = 2)
+public class SomeAppConfig {
+  @Bean
+  public TestJavaConfigBean javaConfigBean() {
+    return new TestJavaConfigBean();
+  }
+}
+@Configuration
+@EnableApolloConfig(value = {"FX.apollo", "FX.soa"}, order = 1)
+public class AnotherAppConfig {}
+```
+
+### 3.2.2 Spring Placeholder的使用
+Spring应用通常会使用Placeholder来注入配置，使用的格式形如${someKey:someDefaultValue}，如${timeout:100}。冒号前面的是key，冒号后面的是默认值。
+
+建议在实际使用时尽量给出默认值，以免由于key没有定义导致运行时错误。
+
+>注：出于安全性考虑，目前placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要修改placeholder的值，可以自己监听Apollo的ConfigChangeListener，然后通过自己的代码来更新placeholder的值。
+
+#### 3.2.2.1 XML使用方式
+假设我有一个TestXmlBean，它有两个配置项需要注入：
+
+```java
+public class TestXmlBean {
+  private int timeout;
+  private int batch;
+ 
+  public void setTimeout(int timeout) {
+    this.timeout = timeout;
+  }
+
+  public void setBatch(int batch) {
+    this.batch = batch;
+  }
+ 
+  public int getTimeout() {
+    return timeout;
+  }
+ 
+  public int getBatch() {
+    return batch;
+  }
+}
+```
+
+那么，我在XML中会使用如下方式来定义（假设应用默认的application namespace中有timeout和batch的配置项）：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:apollo="http://www.ctrip.com/schema/apollo"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
+    <apollo:config/>
+    <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
+        <property name="timeout" value="${timeout:100}"/>
+        <property name="batch" value="${batch:200}"/>
+    </bean>
+</beans>
+```
+
+#### 3.2.2.2 Java Config使用方式
+假设我有一个TestJavaConfigBean，通过Java Config的方式还可以使用@Value的方式注入：
+
+```java
+public class TestJavaConfigBean {
+  @Value("${timeout:100}")
+  private int timeout;
+  private int batch;
+ 
+  @Value("${batch:200}")
+  public void setBatch(int batch) {
+    this.batch = batch;
+  }
+ 
+  public int getTimeout() {
+    return timeout;
+  }
+ 
+  public int getBatch() {
+    return batch;
+  }
+}
+```
+
+在Configuration类中按照下面的方式使用（假设应用默认的application namespace中有timeout和batch的配置项）：
+
+```java
+@Configuration
+@EnableApolloConfig
+public class AppConfig {
+  @Bean
+  public TestJavaConfigBean javaConfigBean() {
+    return new TestJavaConfigBean();
+  }
+}
+```
+
+### 3.2.3 Spring Annotation支持
+Apollo同时还增加了两个新的Annotation来简化在Spring环境中的使用。
+
+1. @ApolloConfig
+    * 用来自动注入Config对象
+2. @ApolloConfigChangeListener
+    * 用来自动注册ConfigChangeListener
+
+使用样例如下：
+
+```java
+public class TestApolloAnnotationBean {
+  @ApolloConfig
+  private Config config; //inject config for namespace application
+  @ApolloConfig("application")
+  private Config anotherConfig; //inject config for namespace application
+  @ApolloConfig("FX.apollo")
+  private Config yetAnotherConfig; //inject config for namespace FX.apollo
+ 
+  //config change listener for namespace application
+  @ApolloConfigChangeListener
+  private void someOnChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+ 
+  //config change listener for namespace application
+  @ApolloConfigChangeListener("application")
+  private void anotherOnChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+ 
+  //config change listener for namespaces application and FX.apollo
+  @ApolloConfigChangeListener({"application", "FX.apollo"})
+  private void yetAnotherOnChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+}
 ```
 
 ##3.4 Demo
