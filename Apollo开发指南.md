@@ -1,11 +1,3 @@
-* [一、准备工作](#%E4%B8%80%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
-* [二、Maven Dependency](#%E4%BA%8Cmaven-dependency)
-* [三、客户端用法](#%E4%B8%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%A8%E6%B3%95)
-    * [3.1 API使用方式](#31-api%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F)
-    * [3.2 Spring整合方式](#32-spring%E6%95%B4%E5%90%88%E6%96%B9%E5%BC%8F)
-* [四、客户端设计](#%E5%9B%9B%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
-* [五、本地开发模式](#%E4%BA%94%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91%E6%A8%A1%E5%BC%8F)
-
 本文档介绍了如何在本地使用IDE编译、运行Apollo，从而可以帮助大家了解Apollo的内在运行机制，同时也为自定义开发做好准备。
 
 # 一、准备工作
