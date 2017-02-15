@@ -33,7 +33,7 @@ private权限的Namespace，只能被所属的应用获取到。一个应用尝�
 #### 4.2 public权限
 public权限的Namespace，能被任何应用获取。
 
-### 5. Namespace的分类
+### 5. Namespace的类型
 
 Namespace分类有三种：
 
