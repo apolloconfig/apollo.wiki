@@ -35,7 +35,7 @@ public权限的Namespace，能被任何应用获取。
 
 ### 5. Namespace的类型
 
-Namespace分类有三种：
+Namespace类型有三种：
 
   * 私有类型
   * 公共类型  
