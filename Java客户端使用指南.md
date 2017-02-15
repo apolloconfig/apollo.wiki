@@ -151,10 +151,10 @@ String value = config.getProperty(someKey, someDefaultValue);
 ### 3.2.1 配置
 Apollo也支持和Spring整合（Spring 3.1.1+），只需要做一些简单的配置就可以了。
 
-Apollo目前既支持比较传统的**_基于XML_**的配置，也支持目前比较流行的_**基于Java（推荐）**_的配置。
+Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较流行的`基于Java（推荐）`的配置。
 
 #### 3.2.1.1 基于XML的配置
-_**注意要把apollo相关的xml namespace加到配置文件头上，不然会报xml语法错误。**_
+>注：需要把apollo相关的xml namespace加到配置文件头上，不然会报xml语法错误。
 
 1.注入默认namespace的配置到Spring中
 
