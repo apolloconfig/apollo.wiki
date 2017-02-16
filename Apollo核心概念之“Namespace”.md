@@ -83,6 +83,15 @@ k2 = v2
 2. 如果只支持客户端项目可动态调整配置。客户端项目可以在Apollo “application” Namespace上配置一些配置项。在初始化service的时候，从Apollo上读取配置即可。这样做的坏处就是，每个项目都要自定义一些key，不统一。
 3. 那么如何完美支持以上需求呢？答案就是结合使用Apollo的公共类型的Namespace和关联类型的Namespace。RPC团队在Apollo上维护一个叫“rpc-client”的公共Namespace，在“rpc-client” Namespace上配置默认的参数值。rpc-client.jar里的代码读取“rpc-client”Namespace的配置即可。如果需要调整默认的配置，只需要修改公共类型“rpc-client” Namespace的配置。如果客户端项目想要自定义或动态修改某些配置项，只需要在Apollo 自己项目下关联“rpc-client”，就能创建关联类型“rpc-client”的Namespace。然后在关联类型“rpc-client”的Namespace下修改配置项即可。这里有一点需要指出的，那就是rpc-client.jar是在应用容器里运行的，所以rpc-client获取到的“rpc-client” Namespace的配置是应用的关联类型的Namespace加上公共类型的Namespace。
 
+#### 5.4 例子
+如下图所示，有三个应用：应用A、应用B、应用C。
+
+ * 应用A有两个私有类型的Namespace：application和NS-Private，以及一个关联类型的Namespace：NS-Public。
+ * 应用B有一个私有类型的Namespace：application，以及一个公共类型的Namespace：NS-Public。
+ * 应用C只有一个私有类型的Namespace：application
+ 
+![Namespace例子](https://github.com/ctripcorp/apollo/blob/master/doc/images/namespace-model-example.png)
+
 ##### 5.4.1 应用A获取Apollo配置
 ```java
   //application 
