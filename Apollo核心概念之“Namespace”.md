@@ -83,16 +83,6 @@ k2 = v2
 2. 如果只支持客户端项目可动态调整配置。客户端项目可以在Apollo “application” Namespace上配置一些配置项。在初始化service的时候，从Apollo上读取配置即可。这样做的坏处就是，每个项目都要自定义一些key，不统一。
 3. 那么如何完美支持以上需求呢？答案就是结合使用Apollo的公共类型的Namespace和关联类型的Namespace。RPC团队在Apollo上维护一个叫“rpc-client”的公共Namespace，在“rpc-client” Namespace上配置默认的参数值。rpc-client.jar里的代码读取“rpc-client”Namespace的配置即可。如果需要调整默认的配置，只需要修改公共类型“rpc-client” Namespace的配置。如果客户端项目想要自定义或动态修改某些配置项，只需要在Apollo 自己项目下关联“rpc-client”，就能创建关联类型“rpc-client”的Namespace。然后在关联类型“rpc-client”的Namespace下修改配置项即可。这里有一点需要指出的，那就是rpc-client.jar是在应用容器里运行的，所以rpc-client获取到的“rpc-client” Namespace的配置是应用的关联类型的Namespace加上公共类型的Namespace。
 
-#### 5.4 例子
-如下图所示，有三个应用：应用A、应用B、应用C。
-
-![Namespace例子](https://github.com/ctripcorp/apollo/blob/master/doc/images/namespace-model-example.png)
-
- * 应用A有两个私有类型的Namespace：application和NA，以及一个关联类型的Namespace：PA。
- * 应用B有一个私有类型的Namespace：application，以及一个公共类型的Namespace：PA。
- * 应用C只有一个私有类型的Namespace：application
- 
- 
 ##### 5.4.1 应用A获取Apollo配置
 ```
   //application 
@@ -100,16 +90,16 @@ k2 = v2
   appConfig.getProperty("k1", null); // k1 = v11
   appConfig.getProperty("k2", null); // k2 = v21
   
-  //NA
-  Config naConfig = ConfigService.getConfig("NA");
-  naConfig.getProperty("k1", null); // k1 = v3
-  naConfig.getProperty("k3", null); // k3 = v4
+  //NS-Private
+  Config privateConfig = ConfigService.getConfig("NS-Private");
+  privateConfig.getProperty("k1", null); // k1 = v3
+  privateConfig.getProperty("k3", null); // k3 = v4
   
-  //PA，覆盖公共类型配置的情况，k4被覆盖
-  Config paConfig = ConfigService.getConfig("PA");
-  paConfig.getProperty("k4", null); // k4 = v6 cover
-  paConfig.getProperty("k6", null); // k6 = v6
-  paConfig.getProperty("k7", null); // k7 = v7
+  //NS-Public，覆盖公共类型配置的情况，k4被覆盖
+  Config publicConfig = ConfigService.getConfig("NS-Public");
+  publicConfig.getProperty("k4", null); // k4 = v6 cover
+  publicConfig.getProperty("k6", null); // k6 = v6
+  publicConfig.getProperty("k7", null); // k7 = v7
 ```
 ##### 5.4.2 应用B获取Apollo配置
 ```
@@ -119,15 +109,15 @@ k2 = v2
   appConfig.getProperty("k2", null); // k2 = null
   appConfig.getProperty("k3", null); // k2 = v32
   
-  //NA，由于没有NA Namespace 所以会抛ApolloException
-  Config naConfig = ConfigService.getConfig("NA");
-  naConfig.getProperty("k1", null); //throw exception
+  //NS-Private，由于没有NS-Private Namespace 所以会抛ApolloException
+  Config privateConfig = ConfigService.getConfig("NS-Private");
+  privateConfig.getProperty("k1", null); //throw exception
   
-  //PA
-  Config paConfig = ConfigService.getConfig("PA");
-  paConfig.getProperty("k4", null); // k4 = v5
-  paConfig.getProperty("k6", null); // k6 = v6
-  paConfig.getProperty("k7", null); // k7 = v7
+  //NS-Public
+  Config publicConfig = ConfigService.getConfig("NS-Public");
+  publicConfig.getProperty("k4", null); // k4 = v5
+  publicConfig.getProperty("k6", null); // k6 = v6
+  publicConfig.getProperty("k7", null); // k7 = v7
 ```
 
 ##### 5.4.3 应用C获取Apollo配置
@@ -138,18 +128,47 @@ k2 = v2
   appConfig.getProperty("k2", null); // k2 = null
   appConfig.getProperty("k3", null); // k2 = v33
   
-  //NA，由于没有NA Namespace 所以会抛ApolloException
-  Config naConfig = ConfigService.getConfig("NA");
-  naConfig.getProperty("k1", null); //throw exception
+  //NS-Private，由于没有NS-Private Namespace 所以会抛ApolloException
+  Config privateConfig = ConfigService.getConfig("NS-Private");
+  privateConfig.getProperty("k1", null); //throw exception
   
-  //PA，公共类型的Namespace，任何项目都可以获取到
-  Config paConfig = ConfigService.getConfig("PA");
-  paConfig.getProperty("k4", null); // k4 = v5
-  paConfig.getProperty("k6", null); // k6 = v6
-  paConfig.getProperty("k7", null); // k7 = v7
+  //NS-Public，公共类型的Namespace，任何项目都可以获取到
+  Config publicConfig = ConfigService.getConfig("NS-Public");
+  publicConfig.getProperty("k4", null); // k4 = v5
+  publicConfig.getProperty("k6", null); // k6 = v6
+  publicConfig.getProperty("k7", null); // k7 = v7
 ```
+#### 5.4.4 ChangeListener
 
+以上代码例子中可以看到，在客户端Namespace映射成一个Config对象。Namespace配置变更的监听器是注册在Config对象上。
 
+所以在应用A中监听application的Namespace代码如下：
+```
+Config appConfig = ConfigService.getAppConfig();
+appConfig.addChangeListener(new ConfigChangeListener() {
+  public void onChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+})
+```
+在应用A中监听NS-Private的Namespace代码如下：
+```
+Config privateConfig = ConfigService.getConfig("NS-Private");
+privateConfig.addChangeListener(new ConfigChangeListener() {
+  public void onChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+})
+```
+在应用A、应用B、应用C中监听NS-Public的Namespace代码如下：
+```
+Config publicConfig = ConfigService.getConfig("NS-Public");
+publicConfig.addChangeListener(new ConfigChangeListener() {
+  public void onChange(ConfigChangeEvent changeEvent) {
+    //do something
+  }
+})
+```
  
 
 
