@@ -84,7 +84,7 @@ k2 = v2
 3. 那么如何完美支持以上需求呢？答案就是结合使用Apollo的公共类型的Namespace和关联类型的Namespace。RPC团队在Apollo上维护一个叫“rpc-client”的公共Namespace，在“rpc-client” Namespace上配置默认的参数值。rpc-client.jar里的代码读取“rpc-client”Namespace的配置即可。如果需要调整默认的配置，只需要修改公共类型“rpc-client” Namespace的配置。如果客户端项目想要自定义或动态修改某些配置项，只需要在Apollo 自己项目下关联“rpc-client”，就能创建关联类型“rpc-client”的Namespace。然后在关联类型“rpc-client”的Namespace下修改配置项即可。这里有一点需要指出的，那就是rpc-client.jar是在应用容器里运行的，所以rpc-client获取到的“rpc-client” Namespace的配置是应用的关联类型的Namespace加上公共类型的Namespace。
 
 ##### 5.4.1 应用A获取Apollo配置
-```
+```java
   //application 
   Config appConfig = ConfigService.getAppConfig();
   appConfig.getProperty("k1", null); // k1 = v11
@@ -102,7 +102,7 @@ k2 = v2
   publicConfig.getProperty("k7", null); // k7 = v7
 ```
 ##### 5.4.2 应用B获取Apollo配置
-```
+```java
   //application
   Config appConfig = ConfigService.getAppConfig();
   appConfig.getProperty("k1", null); // k1 = v12
@@ -121,7 +121,7 @@ k2 = v2
 ```
 
 ##### 5.4.3 应用C获取Apollo配置
-```
+```java
   //application
   Config appConfig = ConfigService.getAppConfig();
   appConfig.getProperty("k1", null); // k1 = v12
@@ -143,7 +143,7 @@ k2 = v2
 以上代码例子中可以看到，在客户端Namespace映射成一个Config对象。Namespace配置变更的监听器是注册在Config对象上。
 
 所以在应用A中监听application的Namespace代码如下：
-```
+```java
 Config appConfig = ConfigService.getAppConfig();
 appConfig.addChangeListener(new ConfigChangeListener() {
   public void onChange(ConfigChangeEvent changeEvent) {
@@ -152,7 +152,7 @@ appConfig.addChangeListener(new ConfigChangeListener() {
 })
 ```
 在应用A中监听NS-Private的Namespace代码如下：
-```
+```java
 Config privateConfig = ConfigService.getConfig("NS-Private");
 privateConfig.addChangeListener(new ConfigChangeListener() {
   public void onChange(ConfigChangeEvent changeEvent) {
@@ -161,7 +161,7 @@ privateConfig.addChangeListener(new ConfigChangeListener() {
 })
 ```
 在应用A、应用B、应用C中监听NS-Public的Namespace代码如下：
-```
+```java
 Config publicConfig = ConfigService.getConfig("NS-Public");
 publicConfig.addChangeListener(new ConfigChangeListener() {
   public void onChange(ConfigChangeEvent changeEvent) {
