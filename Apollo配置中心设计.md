@@ -11,6 +11,7 @@
 * 提供配置获取接口
 * 提供配置更新推送接口（基于Http long polling）
     * 服务端使用[Spring DeferredResult](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/context/request/async/DeferredResult.html)实现异步化，从而大大增加长连接数量
+    * 目前使用的tomcat embed默认配置是最多10000个连接（可以调整），使用了4C8G的虚拟机实测可以支撑10000个连接，所以满足需求（一个应用实例只会发起一个长连接）。
 * 接口服务对象为Apollo客户端
 
 ###1.3.2 Admin Service
