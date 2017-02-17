@@ -67,7 +67,7 @@ Namespace类型有三种：
 k1 = v1
 k2 = v2
 ```
-然后应用A有一个关联类型的Namespace关联了此公共Namespace，且覆盖了配置项k1=v3。那么在应用A实际运行时，获取到的公共Namespace的配置为：
+然后应用A有一个关联类型的Namespace关联了此公共Namespace，且覆盖了配置项k1，新值为v3。那么在应用A实际运行时，获取到的公共Namespace的配置为：
 ```
 k1 = v3
 k2 = v2
