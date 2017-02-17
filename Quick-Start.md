@@ -47,16 +47,16 @@ SHOW VARIABLES WHERE Variable_name = 'version';
 ## 1.3 下载Quick Start安装包
 我们准备好了一个Quick Start安装包，大家只需要下载到本地，就可以直接使用，免去了编译、打包过程。
 
-安装包共64M，如果访问github网速不给力的话，可以从百度网盘下载。
+安装包共50M，如果访问github网速不给力的话，可以从百度网盘下载。
 
 1. 从Github下载
     * checkout或下载[apollo-build-scripts项目](https://github.com/nobodyiam/apollo-build-scripts)
     * **由于Quick Start项目比较大，所以放在了另外的repository，请注意项目地址**
         * https://github.com/nobodyiam/apollo-build-scripts
 2. 从百度网盘下载
-    * 通过[网盘链接](https://pan.baidu.com/s/1pKCE9C3)下载
+    * 通过[网盘链接](https://pan.baidu.com/s/1i5xAGmT)下载
     * 下载到本地后，在本地解压apollo-build-scripts.zip
-3. 为啥安装包要64M这么大？
+3. 为啥安装包要50M这么大？
     * 因为这是一个可以自启动的jar包，里面包含了所有依赖jar包以及一个内置的tomcat容器
 
 # 二、安装步骤
