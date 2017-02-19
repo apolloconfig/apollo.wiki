@@ -226,7 +226,7 @@ Spring的配置是有顺序的，如果多个property source都有同一个key�
 </beans>
 ```
 
-#### 3.2.1.1 基于Java的配置（推荐）
+#### 3.2.1.2 基于Java的配置（推荐）
 相对于基于XML的配置，基于Java的配置是目前比较流行的方式，也是Spring Boot的默认配置方式。
 
 注意`@EnableApolloConfig`要和`@Configuration`一起使用，不然不会生效。
@@ -406,7 +406,7 @@ public class TestApolloAnnotationBean {
 }
 ```
 
-##3.4 Demo
+##3.3 Demo
 项目中有一个样例客户端的项目：`apollo-demo`，具体信息可以参考[Apollo开发指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)中的[2.3 Java样例客户端启动](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97#23-java%E6%A0%B7%E4%BE%8B%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%90%AF%E5%8A%A8)部分。
 
 #四、客户端设计
