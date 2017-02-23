@@ -6,6 +6,8 @@
 * [四、客户端设计](#%E5%9B%9B%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
 * [五、本地开发模式](#%E4%BA%94%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91%E6%A8%A1%E5%BC%8F)
 
+>注意：本文档适用对象是Apollo系统的使用者，如果你是公司内Apollo系统的开发者/维护人员，建议先参考[Apollo开发指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)。
+
 #一、准备工作
 ##1.1 环境要求
     
@@ -107,7 +109,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
         <artifactId>apollo-client</artifactId>
-        <version>0.5.0</version>
+        <version>0.6.0</version>
     </dependency>
 ```
 
