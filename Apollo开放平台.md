@@ -274,7 +274,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 * **Request Params** ：
 
 参数名 | 必选 | 类型 | 说明
---- | ---
+--- | --- | --- | ---
 operator | true | String | 删除配置的操作者，域账号
 
 * **返回值** ： 无
