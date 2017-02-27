@@ -14,6 +14,7 @@ Apollo提供了一套的Http REST接口，使第三方应用能够自己管理�
 * 第三方应用负责人
 
 Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应用，创建之前最好先查询此AppId是否已经创建。创建成功之后会生成一个token，如下图所示：
+[开放平台管理](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-open-manage.png)
 
 #### 2.2 给已注册的第三方应用授权
 第三方应用不应该能操作任何Namespace的配置，所以需要给token绑定可以操作的Namespace。Apollo管理员在 http://{portal_address}/open/manage.html 页面给token赋权。赋权之后，第三方应用就可以通过Apollo提供的Http REST接口来管理已授权的Namespace的配置了。
@@ -205,10 +206,10 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 
 参数名 | 必选 | 类型 | 说明
 ---- | --- | --- | ---
-key	| true |	String	| 配置的key，长度不能超过128个字符
-value |	true	| String	| 配置的value，长度不能超过20000个字符
-comment	| false |	String	| 配置的备注,长度不能超过1024个字符
-dataChangeCreatedBy	|true |	String | item的创建人，格式为域账号，也就是sso系统的User ID
+key | true | String | 配置的key，长度不能超过128个字符
+value |	true | String | 配置的value，长度不能超过20000个字符
+comment	| false | String | 配置的备注,长度不能超过1024个字符
+dataChangeCreatedBy | true | String | item的创建人，格式为域账号，也就是sso系统的User ID
 
 * **Request body sample** :
 
