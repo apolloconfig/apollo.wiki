@@ -274,8 +274,8 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 * **Request Params** ：
 
 参数名 | 必选 | 类型 | 说明
----- | ---
-operator | true	| String | 删除配置的操作者，域账号
+--- | ---
+operator | true | String | 删除配置的操作者，域账号
 
 * **返回值** ： 无
 
@@ -287,8 +287,8 @@ operator | true	| String | 删除配置的操作者，域账号
 * **Request Body** ：
 
 参数名 | 必选 | 类型 | 说明
----- | ---
-releaseTitle | true | String| 此次发布的标题，长度不能超过64个字符
+--- | ---
+releaseTitle | true | String | 此次发布的标题，长度不能超过64个字符
 releaseComment | false | String | 发布的备注，长度不能超过256个字符
 releasedBy | true | String | 发布人，域账号，注意：生产环境不允许发布人和编辑人为同一人。所以如果编辑人是zhanglea，发布人就不能再是zhanglea。
 
