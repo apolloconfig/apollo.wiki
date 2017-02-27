@@ -312,7 +312,7 @@ releasedBy | true | String | 发布人，域账号，注意：生产环境不允
     "name": "2016-08-11",
     "configurations": {
         "timeout": "3000",
-    }
+    },
     "comment": "修改timeout值",
     "dataChangeCreatedBy": "zhanglea",
     "dataChangeLastModifiedBy": "zhanglea",
@@ -334,9 +334,9 @@ releasedBy | true | String | 发布人，域账号，注意：生产环境不允
     "clusterName": "test",
     "namespaceName": "application",
     "name": "2016-08-11",
-    "configurations": {,
+    "configurations": {
         "timeout": "3000",
-    }
+    },
     "comment": "修改timeout值",
     "dataChangeCreatedBy": "zhanglea",
     "dataChangeLastModifiedBy": "zhanglea",
