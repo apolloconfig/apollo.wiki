@@ -43,10 +43,10 @@ namespaceName | 所管理的Namespace的名称
 
 ##### 3.2.1 获取App的环境，集群信息
 
-* URL: /openapi/v1/apps/{appId}/envclusters
-* Method: GET
-* Request Params: 无
-* 返回值Sample：
+* **URL** : http://{portal_address}/openapi/v1/apps/{appId}/envclusters
+* **Method** : GET
+* **Request Params** : 无
+* **返回值Sample**：
 
 ``` json
 [
@@ -76,10 +76,10 @@ namespaceName | 所管理的Namespace的名称
 
 ##### 3.2.2  获取集群下所有Namespace信息接口
 
-* URL:  /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces
-* Method: GET
-* Request Params: 无
-* 返回值Sample：
+* **URL** :  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces
+* **Method**: GET
+* **Request Params**: 无
+* **返回值Sample**:
 
 ``` json
 [
@@ -143,7 +143,7 @@ namespaceName | 所管理的Namespace的名称
 
 ##### 3.2.3 获取某个Namespace信息接口
 
-* **URL** ： /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}
+* **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}
 * **Method** ： GET
 * **Request Params** ：无
 * **返回值Sample** ：
@@ -178,7 +178,7 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 也就是说如果一个用户A修改了某个namespace的配置，那么在这个namespace发布前，只能由A修改，其它用户无法修改。同时，该用户A无法发布自己修改的配置，必须找另一个有发布权限的人操作。
 这个接口就是用来获取当前namespace是否有人锁定的接口。在非生产环境（FAT、UAT），该接口始终返回没有人锁定。
 
-* **URL** ：  /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/lock
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/lock
 * **Method** ： GET
 * **Request Params** ：无
 * **返回值 Sample（未锁定）** ： 
@@ -202,7 +202,7 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 
 ##### 3.2.5 新增配置接口 
 
-* **URL** ：  /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items
 * **Method** ： POST
 * **Request Params** ：无
 * **请求内容(Request Body, JSON格式)** ： 
@@ -230,19 +230,19 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 
 ``` json
   {
-    "key": "timeout"
-    "value": "3000"
-    "comment": "超时时间"
-    "dataChangeCreatedBy": "zhanglea"
-    "dataChangeLastModifiedBy": "zhanglea"
-    "dataChangeCreatedTime": "2016-08-11T12:06:41.818+0800"
+    "key": "timeout",
+    "value": "3000",
+    "comment": "超时时间",
+    "dataChangeCreatedBy": "zhanglea",
+    "dataChangeLastModifiedBy": "zhanglea",
+    "dataChangeCreatedTime": "2016-08-11T12:06:41.818+0800",
     "dataChangeLastModifiedTime": "2016-08-11T12:06:41.818+0800"
 }
 ```
 
 ##### 3.2.6 修改配置接口
 
-* **URL** ：  /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
 * **Method** ： PUT
 * **Request Params** ：无
 * **请求内容(Request Body, JSON格式)** ： 
@@ -269,7 +269,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 
 ##### 3.2.7 删除配置接口
 
-* **URL** ： /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}?operator={operator}
+* **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}?operator={operator}
 * **Method** ： DELETE
 * **Request Params** ：
 
@@ -281,7 +281,7 @@ operator | true | String | 删除配置的操作者，域账号
 
 ##### 3.2.8 发布配置接口
 
-* **URL** ： /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases
+* **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases
 * **Method** ： POST
 * **Request Params** ：无
 * **Request Body** ：
@@ -306,41 +306,41 @@ releasedBy | true | String | 发布人，域账号，注意：生产环境不允
 
 ``` json
 {
-    "appId": "test-0620-01"
-    "clusterName": "test"
-    "namespaceName": "application"
-    "name": "2016-08-11"
+    "appId": "test-0620-01",
+    "clusterName": "test",
+    "namespaceName": "application",
+    "name": "2016-08-11",
     "configurations": {
-        "timeout": "3000"
+        "timeout": "3000",
     }
-    "comment": "修改timeout值"
-    "dataChangeCreatedBy": "zhanglea"
-    "dataChangeLastModifiedBy": "zhanglea"
-    "dataChangeCreatedTime": "2016-08-11T14:03:46.232+0800"
+    "comment": "修改timeout值",
+    "dataChangeCreatedBy": "zhanglea",
+    "dataChangeLastModifiedBy": "zhanglea",
+    "dataChangeCreatedTime": "2016-08-11T14:03:46.232+0800",
     "dataChangeLastModifiedTime": "2016-08-11T14:03:46.235+0800"
 }
 ```
 
 ##### 3.2.9 获取某个Namespace当前生效的已发布配置接口 
 
-* **URL** ：  /openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases/latest
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases/latest
 * **Method** ： GET
 * **Request Params** ：无
 * **返回值Sample** ：
 
 ``` json
 {
-    "appId": "test-0620-01"
-    "clusterName": "test"
-    "namespaceName": "application"
-    "name": "2016-08-11"
-    "configurations": {
-        "timeout": "3000"
+    "appId": "test-0620-01",
+    "clusterName": "test",
+    "namespaceName": "application",
+    "name": "2016-08-11",
+    "configurations": {,
+        "timeout": "3000",
     }
-    "comment": "修改timeout值"
-    "dataChangeCreatedBy": "zhanglea"
-    "dataChangeLastModifiedBy": "zhanglea"
-    "dataChangeCreatedTime": "2016-08-11T14:03:46.232+0800"
+    "comment": "修改timeout值",
+    "dataChangeCreatedBy": "zhanglea",
+    "dataChangeLastModifiedBy": "zhanglea",
+    "dataChangeCreatedTime": "2016-08-11T14:03:46.232+0800",
     "dataChangeLastModifiedTime": "2016-08-11T14:03:46.235+0800"
 }
 ```
