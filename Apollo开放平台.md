@@ -21,12 +21,13 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
 第三方应用不应该能操作任何Namespace的配置，所以需要给token绑定可以操作的Namespace。Apollo管理员在 http://{portal_address}/open/manage.html 页面给token赋权。赋权之后，第三方应用就可以通过Apollo提供的Http REST接口来管理已授权的Namespace的配置了。
 
 #### 2.3 第三方应用调用Http REST接口
-授权成功之后，第三方应用就可以通过Http REST接口来管理相应的Namespace的配置了。需要注意的是：
- * 在调用接口时需要在Http Header中增加一个 Authorization字段，字段值为申请的token
- * Http 的Content-Type需要设置成 application/json;charset=UTF-8
+第三方应用在调用接口时，需要设置注意以下两点：
+ * Http Header中增加一个Authorization字段，字段值为申请的token
+ * Http Header的Content-Type字段需要设置成application/json;charset=UTF-8
  
-#### 注意
+#### 2.4 注意
 目前 http://{portal_address}/open/manage.html 页面只有master分支上才有此功能，下一个release版本会发布此功能。
+
 ### 三、 接口文档
 
 #### 3.1 URL路径参数说明
