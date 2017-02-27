@@ -26,7 +26,7 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
  * Http Header的Content-Type字段需要设置成application/json;charset=UTF-8
  
 #### 2.4 注意
-目前 http://{portal_address}/open/manage.html <span style="color:red">页面只有master分支上才有此功能，下一个release版本会发布此功能。</span>
+目前 http://{portal_address}/open/manage.html 页面只有master分支上才有此功能，下一个release版本会发布此功能。
 
 ### 三、 接口文档
 
