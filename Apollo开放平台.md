@@ -32,11 +32,12 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
 
 #### 3.1 URL路径参数说明
   
-  * env (所管理的配置环境)
-  * appId (所管理的配置AppId)
-  * clusterName (所管理的配置集群名， 一般情况下传入 default 即可。
-如果是特殊集群，传入相应集群的名称即可)
-  * namespaceName （所管理的Namespace的名称）
+参数名 | 参数说明
+--- | ---
+env | 所管理的配置环境
+appId | 所管理的配置AppId
+clusterName | 所管理的配置集群名， 一般情况下传入 default 即可。如果是特殊集群，传入相应集群的名称即可
+namespaceName | 所管理的Namespace的名称
   
 #### 3.2 API接口列表
 
