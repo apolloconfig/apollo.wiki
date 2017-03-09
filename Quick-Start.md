@@ -152,6 +152,11 @@ Portal started. You can visit http://localhost:8070 now!
 
 > 注：在启动apollo-configservice的过程中会在日志中输出eureka注册失败的信息，如`com.sun.jersey.api.client.ClientHandlerException: java.net.ConnectException: Connection refused`。需要注意的是，这个是预期的情况，因为apollo-configservice需要向Meta Server（它自己）注册服务，但是因为在启动过程中，自己还没起来，所以会报这个错。后面会进行重试的动作，所以等自己服务起来后就会注册正常了。
 
+## 3.4 注意
+Quick Start只是用来帮助大家快速体验Apollo项目，具体公司部署时请参考[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)。
+
+
+另外需要注意的是Quick Start不支持增加环境。
 # 四、使用Apollo配置中心
 ## 4.1 使用样例项目
 
