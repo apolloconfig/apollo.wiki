@@ -155,8 +155,8 @@ Portal started. You can visit http://localhost:8070 now!
 ## 3.4 注意
 Quick Start只是用来帮助大家快速体验Apollo项目，具体实际使用时请参考：[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)。
 
+另外需要注意的是Quick Start不支持增加环境，只有通过自己部署源码打出来的包才可以新增环境，同样请参考：[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)
 
-另外需要注意的是Quick Start不支持增加环境，只要通过自己部署源码打出来的包才可以新增环境，同样请参考：[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)
 # 四、使用Apollo配置中心
 ## 4.1 使用样例项目
 
