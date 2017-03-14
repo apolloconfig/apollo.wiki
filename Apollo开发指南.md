@@ -218,6 +218,8 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 > 详见[https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging/Spi](https://github.com/ctripcorp/apollo.net/tree/master/Apollo/Logging/Spi)
 
 # 三、开发
+## 模块依赖图
+[模块依赖图](https://github.com/ctripcorp/apollo/blob/master/doc/images/module-dependency.png)
 ## 3.1 Portal接入SSO
 
 Apollo Portal默认的用户实现是全局只有apollo一个账号，所以如果需要真实用户账号的话，需要接入SSO或其它类似的用户服务。
