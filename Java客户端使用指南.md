@@ -8,17 +8,17 @@
 
 >注意：本文档适用对象是Apollo系统的使用者，如果你是公司内Apollo系统的开发者/维护人员，建议先参考[Apollo开发指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)。
 
-#一、准备工作
-##1.1 环境要求
+# 一、准备工作
+## 1.1 环境要求
     
 * Java: 1.7+
 * Guava: 15.0+
     * Apollo客户端默认会引用Guava 19，如果你的项目引用了其它版本，请确保版本号大于等于15.0
 
-##1.2 必选设置
+## 1.2 必选设置
 Apollo客户端依赖于`AppId`，`Environment`等环境信息来工作，所以请确保阅读下面的说明并且做正确的配置：
 
-###1.2.1 AppId
+### 1.2.1 AppId
 
 AppId是应用的身份信息，是从服务端获取配置的一个重要信息。
 
@@ -31,7 +31,7 @@ AppId是应用的身份信息，是从服务端获取配置的一个重要信息
 
 > 注：app.id是用来标识应用身份的唯一id，格式为string。
 
-###1.2.2 Environment
+### 1.2.2 Environment
 
 Apollo支持应用在不同的环境有不同的配置，所以Environment是另一个从服务器获取配置的重要信息。
 
@@ -62,14 +62,14 @@ env=DEV
 * UAT
 * PRO
 
-###1.2.3 本地缓存路径
+### 1.2.3 本地缓存路径
 Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
 
 本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
 * **Mac/Linux**: /opt/data/{_appId_}/config-cache
 * **Windows**: C:\opt\data\\{_appId_}\config-cache
 
-###1.2.4 可选设置
+### 1.2.4 可选设置
 
 **Cluster**（集群）
 
@@ -104,7 +104,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 4. 如果`apollo.cluster`和`idc`都没有指定：
     * 我们会从默认的集群（`default`）加载配置
 
-#二、Maven Dependency
+# 二、Maven Dependency
 ```xml
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
@@ -113,7 +113,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     </dependency>
 ```
 
-#三、客户端用法
+# 三、客户端用法
 
 ## 3.1 API使用方式
 
@@ -410,10 +410,10 @@ public class TestApolloAnnotationBean {
 }
 ```
 
-##3.3 Demo
+## 3.3 Demo
 项目中有一个样例客户端的项目：`apollo-demo`，具体信息可以参考[Apollo开发指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)中的[2.3 Java样例客户端启动](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97#23-java%E6%A0%B7%E4%BE%8B%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%90%AF%E5%8A%A8)部分。
 
-#四、客户端设计
+# 四、客户端设计
 ![client-architecture](https://github.com/ctripcorp/apollo/raw/master/doc/images/client-architecture.png)
 
 上图简要描述了Apollo客户端的实现原理：
@@ -428,7 +428,7 @@ public class TestApolloAnnotationBean {
     * 在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置
 5. 应用程序可以从Apollo客户端获取最新的配置、订阅配置更新通知
 
-#五、本地开发模式
+# 五、本地开发模式
 
 Apollo客户端还支持本地开发模式，这个主要用于当开发环境无法连接Apollo服务器的时候，比如在邮轮、飞机上做相关功能开发。
 
@@ -436,7 +436,7 @@ Apollo客户端还支持本地开发模式，这个主要用于当开发环境�
 
 可以通过下面的步骤开启Apollo本地开发模式。
 
-##5.1 修改环境
+## 5.1 修改环境
 修改/opt/settings/server.properties（Mac/Linux）或C:\opt\settings\server.properties（Windows）文件，设置env为Local：
 ```properties
 env=Local
@@ -445,7 +445,7 @@ env=Local
 ##准备本地配置文件
 在本地开发模式下，Apollo客户端会从本地读取文件，所以我们需要事先准备好配置文件。
 
-###5.2.1 本地配置目录
+### 5.2.1 本地配置目录
 本地配置目录位于：
 * **Mac/Linux**: /opt/data/{_appId_}/config-cache
 * **Windows**: C:\opt\data\\{_appId_}\config-cache
@@ -456,7 +456,7 @@ appId就是应用的appId，如100004458。
 
 **【小技巧】**推荐的方式是先在普通模式下使用Apollo，这样Apollo会自动创建该目录并在目录下生成配置文件。
 
-###5.2.2 本地配置文件
+### 5.2.2 本地配置文件
 本地配置文件需要按照一定的文件名格式放置于本地配置目录下，文件名格式如下：
 
 **_{appId}+{cluster}+{namespace}.properties_**
@@ -472,5 +472,5 @@ request.timeout=2000
 batch=2000
 ```
 
-###5.3 修改配置
+### 5.3 修改配置
 在本地开发模式下，Apollo不会实时监测文件内容是否有变化，所以如果修改了配置，需要重启应用生效。
