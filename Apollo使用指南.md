@@ -5,7 +5,7 @@
 * [四、多个AppId使用同一份配置](#%E5%9B%9B%E5%A4%9A%E4%B8%AAappid%E4%BD%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%BB%BD%E9%85%8D%E7%BD%AE)
 * [五、灰度发布使用指南](#%E4%BA%94%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
 
-#名词解释
+# 名词解释
 * 普通应用
     * 普通应用指的是独立运行的程序，如
         * Web应用程序
@@ -16,7 +16,7 @@
         * .Net的dll文件
 
 # 一、普通应用接入指南
-##1.1 创建项目
+## 1.1 创建项目
 要使用Apollo，第一步需要创建项目。
 
 1. 打开apollo-portal主页
@@ -33,8 +33,8 @@
     创建成功后，会自动跳转到项目首页
 ![app-created](https://github.com/ctripcorp/apollo/blob/master/doc/images/app-created.png)
 
-##1.2 项目权限分配
-###1.2.1 项目管理员权限
+## 1.2 项目权限分配
+### 1.2.1 项目管理员权限
 
 项目管理员拥有以下权限：
 
@@ -51,7 +51,7 @@
     * ![app-permission-search-user](https://github.com/ctripcorp/apollo/blob/master/doc/images/app-permission-search-user.png)
     * ![app-permission-user-added](https://github.com/ctripcorp/apollo/blob/master/doc/images/app-permission-user-added.png)
 
-###1.2.1 配置编辑、发布权限
+### 1.2.1 配置编辑、发布权限
 配置权限分为编辑和发布：
 
 * 编辑权限允许用户在Apollo界面上创建、修改、删除配置
@@ -71,10 +71,10 @@
 3. 分配发布权限
     * ![namespace-publish-permission](https://github.com/ctripcorp/apollo/blob/master/doc/images/namespace-publish-permission.png)
 
-##1.3 添加配置项
+## 1.3 添加配置项
 编辑配置需要拥有这个Namespace的编辑权限，如果发现没有新增配置按钮，可以找项目管理员授权。
 
-###1.3.1 通过表格模式添加配置
+### 1.3.1 通过表格模式添加配置
 
 1. 点击新增配置
     * ![create-item-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/create-item-entry.png)
@@ -85,7 +85,7 @@
 3. 点击提交
     * ![item-created](https://github.com/ctripcorp/apollo/blob/master/doc/images/item-created.png)
 
-###1.3.2 通过文本模式编辑
+### 1.3.2 通过文本模式编辑
 Apollo除了支持表格模式，逐个添加、修改配置外，还提供文本模式批量添加、修改。
 这个对于从已有的properties文件迁移尤其有用。
 
@@ -98,7 +98,7 @@ Apollo除了支持表格模式，逐个添加、修改配置外，还提供文�
 3. 输入配置项，并点击提交修改
 ![text-mode-config-submit](https://github.com/ctripcorp/apollo/blob/master/doc/images/text-mode-config-submit.png)
 
-##1.4 发布配置
+## 1.4 发布配置
 配置只有在发布后才会真的被应用使用到，所以在编辑完配置后，需要发布配置。
 
 发布配置需要拥有这个Namespace的发布权限，如果发现没有发布按钮，可以找项目管理员授权。
@@ -109,15 +109,15 @@ Apollo除了支持表格模式，逐个添加、修改配置外，还提供文�
 2. 填写发布相关信息，点击发布
 ![publish-detail](https://github.com/ctripcorp/apollo/blob/master/doc/images/hermes-portal-publish-detail.png)
 
-##1.5 应用读取配置
+## 1.5 应用读取配置
 配置发布成功后，应用就可以通过Apollo客户端读取到配置了。
 
 Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文档](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)：
 
 如果应用使用了其它语言，也可以通过直接访问Http接口获取配置，具体可以参考[其它语言客户端接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%85%B6%E5%AE%83%E8%AF%AD%E8%A8%80%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
 
-#二、公共组件接入指南
-##2.1 公共组件和普通应用的区别
+# 二、公共组件接入指南
+## 2.1 公共组件和普通应用的区别
 
 公共组件是指那些发布给其它应用使用的客户端代码，比如CAT客户端、Hermes Producer客户端等。
 
@@ -125,7 +125,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 通常情况下，这类组件所用到的配置由原始开发团队维护，不过由于实际应用的运行时、环境各不一样，所以我们也允许应用在实际使用时能够覆盖公共组件的部分配置。
 
-##2.2 公共组件接入步骤
+## 2.2 公共组件接入步骤
 
 公共组件的接入步骤，和普通应用几乎一致，唯一的区别是公共组件需要创建自己唯一的Namespace。
 
@@ -134,7 +134,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 1. [创建项目](#11-%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE)
 2. [项目管理员权限](#121-%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86%E5%91%98%E6%9D%83%E9%99%90)
 
-###2.2.1 创建Namespace
+### 2.2.1 创建Namespace
 
 创建Namespace需要项目管理员权限，如果发现没有添加Namespace按钮，可以找项目管理员授权。
 
@@ -162,11 +162,11 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 6. 点击“返回”回到项目页面
 
-###2.2.2 添加配置项
+### 2.2.2 添加配置项
 
 编辑配置需要拥有这个Namespace的编辑权限，如果发现没有新增配置按钮，可以找项目管理员授权。
 
-####2.2.2.1 通过表格模式添加配置
+#### 2.2.2.1 通过表格模式添加配置
 
 1. 点击新增配置
 ![public-namespace-edit-item-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/public-namespace-edit-item-entry.png)
@@ -177,10 +177,10 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 3. 点击提交
 ![public-namespace-item-created](https://github.com/ctripcorp/apollo/blob/master/doc/images/public-namespace-item-created.png)
 
-####2.2.2.3 通过文本模式编辑
+#### 2.2.2.3 通过文本模式编辑
 这部分和普通应用一致，具体步骤请参见[1.3.2 通过文本模式编辑](#132-%E9%80%9A%E8%BF%87%E6%96%87%E6%9C%AC%E6%A8%A1%E5%BC%8F%E7%BC%96%E8%BE%91)。
 
-###2.2.3 发布配置
+### 2.2.3 发布配置
 
 配置只有在发布后才会真的被应用使用到，所以在编辑完配置后，需要发布配置。
 
@@ -192,7 +192,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 2. 填写发布相关信息，点击发布
 ![public-namespace-publish-items](https://github.com/ctripcorp/apollo/blob/master/doc/images/public-namespace-publish-items.png)
 
-###2.2.4 应用读取配置
+### 2.2.4 应用读取配置
 
 配置发布成功后，应用就可以通过Apollo客户端读取到配置了。
 
@@ -202,12 +202,12 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 对于公共组件的配置读取，可以参考上述文档中的“获取公共Namespace的配置”部分。
 
-##2.3 应用覆盖公用组件配置步骤
+## 2.3 应用覆盖公用组件配置步骤
 前面提到，通常情况下，公共组件所用到的配置由原始开发团队维护，不过由于实际应用的运行时、环境各不一样，所以我们也允许应用在实际使用时能够覆盖公共组件的部分配置。
 
 这里就讲一下应用如何覆盖公用组件的配置，简单起见，假设apollo-portal应用使用了hermes producer客户端，并且希望调整hermes的批量发送大小。
 
-###2.3.1 关联公共组件Namespace
+### 2.3.1 关联公共组件Namespace
 
 1. 进入使用公共组件的应用项目首页，点击左侧的添加Namespace按钮
     * 所以，在这个例子中，我们需要进入apollo-portal的首页。
@@ -225,7 +225,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 4. 点击“返回”回到项目页面
 
-###2.3.2 覆盖公用组件配置
+### 2.3.2 覆盖公用组件配置
 
 1. 点击新增配置
 ![override-public-namespace-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/override-public-namespace-entry.png)
@@ -236,7 +236,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 3. 点击提交
 ![override-public-namespace-item-done](https://github.com/ctripcorp/apollo/blob/master/doc/images/override-public-namespace-item-done.png)
 
-###2.3.3 发布配置
+### 2.3.3 发布配置
 
 配置只有在发布后才会真的被应用使用到，所以在编辑完配置后，需要发布配置。
 
@@ -250,13 +250,13 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 3. 配置发布成功后，hermes producer客户端在apollo-portal应用里面运行时读取到的sender.batchSize的值就是1000。
 
-#三、集群独立配置说明
+# 三、集群独立配置说明
 
 在有些特殊情况下，应用有需求对不同的集群做不同的配置，比如部署在A机房的应用连接的es服务器地址和部署在B机房的应用连接的es服务器地址不一样。
 
 在这种情况下，可以通过在Apollo创建不同的集群来解决。
 
-##3.1 创建集群
+## 3.1 创建集群
 
 创建集群需要项目管理员权限，如果发现没有添加集群按钮，可以找项目管理员授权。
 
@@ -273,7 +273,7 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 5. 如果应用还在其它机房部署了应用，那么在上述的配置下，会读到default集群下的配置。
 
-#四、多个AppId使用同一份配置
+# 四、多个AppId使用同一份配置
 
 在一些情况下，尽管应用本身不是公共组件，但还是需要在多个AppId之间共用同一份配置，比如同一个产品的不同项目：XX-Web, XX-Service, XX-Job等。
 
