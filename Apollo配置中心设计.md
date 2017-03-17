@@ -1,12 +1,14 @@
-#一、总体设计
-##1.1 基础模型
+# 一、总体设计
+
+## 1.1 基础模型
 ![basic-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/basic-architecture.png)
 
-##1.2 架构模块
+## 1.2 架构模块
 ![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
 
-##1.3 各模块概要介绍
-###1.3.1 Config Service
+## 1.3 各模块概要介绍
+
+### 1.3.1 Config Service
 
 * 提供配置获取接口
 * 提供配置更新推送接口（基于Http long polling）
@@ -14,13 +16,13 @@
     * 目前使用的tomcat embed默认配置是最多10000个连接（可以调整），使用了4C8G的虚拟机实测可以支撑10000个连接，所以满足需求（一个应用实例只会发起一个长连接）。
 * 接口服务对象为Apollo客户端
 
-###1.3.2 Admin Service
+### 1.3.2 Admin Service
 
 * 提供配置管理接口
 * 提供配置修改、发布等接口
 * 接口服务对象为Portal
 
-###1.3.3 Meta Server
+### 1.3.3 Meta Server
 
 * 基于[Eureka](https://github.com/Netflix/eureka)和[Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)提供服务注册和发现
 * Config Service和Admin Service会向meta server注册服务，并保持心跳
@@ -28,20 +30,21 @@
 * Client通过域名访问Meta Server获取Config Service服务列表（IP+Port）
 * Meta Server只是一个逻辑角色，在部署时和Config Service是在一个JVM进程中的
 
-###1.3.4 Portal
+### 1.3.4 Portal
 
 * 提供Web界面供用户管理配置
 * 通过Meta Server获取Admin Service服务列表（IP+Port），通过IP+Port访问服务
 * 在Portal侧做load balance、错误重试
 
-###1.3.5 Client
+### 1.3.5 Client
 
 * Apollo提供的客户端程序，为应用提供配置获取、实时更新等功能
 * 通过Meta Server获取Config Service服务列表（IP+Port），通过IP+Port访问服务
 * 在Client侧做load balance、错误重试
 
-##1.4 E-R Diagram
-###1.4.1 主体E-R Diagram
+## 1.4 E-R Diagram
+
+### 1.4.1 主体E-R Diagram
 ![apollo-erd](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-erd.png)
 
 * **App**
@@ -61,7 +64,7 @@
 * **Audit**
     * 审计信息，记录用户在何时使用何种方式操作了哪个实体。
 
-###1.4.2 权限相关E-R Diagram
+### 1.4.2 权限相关E-R Diagram
 ![apollo-erd-role-permission](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-erd-role-permission.png)
 
 * **User**
@@ -84,7 +87,7 @@
 * **ConsumerAudit**
     * 第三方应用访问审计
 
-#二、客户端设计
+# 二、客户端设计
 ![client-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/client-architecture.png)
 
 上图简要描述了Apollo客户端的实现原理：
@@ -99,7 +102,7 @@
     * 在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置
 5. 应用程序可以从Apollo客户端获取最新的配置、订阅配置更新通知
 
-#三、可用性考虑
+# 三、可用性考虑
 
 | 场景                   | 影响                                 | 降级                                  | 原因                                                                                    |
 |------------------------|--------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------|
