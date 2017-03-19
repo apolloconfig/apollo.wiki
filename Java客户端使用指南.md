@@ -358,7 +358,7 @@ public class TestJavaConfigBean {
 }
 ```
 
-在Configuration类中按照下面的方式使用（假设应用默认的application namespace中有timeout和batch的配置项）：
+在Configuration类中按照下面的方式使用（假设应用默认的application namespace中有`timeout`和`batch`的配置项）：
 
 ```java
 @Configuration
@@ -367,6 +367,40 @@ public class AppConfig {
   @Bean
   public TestJavaConfigBean javaConfigBean() {
     return new TestJavaConfigBean();
+  }
+}
+```
+
+#### 3.2.2.3 ConfigurationProperties使用方式
+Spring Boot提供了[@ConfigurationProperties](http://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/context/properties/ConfigurationProperties.html)把配置注入到bean对象中。
+
+Apollo也支持这种方式，下面的例子会把`redis.cache.expireSeconds`和`redis.cache.commandTimeout`分别注入到SampleRedisConfig的`expireSeconds`和`commandTimeout`字段中。
+
+```java
+@ConfigurationProperties(prefix = "redis.cache")
+public class SampleRedisConfig {
+  private int expireSeconds;
+  private int commandTimeout;
+
+  public void setExpireSeconds(int expireSeconds) {
+    this.expireSeconds = expireSeconds;
+  }
+
+  public void setCommandTimeout(int commandTimeout) {
+    this.commandTimeout = commandTimeout;
+  }
+}
+```
+
+在Configuration类中按照下面的方式使用（假设应用默认的application namespace中有`redis.cache.expireSeconds`和`redis.cache.commandTimeout`的配置项）：
+
+```java
+@Configuration
+@EnableApolloConfig
+public class AppConfig {
+  @Bean
+  public SampleRedisConfig sampleRedisConfig() {
+    return new SampleRedisConfig();
   }
 }
 ```
