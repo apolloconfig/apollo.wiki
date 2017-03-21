@@ -124,7 +124,7 @@ String someKey = "someKeyFromDefaultNamespace";
 String someDefaultValue = "someDefaultValueForTheKey";
 String value = config.getProperty(someKey, someDefaultValue);
 ```
-通过上述的_**config.getProperty**_可以获取到someKey对应的实时最新的配置值。
+通过上述的**config.getProperty**可以获取到someKey对应的实时最新的配置值。
 
 另外，配置值从内存中获取，所以不需要应用自己做缓存。
 
@@ -132,7 +132,7 @@ String value = config.getProperty(someKey, someDefaultValue);
 
 监听配置变化事件只在应用真的关心配置变化，需要在配置变化时得到通知时使用，比如：数据库连接串变化后需要重建连接等。
 
-如果只是希望每次都取到最新的配置的话，只需要按照上面的例子，调用_**config.getProperty**_即可。
+如果只是希望每次都取到最新的配置的话，只需要按照上面的例子，调用**config.getProperty**即可。
 ```java
 Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
 config.addChangeListener(new ConfigChangeListener() {
