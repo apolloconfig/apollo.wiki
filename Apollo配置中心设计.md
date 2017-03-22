@@ -24,19 +24,25 @@
 
 ### 1.3.3 Meta Server
 
-* 基于[Eureka](https://github.com/Netflix/eureka)和[Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)提供服务注册和发现
-* Config Service和Admin Service会向meta server注册服务，并保持心跳
 * Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port）
 * Client通过域名访问Meta Server获取Config Service服务列表（IP+Port）
+* Meta Server从Eureka获取Config Service和Admin Service的服务信息，相当于是一个Eureka Client
+* 增设一个Meta Server的角色主要是为了封装服务发现的细节，对Portal和Client而言，永远通过一个Http接口获取Admin Service和Config Service的服务信息，而不需要关心背后实际的服务注册和发现组件
 * Meta Server只是一个逻辑角色，在部署时和Config Service是在一个JVM进程中的
 
-### 1.3.4 Portal
+### 1.3.4 Eureka
+
+* 基于[Eureka](https://github.com/Netflix/eureka)和[Spring Cloud Netflix](https://cloud.spring.io/spring-cloud-netflix/)提供服务注册和发现
+* Config Service和Admin Service会向Eureka注册服务，并保持心跳
+* 为了简单起见，目前Eureka在部署时和Config Service是在一个JVM进程中的（通过Spring Cloud Netflix）
+
+### 1.3.5 Portal
 
 * 提供Web界面供用户管理配置
 * 通过Meta Server获取Admin Service服务列表（IP+Port），通过IP+Port访问服务
 * 在Portal侧做load balance、错误重试
 
-### 1.3.5 Client
+### 1.3.6 Client
 
 * Apollo提供的客户端程序，为应用提供配置获取、实时更新等功能
 * 通过Meta Server获取Config Service服务列表（IP+Port），通过IP+Port访问服务
