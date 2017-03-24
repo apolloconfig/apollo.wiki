@@ -117,6 +117,8 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 ## 3.1 API使用方式
 
+API方式是最简单、高效使用Apollo配置的方式，不依赖Spring框架即可使用。
+
 ### 3.1.1 获取默认namespace的配置（application）
 ```java
 Config config = ConfigService.getAppConfig(); //config instance is singleton for each namespace and is never null
@@ -287,9 +289,9 @@ Spring应用通常会使用Placeholder来注入配置，使用的格式形如${s
 
 建议在实际使用时尽量给出默认值，以免由于key没有定义导致运行时错误。
 
->注1：出于安全性考虑，目前placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要修改placeholder的值，可以自己监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。
+出于安全性考虑，目前placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要修改placeholder的值，可以自己监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。或者可以不使用placeholder方式获取配置，而是直接从config对象中获取配置。更多信息可以参考[3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)。
 
->注2：如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
+>注：如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
 #### 3.2.2.1 XML使用方式
 假设我有一个TestXmlBean，它有两个配置项需要注入：
@@ -424,10 +426,16 @@ public class TestApolloAnnotationBean {
   @ApolloConfig("FX.apollo")
   private Config yetAnotherConfig; //inject config for namespace FX.apollo
  
+  @Value("${batch:100}")
+  private int batch;
+  
   //config change listener for namespace application
   @ApolloConfigChangeListener
   private void someOnChange(ConfigChangeEvent changeEvent) {
-    //do something
+    //update injected value of batch if it is changed in Apollo
+    if (changeEvent.isChanged("batch")) {
+      batch = config.getIntProperty("batch", 100);
+    }
   }
  
   //config change listener for namespace application
@@ -440,6 +448,18 @@ public class TestApolloAnnotationBean {
   @ApolloConfigChangeListener({"application", "FX.apollo"})
   private void yetAnotherOnChange(ConfigChangeEvent changeEvent) {
     //do something
+  }
+
+  //example of getting config from Apollo directly
+  //this will always return the latest value of timeout
+  public int getTimeout() {
+    return config.getIntProperty("timeout", 200);
+  }
+
+  //example of getting config from injected value
+  //the program needs to update the injected value when batch is changed in Apollo using @ApolloConfigChangeListener shown above
+  public int getBatch() {
+    return this.batch;
   }
 }
 ```
