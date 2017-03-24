@@ -289,7 +289,7 @@ Spring应用通常会使用Placeholder来注入配置，使用的格式形如${s
 
 建议在实际使用时尽量给出默认值，以免由于key没有定义导致运行时错误。
 
-出于安全性考虑，目前placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要修改placeholder的值，可以自己监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。或者可以不使用placeholder方式获取配置，而是直接从config对象中获取配置。更多信息可以参考[3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)。
+出于安全性考虑，目前placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要修改placeholder的值，可以自己监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。或者可以不使用placeholder方式获取配置，而是直接从config对象中获取配置。样例代码可以参考[3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)的`getBatch`和`getTimeout`方法。
 
 >注：如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
