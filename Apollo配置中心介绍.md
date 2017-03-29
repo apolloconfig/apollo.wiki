@@ -72,7 +72,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 	* 可以方便的看到配置在被哪些实例使用
 
 * **提供Java原生客户端**
-	* 考虑到携程目前主要还是Java和.Net应用为主，所以Apollo提供了这两个语言的客户端。（.Net客户端暂未开源）
+	* 考虑到携程目前主要还是Java和.Net应用为主，所以Apollo提供了这两个语言的客户端。
 	* 同时提供了Http接口，非Java应用也可以方便的使用
 
 # 3、Apollo at a glance
