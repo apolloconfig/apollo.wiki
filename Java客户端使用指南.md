@@ -15,6 +15,8 @@
 * Guava: 15.0+
     * Apollo客户端默认会引用Guava 19，如果你的项目引用了其它版本，请确保版本号大于等于15.0
 
+>如果希望客户端兼容Java 1.6，可以参考[Issue #483](https://github.com/ctripcorp/apollo/issues/483)
+
 ## 1.2 必选设置
 Apollo客户端依赖于`AppId`，`Environment`等环境信息来工作，所以请确保阅读下面的说明并且做正确的配置：
 
