@@ -118,6 +118,21 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 # 三、客户端用法
 
+Apollo支持API方式和Spring整合方式，该怎么选择用哪一种方式？
+
+* API方式灵活，功能完备，支持所有Java环境。
+* Spring方式接入简单，结合Spring有N种酷炫的玩法，如
+    * Placeholder方式：
+        * 代码中使用：`@Value("${someKeyFromApollo:someDefaultValue}")`
+        * application.properties中使用：`spring.datasource.url: ${someKeyFromApollo}`
+    * Spring boot的[@ConfigurationProperties](http://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/context/properties/ConfigurationProperties.html)方式
+    * 缺点是这类注入的值在变化后不会重新注入，需要重启才会更新。
+* Spring方式也可以结合API方式使用，如注入Apollo的Config对象，就可以照常通过API方式获取配置了：
+    ```java
+    @ApolloConfig
+    private Config config; //inject config for namespace application
+    ```
+
 ## 3.1 API使用方式
 
 API方式是最简单、高效使用Apollo配置的方式，不依赖Spring框架即可使用。
