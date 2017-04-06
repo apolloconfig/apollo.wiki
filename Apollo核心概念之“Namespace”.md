@@ -120,9 +120,9 @@ k2 = v2
   appConfig.getProperty("k2", null); // k2 = null
   appConfig.getProperty("k3", null); // k2 = v32
   
-  //NS-Private，由于没有NS-Private Namespace 所以会抛ApolloException
+  //NS-Private，由于没有NS-Private Namespace 所以获取到default value
   Config privateConfig = ConfigService.getConfig("NS-Private");
-  privateConfig.getProperty("k1", null); //throw exception
+  privateConfig.getProperty("k1", "default value"); 
   
   //NS-Public
   Config publicConfig = ConfigService.getConfig("NS-Public");
@@ -139,9 +139,9 @@ k2 = v2
   appConfig.getProperty("k2", null); // k2 = null
   appConfig.getProperty("k3", null); // k2 = v33
   
-  //NS-Private，由于没有NS-Private Namespace 所以会抛ApolloException
+  //NS-Private，由于没有NS-Private Namespace 所以获取到default value
   Config privateConfig = ConfigService.getConfig("NS-Private");
-  privateConfig.getProperty("k1", null); //throw exception
+  privateConfig.getProperty("k1", "default value"); 
   
   //NS-Public，公共类型的Namespace，任何项目都可以获取到
   Config publicConfig = ConfigService.getConfig("NS-Public");
