@@ -250,7 +250,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 key | true | String | 配置的key，长度不能超过128个字符。需和url中的key值一致
 value |	true | String | 配置的value，长度不能超过20000个字符
 comment	| false | String | 配置的备注,长度不能超过1024个字符
-dataChangeCreatedBy | true | String | item的创建人，格式为域账号，也就是sso系统的User ID
+dataChangeLastModifiedBy | true | String | item的修改人，格式为域账号，也就是sso系统的User ID
 
 * **Request body sample** :
 ```json
