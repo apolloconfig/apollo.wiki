@@ -135,7 +135,7 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 
 ### 2.1.2 Config Service通知客户端的实现方式
 
-上一节中简要描述了Config Service是如何得知有配置发布的，那Config Service在得知有配置发布后是如何通知到客户端的呢？
+上一节中简要描述了NotificationControllerV2是如何得知有配置发布的，那NotificationControllerV2在得知有配置发布后是如何通知到客户端的呢？
 
 实现方式如下：
 
