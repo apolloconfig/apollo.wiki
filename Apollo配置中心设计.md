@@ -99,6 +99,8 @@
 
 在配置中心中，一个重要的功能就是配置发布后实时推送到客户端。下面我们简要看一下这块是怎么设计实现的。
 
+![release-message-notification-design](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/release-message-notification-design.png)
+
 上图简要描述了配置发布的大致过程：
 
 1. 用户在Portal操作配置发布
