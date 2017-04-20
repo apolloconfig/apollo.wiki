@@ -106,7 +106,7 @@
 3. Admin Service发布配置后，发送ReleaseMessage给各个Config Service
 4. Config Service收到ReleaseMessage后，通知对应的客户端
 
-## 2.1.1 ReleaseMessage发送设计
+## 2.1.1 发现ReleaseMessage的实现方式
 
 Admin Service在配置发布后，需要通知所有的Config Service有配置发布，从而Config Service可以通知对应的客户端来拉取最新的配置。
 
@@ -121,9 +121,16 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 3. Config Service如果发现有新的消息记录，那么就会通知到所有的消息监听器，如[NotificationControllerV2](https://github.com/ctripcorp/apollo/blob/master/apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java)，消息监听器的注册过程参见[ConfigServiceAutoConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/ConfigServiceAutoConfiguration.java)
 4. NotificationControllerV2得到配置发布的AppId+Cluster+Namespace后，会通知对应的客户端
 
-### 2.1.2 Config Service通知客户端设计
+### 2.1.2 Config Service通知客户端的实现方式
 
-上一节中简要描述了Config Service是如何得知有配置发布的，
+上一节中简要描述了Config Service是如何得知有配置发布的，那Config Service在得知有配置发布后是如何通知到客户端的呢？
+
+实现方式如下：
+
+1. 客户端会发起一个Http请求到Config Service的`notifications/v2`接口，也就是[NotificationControllerV2](https://github.com/ctripcorp/apollo/blob/master/apollo-configservice/src/main/java/com/ctrip/framework/apollo/configservice/controller/NotificationControllerV2.java)，参见[RemoteConfigLongPollService](https://github.com/ctripcorp/apollo/blob/master/apollo-client/src/main/java/com/ctrip/framework/apollo/internals/RemoteConfigLongPollService.java)
+2. NotificationControllerV2不会立即返回结果，而是通过[Spring DeferredResult](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/web/context/request/async/DeferredResult.html)把请求挂起
+3. 如果在30秒内没有该客户端关心的配置发布，那么会返回Http状态码304给客户端
+4. 如果有该客户端关心的配置发布，NotificationControllerV2会调用DeferredResult的setResult方法，传入有配置变化的namespace信息，同时该请求会立即返回。客户端从返回的结果中获取到配置变化的namespace后，会立即请求Config Service获取该namespace的最新配置。
 
 # 三、客户端设计
 ![client-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/client-architecture.png)
