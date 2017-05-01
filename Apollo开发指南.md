@@ -48,7 +48,7 @@ Apollo本地开发需要以下组件：
 ### 2.1.3 VM options配置
 ![ConfigAdminApplication-VM-Options](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/ConfigAdminApplication-VM-Options.png)
 
-	-Dapollo_profile=dev
+	-Dapollo_profile=github
 	-Dspring.datasource.url=jdbc:mysql://localhost:3306/ApolloConfigDB?characterEncoding=utf8
 	-Dspring.datasource.username=root
 	-Dspring.datasource.password=
@@ -86,7 +86,7 @@ Apollo本地开发需要以下组件：
 ### 2.2.3 VM options配置
 ![PortalApplication-VM-Options](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/PortalApplication-VM-Options.png)
 
-	-Dapollo_profile=dev
+	-Dapollo_profile=github
 	-Ddev_meta=http://localhost:8080/
 	-Dserver.port=8070
 	-Dspring.datasource.url=jdbc:mysql://localhost:3306/ApolloPortalDB?characterEncoding=utf8
