@@ -107,7 +107,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     * 我们会从默认的集群（`default`）加载配置
 
 # 二、Maven Dependency
-客户端由于会包含meta server信息，所以请按照[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)的文档说明打包并上传到自己公司的Maven私服。应用在实际使用时只需要按照如下方式引入即可。
+客户端由于会包含meta server信息，无法上传一个统一的jar包到中央仓库，所以请按照[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)的文档说明打包并上传到自己公司的Maven私服。应用在实际使用时只需要按照如下方式引入即可。
 ```xml
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
