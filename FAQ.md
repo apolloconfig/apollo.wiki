@@ -35,3 +35,7 @@ Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然�
 | 配置获取性能     | 快，通过数据库访问，还有缓存支持         | 较慢，需要从git clone repository，然后从文件系统读取 |                                                                            |
 | 客户端支持       | 原生支持所有Java和.Net应用，提供API支持其它语言应用，同时也支持Spring annotation获取配置  | 支持Spring应用，提供annotation获取配置          | Apollo的适用范围更广一些                      |
 
+## 8. Apollo和Disconf相比有什么优点？
+
+由于我们自己并非Disconf的资深用户，所以无法主观地给出评价。
+不过之前Apollo技术支持群中的热心网友[@Krast](https://github.com/krast)做了一个[开源配置中心对比矩阵](https://github.com/ctripcorp/apollo/files/983064/default.pdf)，可以参考一下。
