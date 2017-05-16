@@ -120,7 +120,7 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 Apollo支持API方式和Spring整合方式，该怎么选择用哪一种方式？
 
-* API方式灵活，功能完备，支持所有Java环境。
+* API方式灵活，功能完备，配置值实时更新，支持所有Java环境。
 * Spring方式接入简单，结合Spring有N种酷炫的玩法，如
     * Placeholder方式：
         * 代码中使用，如：`@Value("${someKeyFromApollo:someDefaultValue}")`
