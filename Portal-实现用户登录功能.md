@@ -35,7 +35,7 @@ CREATE TABLE `Users` (
   PRIMARY KEY (`Id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8 COMMENT='用户表';
 
-CREATE TABLE `Authorities` (
+CREATE TABLE `authorities` (
   `Id` int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增Id',
   `username` varchar(50) NOT NULL,
   `authority` varchar(50) NOT NULL,
@@ -49,7 +49,7 @@ INSERT INTO `Users` ( `username`, `password`, `enabled`)
 VALUES
 	('admin', '$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS', 1);
 	
-INSERT INTO `Authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user');
+INSERT INTO `authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user');
 ````
 原始用户账号：admin  密码：admin
 
