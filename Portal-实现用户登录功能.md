@@ -27,7 +27,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 ### 2. 在ApolloPortalDB创建用户相关的表
 
 ````
-CREATE TABLE `users` (
+CREATE TABLE `Users` (
   `Id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增Id',
   `username` varchar(64) NOT NULL DEFAULT 'default' COMMENT '用户名',
   `password` varchar(64) NOT NULL DEFAULT 'default' COMMENT '密码',
@@ -35,7 +35,7 @@ CREATE TABLE `users` (
   PRIMARY KEY (`Id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8 COMMENT='用户表';
 
-CREATE TABLE `authorities` (
+CREATE TABLE `Authorities` (
   `Id` int(11) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增Id',
   `username` varchar(50) NOT NULL,
   `authority` varchar(50) NOT NULL,
