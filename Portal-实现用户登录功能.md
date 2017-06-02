@@ -45,11 +45,11 @@ CREATE TABLE `Authorities` (
 
 ### 3. 初始化原始用户
 ````
-INSERT INTO `users` ( `username`, `password`, `enabled`)
+INSERT INTO `Users` ( `username`, `password`, `enabled`)
 VALUES
 	('admin', '$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS', 1);
 	
-INSERT INTO `authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user');
+INSERT INTO `Authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user');
 ````
 原始用户账号：admin  密码：admin
 
