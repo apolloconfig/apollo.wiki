@@ -170,8 +170,45 @@ namespaceName | 所管理的Namespace的名称
     "dataChangeLastModifiedTime": "2016-07-20T14:05:58.000+0800"
   }
 ```
+#### 3.2.4 创建Namespace
+可以通过此接口创建Namespace，调用此接口需要授予第三方APP，APP级别的权限。
 
-##### 3.2.4 获取某个Namespace当前编辑人接口 
+* **URL** ：  http://{portal_address} /openapi/v1/apps/{appId}/appnamespaces
+* **Method** ： POST
+* **Request Params** ：无
+* **请求内容(Request Body, JSON格式)** ： 
+
+参数名 | 必选 | 类型 | 说明
+---- | --- | --- | ---
+name | true | String | Namespace的名字
+appId |	true | String | Namespace所属的AppId
+format	|true | String | Namespace的格式，**只能是以下类型： properties、xml、json、yml、yaml**
+isPublic  |true | boolean | 是否是公共文件
+commnet  |false | String | Namespace说明
+dataChangeCreatedBy | true | String | namespace的创建人，格式为域账号，也就是sso系统的User ID
+
+* **返回值 Sample** ： 
+
+``` json
+ {
+  "name": "FX.public-0420-11",
+  "appId": "100003173",
+  "format": "properties",
+  "isPublic": true,
+  "comment": "test",
+  "dataChangeCreatedBy": "zhanglea",
+  "dataChangeLastModifiedBy": "zhanglea",
+  "dataChangeCreatedTime": "2017-04-20T18:25:49.033+0800",
+  "dataChangeLastModifiedTime": "2017-04-20T18:25:49.033+0800"
+}
+```
+* **返回值说明** ： 
+> 如果是properties文件，name = ${appId所属的部门}.${传入的name值}  ，例如调用接口传入的name=xy-z, format=properties，应用的部门为框架（FX）,那么name=FX.xy-z
+
+
+> 如果不是properties文件 name = ${appId所属的部门}.${传入的name值}.${format}，例如调用接口传入的name=xy-z, format=json，应用的部门为框架（FX）,那么name=FX.xy-z.json
+
+##### 3.2.5 获取某个Namespace当前编辑人接口 
 Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人编辑配置，且该次发布的人不能是该次发布的编辑人。
 也就是说如果一个用户A修改了某个namespace的配置，那么在这个namespace发布前，只能由A修改，其它用户无法修改。同时，该用户A无法发布自己修改的配置，必须找另一个有发布权限的人操作。
 这个接口就是用来获取当前namespace是否有人锁定的接口。在非生产环境（FAT、UAT），该接口始终返回没有人锁定。
@@ -198,7 +235,7 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 }
 ```
 
-##### 3.2.5 新增配置接口 
+##### 3.2.6 新增配置接口 
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items
 * **Method** ： POST
@@ -238,7 +275,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 }
 ```
 
-##### 3.2.6 修改配置接口
+##### 3.2.7 修改配置接口
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
 * **Method** ： PUT
@@ -265,7 +302,7 @@ dataChangeLastModifiedBy | true | String | item的修改人，格式为域账号
 * **返回值** ：无
 
 
-##### 3.2.7 删除配置接口
+##### 3.2.8 删除配置接口
 
 * **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}?operator={operator}
 * **Method** ： DELETE
@@ -277,7 +314,7 @@ operator | true | String | 删除配置的操作者，域账号
 
 * **返回值** ： 无
 
-##### 3.2.8 发布配置接口
+##### 3.2.9 发布配置接口
 
 * **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases
 * **Method** ： POST
@@ -319,7 +356,7 @@ releasedBy | true | String | 发布人，域账号，注意：生产环境不允
 }
 ```
 
-##### 3.2.9 获取某个Namespace当前生效的已发布配置接口 
+##### 3.2.10 获取某个Namespace当前生效的已发布配置接口 
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases/latest
 * **Method** ： GET
