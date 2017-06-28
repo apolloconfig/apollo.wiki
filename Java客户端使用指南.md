@@ -311,7 +311,10 @@ Spring应用通常会使用Placeholder来注入配置，使用的格式形如${s
 
 1. 程序监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。
 2. 不使用placeholder方式获取配置，而是直接从config对象中获取配置。样例代码可以参考[3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)的`getBatch`和`getTimeout`方法。
-3. 使用Spring Cloud的[RefreshScope](http://cloud.spring.io/spring-cloud-static/docs/1.0.x/spring-cloud.html#_refresh_scope)
+3. 【推荐】使用Spring Cloud的[RefreshScope](http://cloud.spring.io/spring-cloud-static/docs/1.0.x/spring-cloud.html#_refresh_scope)
+    * 在需要刷新配置的bean上加@RefreshScope
+    * 加一个Apollo的ConfigChangeListener，然后在配置变化时调用RefreshScope的refreshAll()或者refresh(String name)的方法。
+    * 如果要刷新的不是自己的bean，而是spring cloud的bean，如spring cloud zuul，那么可以调用[org.springframework.cloud.context.refresh.ContextRefresher#refresh](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-context/src/main/java/org/springframework/cloud/context/refresh/ContextRefresher.java#L51)来刷新配置
 
 >注：如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
