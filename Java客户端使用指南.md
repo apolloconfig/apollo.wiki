@@ -31,6 +31,12 @@ AppId是应用的身份信息，是从服务端获取配置的一个重要信息
 
 ![app-id-location](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/app-id-location.png)
 
+v0.7.0版本后，Apollo也支持通过System Property传入app.id信息，如
+
+```bash
+-Dapp.id=YOUR-APP-ID
+```
+
 > 注：app.id是用来标识应用身份的唯一id，格式为string。
 
 ### 1.2.2 Environment
