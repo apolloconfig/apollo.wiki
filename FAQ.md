@@ -18,6 +18,11 @@ Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/
 ## 6. 我有多个应用需要使用同一份配置，Apollo是否能支持？
 Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)中的`四、多个AppId使用同一份配置`
 
+## 7. Apollo是否支持查看权限控制或者配置加密？
+由于Apollo Client获取配置没有做任何授权，也就是说只要Client换一个appId就能拿到对应的配置。所以如果只在Portal层面做配置项的隐藏并没有起到实质性的效果。不过一定程度上能更安全一些，后面我们会考虑加入查看权限。
+目前阶段，我们建议对于敏感配置，比如数据库连接串等，把加密之后的配置存储在Apollo上，然后自己去解密。
+Apollo只做配置的存储和推送。
+
 ## 7. Apollo和Spring Cloud Config相比有啥优势和劣势？
 
 Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然的把配置的修改、权限、版本等问题隔离在外。通过这个设计使得Spring Cloud Config整体很简单，不过也带来了一些不便之处。
