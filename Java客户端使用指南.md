@@ -321,6 +321,8 @@ Spring应用通常会使用Placeholder来注入配置，使用的格式形如${s
     * 在需要刷新配置的bean上加@RefreshScope
     * 加一个Apollo的ConfigChangeListener，然后在配置变化时调用RefreshScope的refreshAll()或者refresh(String name)的方法。
     * 如果要刷新的不是自己的bean，而是spring cloud的bean，如spring cloud zuul，那么可以调用[org.springframework.cloud.context.refresh.ContextRefresher#refresh](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-context/src/main/java/org/springframework/cloud/context/refresh/ContextRefresher.java#L51)来刷新配置
+    * 相关代码实现，可以参考apollo-demo项目中的[RefreshScopeBean.java](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/common/bean/RefreshScopeBean.java)和[ApolloRefreshConfig.java](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/common/refresh/ApolloRefreshConfig.java)
+    * 在非Spring Boot环境使用RefreshScope需要引入[RefreshAutoConfiguration](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-context/src/main/java/org/springframework/cloud/autoconfigure/RefreshAutoConfiguration.java)，引入方式可以参考apollo-demo项目中的相关配置代码：[JavaConfig示例](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/javaConfigDemo/config/RefreshScopeConfig.java)，[XmlConfig示例](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/resources/spring.xml)
 
 >注：如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
