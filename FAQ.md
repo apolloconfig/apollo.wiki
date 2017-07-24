@@ -8,6 +8,7 @@ Apollo（阿波罗）是携程框架部门研发的配置管理平台，能够�
 
 ## 3. Namespace是什么？
 一个应用下不同配置的分组。
+请参考[Apollo核心概念之“Namespace”](https://github.com/ctripcorp/apollo/wiki/Apollo%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%B9%8B%E2%80%9CNamespace%E2%80%9D)
 
 ## 4. 我想要接入Apollo，该如何操作？
 请参考[应用接入指南](https://github.com/ctripcorp/apollo/wiki/%E5%BA%94%E7%94%A8%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)
