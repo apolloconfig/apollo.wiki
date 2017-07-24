@@ -23,7 +23,9 @@ Apollo是支持的。请参考[应用接入指南](https://github.com/ctripcorp/
 目前阶段，我们建议对于敏感配置，比如数据库连接串等，把加密之后的配置存储在Apollo上，然后自己去解密。
 Apollo只做配置的存储和推送。
 
-## 8. Apollo和Spring Cloud Config相比有啥优势和劣势？
+
+## 8. 如果有多个config server，打包时如何配置meta server地址？
+有多台meta server可以通过nginx反向代理，通过一个域名代理多个meta server实现ha。
 
 Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然的把配置的修改、权限、版本等问题隔离在外。通过这个设计使得Spring Cloud Config整体很简单，不过也带来了一些不便之处。
 
