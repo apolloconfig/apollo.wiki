@@ -27,6 +27,7 @@ Apollo只做配置的存储和推送。
 ## 8. 如果有多个config server，打包时如何配置meta server地址？
 有多台meta server可以通过nginx反向代理，通过一个域名代理多个meta server实现ha。
 
+## 9. Apollo相比于Spring Cloud Config有什么优势？
 Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然的把配置的修改、权限、版本等问题隔离在外。通过这个设计使得Spring Cloud Config整体很简单，不过也带来了一些不便之处。
 
 下面尝试做一个简单的小结：
@@ -42,7 +43,7 @@ Spring Cloud Config的精妙之处在于它的配置存储于Git，这就天然�
 | 配置获取性能     | 快，通过数据库访问，还有缓存支持         | 较慢，需要从git clone repository，然后从文件系统读取 |                                                                            |
 | 客户端支持       | 原生支持所有Java和.Net应用，提供API支持其它语言应用，同时也支持Spring annotation获取配置  | 支持Spring应用，提供annotation获取配置          | Apollo的适用范围更广一些                      |
 
-## 9. Apollo和Disconf相比有什么优点？
+## 10. Apollo和Disconf相比有什么优点？
 
 由于我们自己并非Disconf的资深用户，所以无法主观地给出评价。
 不过之前Apollo技术支持群中的热心网友[@Krast](https://github.com/krast)做了一个[开源配置中心对比矩阵](https://github.com/ctripcorp/apollo/files/983064/default.pdf)，可以参考一下。
