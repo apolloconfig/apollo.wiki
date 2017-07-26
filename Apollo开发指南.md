@@ -5,7 +5,7 @@
     * [2.3 Java样例客户端启动](#23-java%E6%A0%B7%E4%BE%8B%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%90%AF%E5%8A%A8)
     * [2.4 .Net样例客户端启动](#24-net%E6%A0%B7%E4%BE%8B%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%90%AF%E5%8A%A8)
 * [三、开发](#%E4%B8%89%E5%BC%80%E5%8F%91)
-    * [3.1 Portal接入SSO](#31-portal%E6%8E%A5%E5%85%A5sso)
+    * [3.1 Portal 实现用户登录功能](#31-portal-%E5%AE%9E%E7%8E%B0%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E5%8A%9F%E8%83%BD)
     * [3.2 Portal接入邮件服务](#32-portal%E6%8E%A5%E5%85%A5%E9%82%AE%E4%BB%B6%E6%9C%8D%E5%8A%A1)
 
 本文档介绍了如何在本地使用IDE编译、运行Apollo，从而可以帮助大家了解Apollo的内在运行机制，同时也为自定义开发做好准备。
@@ -220,25 +220,10 @@ Apollo客户端针对不同的环境会从不同的服务器获取配置，所�
 # 三、开发
 ## 模块依赖图
 ![模块依赖图](https://github.com/ctripcorp/apollo/blob/master/doc/images/module-dependency.png)
-## 3.1 Portal接入SSO
 
-Apollo Portal默认的用户实现是全局只有apollo一个账号，所以如果需要真实用户账号的话，需要接入SSO或其它类似的用户服务。
+## 3.1 Portal 实现用户登录功能
 
-我们在Portal定义了统一的User相关的接口，只需要自行实现即可。
-接口说明如下：
-* UserService（Required）：用户服务，用来给Portal提供用户搜索相关功能
-* UserInfoHolder（Required）：从ThreadLocal上获取当前登录用户信息，SSO一般都是把当前登录用户信息放在线程ThreadLocal上
-* LogoutHandler（Optional）：用来实现登出功能
-* SsoHeartbeatHandler（Optional）：Portal页面如果长时间不刷新，登录信息会过期。通过此接口来刷新登录信息
-
-可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的两个实现：
-
-1. defaultimpl：默认实现，全局只有apollo一个账号
-2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
-
-实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)在运行时替换默认的实现。
-
->注：运行时使用不同的实现是通过[Profiles](http://docs.spring.io/autorepo/docs/spring-boot/current/reference/html/boot-features-profiles.html)实现的，比如你自己的sso实现是在`custom` profile中的话，在打包脚本中可以指定-Dapollo_profile=github,custom。其中`github`是Apollo必须的一个profile，用于数据库的配置，`custom`是你自己实现的profile。同时需要注意在[AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)中修改默认实现的条件`@Profile({"!custom"})`。
+请参考[Portal 实现用户登录功能](https://github.com/ctripcorp/apollo/wiki/Portal-%E5%AE%9E%E7%8E%B0%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E5%8A%9F%E8%83%BD)
 
 ## 3.2 Portal接入邮件服务
 
