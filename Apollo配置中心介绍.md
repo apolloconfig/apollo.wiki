@@ -399,8 +399,6 @@ Config config = ConfigService.getConfig("FX.Hermes.Producer");
 
 ![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
 
-上图简要描述了Apollo的总体设计
-
 上图简要描述了Apollo的总体设计，我们可以从下往上看：
 
 * Config Service提供配置的读取、推送等功能，服务对象是Apollo客户端
