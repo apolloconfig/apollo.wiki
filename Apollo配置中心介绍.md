@@ -111,7 +111,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 ## 3.2 界面概览
 
-![apollo-home-screenshot](/https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/apollo-home-screenshot.png)
+![apollo-home-screenshot](https://github.com/ctripcorp/apollo/blob/master/doc/images/apollo-home-screenshot.png)
 
 上图是Apollo配置中心中一个项目的配置首页
 
@@ -354,7 +354,7 @@ Config config = ConfigService.getAppConfig();
 
 ### 4.4.2 公共组件配置的获取规则
 
-以_**FX.Hermes.Producer**_为例，hermes producer是hermes发布的公共组件。当使用下面的语句获取配置时，我们称之为获取公共组件的配置。
+以`FX.Hermes.Producer`为例，hermes producer是hermes发布的公共组件。当使用下面的语句获取配置时，我们称之为获取公共组件的配置。
 
 ```java
 Config config = ConfigService.getConfig("FX.Hermes.Producer");
@@ -362,8 +362,8 @@ Config config = ConfigService.getConfig("FX.Hermes.Producer");
 
 对这种情况的配置获取规则，简而言之如下：
 
-1. 首先获取当前应用下的**_FX.Hermes.Producer_** namespace的配置
-2. 然后获取hermes应用下**_FX.Hermes.Producer_** namespace的配置
+1. 首先获取当前应用下的`FX.Hermes.Producer` namespace的配置
+2. 然后获取hermes应用下`FX.Hermes.Producer` namespace的配置
 3. 上面两部分配置的并集就是最终使用的配置，如有key一样的部分，以当前应用优先
 
 图示如下：
