@@ -319,6 +319,29 @@ config.addChangeListener(new ConfigChangeListener() {
 });
 ```
 
+### 4.3.7 Spring集成样例
+
+```java
+@Configuration
+@EnableApolloConfig("FX.Hermes.Producer")
+public class AppConfig {}
+```
+
+```java
+@Component
+public class SomeBean {
+    @Value("${request.timeout:200}")
+    private int timeout;
+
+    @ApolloConfigChangeListener("FX.Hermes.Producer")
+    private void someChangeHandler(ConfigChangeEvent changeEvent) {
+        if (changeEvent.isChanged("request.timeout")) {
+            refreshTimeout();
+        }
+    }
+}
+```
+
 ## 4.4 配置获取规则
 > 【本节仅当应用自定义了集群或namespace才需要，如无相关需求，可以跳过本节】
 
