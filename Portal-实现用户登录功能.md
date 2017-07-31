@@ -55,7 +55,11 @@ INSERT INTO `authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user'
 
 ### 4. 重启Portal
 
-### 5. 添加用户
-输入原始账号密码登录系统。在 http://{portal地址}/user-manage.html 页面添加用户
+### 5. 给admin账号添加超级管理员权限
+修改portal db的serverconfig表的superAdmin字段，多个超级管理员之间英文逗号隔开。例如 apollo,admin
+
+### 6. 添加用户
+输入原始账号密码登录系统。在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
+否则会报403错误
 
 目前这种方式只实现了最基本认证功能，不包含退出功能。
