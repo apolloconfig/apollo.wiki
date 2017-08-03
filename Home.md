@@ -78,7 +78,7 @@ Java客户端不依赖任何框架，能够运行于所有Java运行时环境，
   * [常见问题回答](https://github.com/ctripcorp/apollo/wiki/FAQ)
 
 # Presentation
-  * [基于Spring Cloud的Apollo配置中心介绍](http://www.itdks.com/dakashuo/detail/929)
+  * [携程开源配置中心Apollo的设计与实现](http://url.cn/4EkFk9W)
 
 # Support
 ![tech-support-qq](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/tech-support-qq.png)
