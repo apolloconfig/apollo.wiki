@@ -27,7 +27,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 ### 2. 在ApolloPortalDB创建用户相关的表
 
 ````
-CREATE TABLE `Users` (
+CREATE TABLE `users` (
   `Id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '自增Id',
   `username` varchar(64) NOT NULL DEFAULT 'default' COMMENT '用户名',
   `password` varchar(64) NOT NULL DEFAULT 'default' COMMENT '密码',
@@ -45,7 +45,7 @@ CREATE TABLE `authorities` (
 
 ### 3. 初始化原始用户
 ````
-INSERT INTO `Users` ( `username`, `password`, `enabled`)
+INSERT INTO `users` ( `username`, `password`, `enabled`)
 VALUES
 	('admin', '$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS', 1);
 	
@@ -62,4 +62,5 @@ INSERT INTO `authorities` (`username`, `authority`) VALUES ('admin', 'ROLE_user'
 输入原始账号密码登录系统。在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
 否则会报403错误
 
-目前这种方式只实现了最基本认证功能，不包含退出功能。
+### 7. 登出
+basic认证没有登出功能，关闭浏览器就会注销登录信息。
