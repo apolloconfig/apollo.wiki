@@ -7,6 +7,7 @@
     * [2.1 配置发布后的实时推送设计](#21-%E9%85%8D%E7%BD%AE%E5%8F%91%E5%B8%83%E5%90%8E%E7%9A%84%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81%E8%AE%BE%E8%AE%A1)
 * [三、客户端设计](#%E4%B8%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
 * [四、可用性考虑](#%E5%9B%9B%E5%8F%AF%E7%94%A8%E6%80%A7%E8%80%83%E8%99%91)
+* [五、监控相关](#%E4%BA%94%E7%9B%91%E6%8E%A7%E7%9B%B8%E5%85%B3)
 
 # 一、总体设计
 
@@ -174,3 +175,11 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 | 某台portal下线         | 无影响                               |                                       | Portal域名通过slb绑定多台服务器，重试后指向可用的服务器                                 |
 | 全部portal下线         | 客户端无影响，portal无法更新配置     |                                       |                                                                                         |
 | 某个数据中心下线       | 无影响                               |                                       | 多数据中心部署，数据完全同步，Meta Server/Portal域名通过slb自动切换到其它存活的数据中心 |
+
+# 五、监控相关
+
+Apollo客户端目前支持CAT自动打点，所以如果自己公司内部部署了CAT的话，只要引入cat-client后Apollo就会自动启用CAT打点。
+
+如果不使用CAT的话，也不用担心，只要不引入cat-client，Apollo是不会启用CAT打点的。
+
+更多信息，可以参考[v0.4.0 Release Note](https://github.com/ctripcorp/apollo/releases/tag/v0.4.0)
