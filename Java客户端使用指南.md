@@ -55,6 +55,7 @@ Environment可以通过以下3种方式的任意一个配置：
 1. 通过Java System Property
     * 可以通过Java的System Property `env`来指定环境
     * 在Java程序启动脚本中，可以指定`-Denv=YOUR-ENVIRONMENT`
+        * 如果是运行jar文件，需要注意格式是`java -Denv=YOUR-ENVIRONMENT -jar xxx.jar`
     * 注意key为全小写
 
 2. 通过操作系统的System Environment
