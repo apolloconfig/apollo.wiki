@@ -114,6 +114,8 @@ Apollo本地开发需要以下组件：
 
 ![PortalApplication-Home](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/PortalApplication-Home.png)
 
+>注：如果启用了`auth` profile的话，默认的用户名是apollo，密码是admin
+
 ### 2.2.5 Demo应用接入
 
 为了更好的开发和调试，一般我们都会自己创建一个demo项目给自己使用。
