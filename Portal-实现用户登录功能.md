@@ -1,4 +1,6 @@
-Apollo是配置管理系统，会提供权限管理（Authorization），理论上是不负责用户登录认证功能的实现（Authentication），Apollo Portal默认的用户实现是全局只有写死的apollo一个账号。Apollo定义了一些SPI用来解耦，Apollo接入登录的关键就是实现这些SPI。
+Apollo是配置管理系统，会提供权限管理（Authorization），理论上是不负责用户登录认证功能的实现（Authentication）。
+
+所以Apollo定义了一些SPI用来解耦，Apollo接入登录的关键就是实现这些SPI。
 
 ## 实现方式一：使用Apollo提供的Spring Security简单认证
 可能很多公司并没有统一的登录认证系统，如果自己实现一套会比较麻烦。Apollo针对这种情况，从0.9.0开始提供了利用Spring Security实现的Http Basic简单认证版本。
