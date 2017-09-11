@@ -8,6 +8,8 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 使用步骤如下：
 ### 1. 更新到Master最新代码（0.9.0-SNAPSHOT，尚未正式release），并导入最新schema
 
+>如果之前是0.8.0版本，需要导入[apolloportaldb-v080-v090.sql](https://github.com/ctripcorp/apollo/blob/master/scripts/sql/delta/v080-v090/apolloportaldb-v080-v090.sql)
+
 查看ApolloPortalDB，应该已经存在`Users`表，并有一条初始记录：
 
 |Id|Username|Password|Enabled
