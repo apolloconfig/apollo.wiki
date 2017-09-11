@@ -10,7 +10,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 >如果之前是0.8.0版本，需要导入[apolloportaldb-v080-v090.sql](https://github.com/ctripcorp/apollo/blob/master/scripts/sql/delta/v080-v090/apolloportaldb-v080-v090.sql)
 
-查看ApolloPortalDB，应该已经存在`Users`表，并有一条初始记录：
+查看ApolloPortalDB，应该已经存在`Users`表，并有一条初始记录。初始用户名是apollo，密码是admin。
 
 |Id|Username|Password|Enabled
 |-|-|-|-|
@@ -20,7 +20,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 如果是IDE启动的话，确保`-Dapollo_profile=github,auth`
 
 ### 3. 添加用户
-初始用户名是apollo，密码是admin。登录系统后在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
+登录系统后在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
 否则会报403错误。
 
 建议同时修改apollo的密码。
