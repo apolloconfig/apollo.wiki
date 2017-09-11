@@ -8,6 +8,12 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 使用步骤如下：
 ### 1. 更新到Master最新代码（0.9.0-SNAPSHOT，尚未正式release），并导入最新schema
 
+查看ApolloPortalDB，应该已经存在`Users`表，并有一条初始记录：
+
+|Id|Username|Password|Enabled
+|-|-|-|-|
+|1|apollo|$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS|1
+
 ### 2. 重启Portal
 如果是IDE启动的话，确保`-Dapollo_profile=github,auth`
 
