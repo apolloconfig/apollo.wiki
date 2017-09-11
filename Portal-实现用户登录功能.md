@@ -12,9 +12,9 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 查看ApolloPortalDB，应该已经存在`Users`表，并有一条初始记录。初始用户名是apollo，密码是admin。
 
-|Id|Username|Password|Enabled
-|-|-|-|-|
-|1|apollo|$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS|1
+|Id|Username|Password|Email|Enabled|
+|-|-|-|-|-|
+|1|apollo|$2a$10$7r20uS.BQ9uBpf3Baj3uQOZvMVvB1RN3PYoKE94gtz2.WAOuiiwXS|apollo@acme.com|1|
 
 ### 2. 重启Portal
 如果是IDE启动的话，确保`-Dapollo_profile=github,auth`
