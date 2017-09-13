@@ -35,7 +35,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 * LogoutHandler（Optional）：用来实现登出功能
 * SsoHeartbeatHandler（Optional）：Portal页面如果长时间不刷新，登录信息会过期。通过此接口来刷新登录信息
 
-可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的两个实现：
+可以参考apollo-portal下的[com.ctrip.framework.apollo.portal.spi](https://github.com/ctripcorp/apollo/tree/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi)这个包下面的三个实现：
 
 1. defaultimpl：默认实现，全局只有apollo一个账号
 2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
