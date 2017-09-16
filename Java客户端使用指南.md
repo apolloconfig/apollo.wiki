@@ -518,6 +518,33 @@ public class AppConfig {
 }
 ```
 
+### 3.2.4 Spring Boot应用配置迁移
+
+如果原先是Spring Boot的应用，想必在项目中已经有了不少配置，比如bootstrap.properties, application.properties等。
+
+在应用接入Apollo之后，这些配置是可以非常方便的迁移到Apollo的，具体步骤如下：
+
+1. 在Apollo为应用新建项目
+2. 在应用中配置好META-INF/app.properties
+3. 把原先bootstrap.properties、application.properties中的配置复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace即可
+
+```properties
+spring.application.name = reservation-service
+server.port = ${PORT:${SERVER_PORT:0}}
+
+logging.level = ERROR
+
+eureka.client.serviceUrl.defaultZone = http://127.0.0.1:8761/eureka/
+eureka.client.healthcheck.enabled = true
+eureka.client.registerWithEureka = true
+eureka.client.fetchRegistry = true
+eureka.client.eurekaServiceUrlPollIntervalSeconds = 60
+
+eureka.instance.preferIpAddress = true
+```
+
+![text-mode-spring-boot-config-sample](https://github.com/ctripcorp/apollo/blob/master/doc/images/text-mode-spring-boot-config-sample.png)
+
 ## 3.3 Demo
 项目中有一个样例客户端的项目：`apollo-demo`，具体信息可以参考[Apollo开发指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97)中的[2.3 Java样例客户端启动](https://github.com/ctripcorp/apollo/wiki/Apollo%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97#23-java%E6%A0%B7%E4%BE%8B%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%90%AF%E5%8A%A8)部分。
 
