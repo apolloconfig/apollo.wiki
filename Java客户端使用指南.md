@@ -527,7 +527,9 @@ public class AppConfig {
 
 1. 在Apollo为应用新建项目
 2. 在应用中配置好META-INF/app.properties
-3. 把原先配置（**_必须是properties格式_**）复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace即可
+3. 把原先配置（**_必须是properties格式_**）复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
+    * 如果原来是其它格式，如yml，请先转成properties格式
+4. 把原先的配置文件如bootstrap.properties, application.properties从项目中删除
 
 如：
 ```properties
