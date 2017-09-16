@@ -9,7 +9,7 @@
         * [3.2.1 配置](#321-%E9%85%8D%E7%BD%AE)
         * [3.2.2 Spring Placeholder的使用](#322-spring-placeholder%E7%9A%84%E4%BD%BF%E7%94%A8)
         * [3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)
-        * [3.2.4 已有配置迁移](#324-spring-boot%E5%BA%94%E7%94%A8%E9%85%8D%E7%BD%AE%E8%BF%81%E7%A7%BB)
+        * [3.2.4 已有配置迁移](#324-%E5%B7%B2%E6%9C%89%E9%85%8D%E7%BD%AE%E8%BF%81%E7%A7%BB)
     * [3.3 Demo](#33-demo)
 * [四、客户端设计](#%E5%9B%9B%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
 * [五、本地开发模式](#%E4%BA%94%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91%E6%A8%A1%E5%BC%8F)
