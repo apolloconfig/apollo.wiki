@@ -9,6 +9,7 @@
         * [3.2.1 配置](#321-%E9%85%8D%E7%BD%AE)
         * [3.2.2 Spring Placeholder的使用](#322-spring-placeholder%E7%9A%84%E4%BD%BF%E7%94%A8)
         * [3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)
+        * [3.2.4 已有配置迁移](#324-spring-boot%E5%BA%94%E7%94%A8%E9%85%8D%E7%BD%AE%E8%BF%81%E7%A7%BB)
     * [3.3 Demo](#33-demo)
 * [四、客户端设计](#%E5%9B%9B%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
 * [五、本地开发模式](#%E4%BA%94%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91%E6%A8%A1%E5%BC%8F)
@@ -518,15 +519,15 @@ public class AppConfig {
 }
 ```
 
-### 3.2.4 Spring Boot应用配置迁移
+### 3.2.4 已有配置迁移
 
-如果原先是Spring Boot的应用，想必在项目中已经有了不少配置，比如bootstrap.properties, application.properties等。
+很多情况下，已有的应用已经有不少配置了额，比如Spring Boot的应用，就会有bootstrap.properties, application.properties等配置。
 
 在应用接入Apollo之后，这些配置是可以非常方便的迁移到Apollo的，具体步骤如下：
 
 1. 在Apollo为应用新建项目
 2. 在应用中配置好META-INF/app.properties
-3. 把原先bootstrap.properties、application.properties中的配置复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace即可
+3. 把原先配置（**_必须是properties格式_**）复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace即可
 
 ```properties
 spring.application.name = reservation-service
