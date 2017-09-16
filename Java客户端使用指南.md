@@ -521,7 +521,7 @@ public class AppConfig {
 
 ### 3.2.4 已有配置迁移
 
-很多情况下，已有的应用已经有不少配置了额，比如Spring Boot的应用，就会有bootstrap.properties, application.properties等配置。
+很多情况下，应用可能已经有不少配置了，比如Spring Boot的应用，就会有bootstrap.properties, application.properties等配置。
 
 在应用接入Apollo之后，这些配置是可以非常方便的迁移到Apollo的，具体步骤如下：
 
@@ -529,6 +529,7 @@ public class AppConfig {
 2. 在应用中配置好META-INF/app.properties
 3. 把原先配置（**_必须是properties格式_**）复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace即可
 
+如：
 ```properties
 spring.application.name = reservation-service
 server.port = ${PORT:${SERVER_PORT:0}}
