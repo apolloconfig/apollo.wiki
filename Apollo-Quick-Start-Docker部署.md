@@ -12,7 +12,7 @@
 docker -v
 ```
 
-为了加速Docker镜像下载，建议[配置阿里云Docker镜像加速器](https://yq.aliyun.com/articles/29941)。
+为了加速Docker镜像下载，建议[配置镜像加速器](https://yeasy.gitbooks.io/docker_practice/content/install/mirror.html)。
 
 ### 1.2 下载Docker Quick Start配置文件
 
