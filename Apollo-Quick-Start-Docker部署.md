@@ -42,9 +42,7 @@ apollo-quick-start    | Portal started. You can visit http://localhost:8070 now!
 
 使用相关步骤可以参考[Quick Start - 四、使用Apollo配置中心](https://github.com/ctripcorp/apollo/wiki/Quick-Start#%E5%9B%9B%E4%BD%BF%E7%94%A8apollo%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83)
 
-需要注意的是，运行客户端程序的步骤有所不同，
+需要注意的是，在Docker环境下需要进入到容器中运行Demo客户端，步骤如下：
 
 1. 执行`docker exec -it apollo-quick-start bash`
 2. 运行`/apollo-quick-start/demo.sh client`即可启动Demo客户端
-
-
