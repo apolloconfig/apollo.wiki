@@ -38,6 +38,8 @@ apollo-quick-start    | Waiting for portal startup.......
 apollo-quick-start    | Portal started. You can visit http://localhost:8070 now!
 ```
 
+> 注：数据库的端口映射为13306，所以如果希望在宿主机上访问数据库，可以通过localhost:13306，用户名是root，密码留空。
+
 ## 三、使用Apollo配置中心
 
 使用相关步骤可以参考[Quick Start - 四、使用Apollo配置中心](https://github.com/ctripcorp/apollo/wiki/Quick-Start#%E5%9B%9B%E4%BD%BF%E7%94%A8apollo%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83)
