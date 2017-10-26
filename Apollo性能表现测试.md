@@ -37,7 +37,7 @@ YGC: 平均2Min一次，一次耗时300ms
 
 OGC: 平均1H一次，一次耗时380ms
 
-### 2.3 CPU指标
+#### 2.3 CPU指标
 
 LoadAverage：0.5
 
