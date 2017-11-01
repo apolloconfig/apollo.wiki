@@ -30,4 +30,4 @@
     * [部署&开发遇到的常见问题](https://github.com/ctripcorp/apollo/wiki/%E9%83%A8%E7%BD%B2&%E5%BC%80%E5%8F%91%E9%81%87%E5%88%B0%E7%9A%84%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 * 其它
-   * [Apollo性能测试报告](https://github.com/ctripcorp/apollo/wiki/Apollo%E6%80%A7%E8%83%BD%E8%A1%A8%E7%8E%B0%E6%B5%8B%E8%AF%95)
+   * [Apollo性能测试报告](https://github.com/ctripcorp/apollo/wiki/Apollo%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95)
