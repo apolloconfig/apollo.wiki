@@ -6,7 +6,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 可能很多公司并没有统一的登录认证系统，如果自己实现一套会比较麻烦。Apollo针对这种情况，从0.9.0开始提供了利用Spring Security实现的Http Basic简单认证版本。
 
 使用步骤如下：
-### 1. 更新到Master最新代码，并导入最新schema
+### 1. 更新到0.9.0版本，并导入最新schema
 
 >如果之前是0.8.0版本，需要导入[apolloportaldb-v080-v090.sql](https://github.com/ctripcorp/apollo/blob/master/scripts/sql/delta/v080-v090/apolloportaldb-v080-v090.sql)
 
@@ -23,7 +23,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 登录系统后在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
 否则会报403错误。
 
-建议同时修改apollo的密码。
+建议同时修改apollo的密码。修改方式是在user-manage.html页面对apollo用户密码进行覆盖。user-manager.html创建用户的逻辑是create or update，所以直接覆盖即可。
 
 ## 实现方式二： 接入公司的统一登录认证系统
 
