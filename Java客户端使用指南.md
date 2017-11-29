@@ -82,7 +82,7 @@ env=DEV
 > 注：运行时会通过`env`信息匹配meta server信息，比如`env`是`DEV`的话，就会读取apollo-core.jar中apollo-env.properties中的`dev_meta`信息。如果希望在运行时覆盖meta server信息，有两个方法：
 
 > 1. 通过-D{env}_meta=xxx来覆盖，如-Ddev_meta=http://someIp:8080
-> 2. 准备一份单独的apollo-env.properties，放在程序运行的`classpath`中，或者放在程序运行目录下，具体可以参考apollo-env.properties的加载逻辑 - [ResourceUtils](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/utils/ResourceUtils.java#L71)。
+> 2. 准备一份单独的apollo-env.properties，放在程序运行的`classpath`中，或者放在程序运行目录下，具体可以参考apollo-env.properties的加载逻辑 - [ResourceUtils](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/utils/ResourceUtils.java#L71)和[apollo-env.properties原始文件](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/resources/apollo-env.properties)，需要注意的是在apollo-env.properties中需要用形如{env}.meta=xxx来覆盖，如dev.meta=http://someIp:8080。
 
 ### 1.2.3 本地缓存路径
 Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
