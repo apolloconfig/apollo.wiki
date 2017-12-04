@@ -91,6 +91,23 @@ Apollo客户端会把从服务端获取到的配置在本地文件系统缓存�
 * **Mac/Linux**: /opt/data/{_appId_}/config-cache
 * **Windows**: C:\opt\data\\{_appId_}\config-cache
 
+本地配置文件会以下面的文件名格式放置于本地缓存路径下：
+
+**_{appId}+{cluster}+{namespace}.properties_**
+
+* appId就是应用自己的appId，如100004458
+* cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
+* namespace就是应用使用配置namespace，一般是application
+![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
+
+文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
+```properties
+request.timeout=2000
+batch=2000
+```
+
+> 注：本地缓存路径也可用于容灾目录，如果应用在所有config service都挂掉的情况下需要扩容，那么也可以先把配置从已有机器上的缓存路径复制到新机器上的相同缓存路径
+
 ### 1.2.4 可选设置
 
 **Cluster**（集群）
