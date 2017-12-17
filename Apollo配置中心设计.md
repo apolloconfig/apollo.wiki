@@ -169,7 +169,7 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 <table>
 <thead>
 <tr>
-<th style="width: 20%;">场景</th>
+<th width="20%">场景</th>
 <th style="width: 20%;">影响</th>
 <th style="width: 30%;">降级</th>
 <th style="width: 30%;">原因</th>
