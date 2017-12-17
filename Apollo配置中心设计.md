@@ -166,15 +166,61 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 
 # 四、可用性考虑
 
-| 场景                   | 影响                                 | 降级                                  | 原因                                                                                    |
-|------------------------|--------------------------------------|---------------------------------------|-----------------------------------------------------------------------------------------|
-| 某台config service下线 | 无影响                               |                                       | Config service无状态，客户端重连其它config service                                      |
-| 所有config service下线 | 客户端无法读取最新配置，Portal无影响 | 客户端重启时,可以读取本地缓存配置文件。如果是新扩容的机器，可以从其它机器上获取已缓存的配置文件，具体信息可以参考[Java客户端使用指南 - 1.2.3 本地缓存路径](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#123-%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98%E8%B7%AF%E5%BE%84)|                                                                                         |
-| 某台admin service下线  | 无影响                               |                                       | Admin service无状态，Portal重连其它admin service                                        |
-| 所有admin service下线  | 客户端无影响，portal无法更新配置     |                                       |                                                                                         |
-| 某台portal下线         | 无影响                               |                                       | Portal域名通过slb绑定多台服务器，重试后指向可用的服务器                                 |
-| 全部portal下线         | 客户端无影响，portal无法更新配置     |                                       |                                                                                         |
-| 某个数据中心下线       | 无影响                               |                                       | 多数据中心部署，数据完全同步，Meta Server/Portal域名通过slb自动切换到其它存活的数据中心 |
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>影响</th>
+<th>降级</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>某台config service下线</td>
+<td>无影响</td>
+<td></td>
+<td>Config service无状态，客户端重连其它config service</td>
+</tr>
+<tr>
+<td>所有config service下线</td>
+<td>客户端无法读取最新配置，Portal无影响</td>
+<td>客户端重启时,可以读取本地缓存配置文件。如果是新扩容的机器，可以从其它机器上获取已缓存的配置文件，具体信息可以参考<a href="https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#123-%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98%E8%B7%AF%E5%BE%84">Java客户端使用指南 - 1.2.3 本地缓存路径</a>
+</td>
+<td></td>
+</tr>
+<tr>
+<td>某台admin service下线</td>
+<td>无影响</td>
+<td></td>
+<td>Admin service无状态，Portal重连其它admin service</td>
+</tr>
+<tr>
+<td>所有admin service下线</td>
+<td>客户端无影响，portal无法更新配置</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>某台portal下线</td>
+<td>无影响</td>
+<td></td>
+<td>Portal域名通过slb绑定多台服务器，重试后指向可用的服务器</td>
+</tr>
+<tr>
+<td>全部portal下线</td>
+<td>客户端无影响，portal无法更新配置</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>某个数据中心下线</td>
+<td>无影响</td>
+<td></td>
+<td>多数据中心部署，数据完全同步，Meta Server/Portal域名通过slb自动切换到其它存活的数据中心</td>
+</tr>
+</tbody>
+</table>
 
 # 五、监控相关
 
