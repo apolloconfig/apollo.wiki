@@ -222,8 +222,8 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 <tr>
 <td>数据库宕机</td>
 <td>客户端无影响，portal无法更新配置</td>
-<td></td>
 <td>Config service开启<a href="https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97#3config-servicecacheenabled---%E6%98%AF%E5%90%A6%E5%BC%80%E5%90%AF%E9%85%8D%E7%BD%AE%E7%BC%93%E5%AD%98">配置缓存</a>后，对配置的读取不受数据库宕机影响</td>
+<td></td>
 </tr>
 </tbody>
 </table>
