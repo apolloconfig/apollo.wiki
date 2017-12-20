@@ -325,7 +325,7 @@ operator | true | String | 删除配置的操作者，域账号
 --- | --- | --- | ---
 releaseTitle | true | String | 此次发布的标题，长度不能超过64个字符
 releaseComment | false | String | 发布的备注，长度不能超过256个字符
-releasedBy | true | String | 发布人，域账号，注意：生产环境不允许发布人和编辑人为同一人。所以如果编辑人是zhanglea，发布人就不能再是zhanglea。
+releasedBy | true | String | 发布人，域账号，注意：如果`ApolloConfigDB.ServerConfig`中的`namespace.lock.switch`设置为true的话（默认是false），那么该环境不允许发布人和编辑人为同一人。所以如果编辑人是zhanglea，发布人就不能再是zhanglea。
 
 * **Request Body example** ：
 
