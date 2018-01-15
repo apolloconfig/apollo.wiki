@@ -556,7 +556,7 @@ public class AppConfig {
 如：
 ```properties
 spring.application.name = reservation-service
-server.port = ${PORT:${SERVER_PORT:0}}
+server.port = 8080
 
 logging.level = ERROR
 
