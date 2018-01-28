@@ -341,6 +341,27 @@ public class SomeAppConfig {
 public class AnotherAppConfig {}
 ```
 
+#### 3.2.1.3 在Spring Boot初始bootstrap阶段注入配置
+
+Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
+
+不过Spring Boot有一些场景需要配置在更早的阶段注入，比如`@ConditionalOnProperty`，所以Apollo提供了另一种配置方式来满足这种场景(需要0.10.0及以上版本）。
+
+使用方式很简单，只需要在application.properties/bootstrap.properties中按照如下样例配置即可。
+
+1. 在bootstrap阶段注入默认`application` namespace的配置示例
+```properties
+     # will inject 'application' namespace in bootstrap phase
+     apollo.bootstrap.enabled = true
+```
+   
+2. 在bootstrap阶段注入非默认`application` namespace或多个namespace的配置示例
+```properties
+     apollo.bootstrap.enabled = true
+     # will inject 'application' and 'FX.apollo' namespaces in bootstrap phase
+     apollo.bootstrap.namespaces = application,FX.apollo
+```
+
 ### 3.2.2 Spring Placeholder的使用
 Spring应用通常会使用Placeholder来注入配置，使用的格式形如${someKey:someDefaultValue}，如${timeout:100}。冒号前面的是key，冒号后面的是默认值。
 
