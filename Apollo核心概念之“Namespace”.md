@@ -13,7 +13,7 @@ Apollo在创建项目的时候，都会默认创建一个“application”的Nam
 #### 客户端获取非“application” Namespace的代码如下：
 
 ``` java
-  Config config = ConfigService.getConfig(namesapceName);
+  Config config = ConfigService.getConfig(namespaceName);
 ```
 
 ### 3. Namespace的格式有哪些？
