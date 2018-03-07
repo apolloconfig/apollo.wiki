@@ -74,10 +74,14 @@ env=DEV
 ```
 
 目前，`env`支持以下几个值（大小写不敏感）：
-* DEV - Development environment
-* FAT - Feature Acceptance Test environment
-* UAT - User Acceptance Test environment
-* PRO - Production environment
+* DEV
+  * Development environment
+* FAT
+  * Feature Acceptance Test environment
+* UAT
+  * User Acceptance Test environment
+* PRO
+  * Production environment
 
 更多环境定义，可以参考[Env.java](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/enums/Env.java)
 
