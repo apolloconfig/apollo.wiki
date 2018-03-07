@@ -74,10 +74,12 @@ env=DEV
 ```
 
 目前，`env`支持以下几个值（大小写不敏感）：
-* DEV
-* FAT
-* UAT
-* PRO
+* DEV - Development environment
+* FAT - Feature Acceptance Test environment
+* UAT - User Acceptance Test environment
+* PRO - Production environment
+
+更多环境定义，可以参考[Env.java](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/enums/Env.java)
 
 > 注：运行时会通过`env`信息匹配meta server信息，比如`env`是`DEV`的话，就会读取apollo-core.jar中apollo-env.properties中的`dev_meta`信息。如果希望在运行时覆盖meta server信息，有两个方法：
 
