@@ -230,7 +230,7 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 
 # 五、监控相关
 
-Apollo客户端和服务端目前支持CAT自动打点，所以如果自己公司内部部署了CAT的话，只要引入cat-client后Apollo就会自动启用CAT打点。
+Apollo客户端和服务端目前支持[CAT](https://github.com/dianping/cat)自动打点，所以如果自己公司内部部署了CAT的话，只要引入cat-client后Apollo就会自动启用CAT打点。
 
 如果不使用CAT的话，也不用担心，只要不引入cat-client，Apollo是不会启用CAT打点的。
 
