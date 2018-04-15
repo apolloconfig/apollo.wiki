@@ -31,7 +31,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 接口说明如下：
 * UserService（Required）：用户服务，用来给Portal提供用户搜索相关功能
-* UserInfoHolder（Required）：从ThreadLocal上获取当前登录用户信息，SSO一般都是把当前登录用户信息放在线程ThreadLocal上
+* UserInfoHolder（Required）：获取当前登录用户信息，SSO一般都是把当前登录用户信息放在线程ThreadLocal上
 * LogoutHandler（Optional）：用来实现登出功能
 * SsoHeartbeatHandler（Optional）：Portal页面如果长时间不刷新，登录信息会过期。通过此接口来刷新登录信息
 
@@ -42,6 +42,17 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 3. springsecurity: spring security实现，可以新增用户，修改用户密码等
 
 实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)在运行时替换默认的实现。
+
+接入SSO的思路如下（LDAP啥的应该也差不多）：
+
+1. SSO会提供一个jar包，需要配置一个filter
+2. filter会拦截所有请求，检查是否已经登录
+3. 如果没有登录，那么就会跳转到SSO的登录页面
+4. 在SSO登录页面登录成功后，会跳转回apollo的页面，带上认证的信息
+5. 再次进入SSO的filter，校验认证信息，把用户的信息保存下来，并且把用户凭证写入cookie或分布式session，以免下次还要重新登录
+6. 进入Apollo的代码，Apollo的代码会调用UserInfoHolder.getUser获取当前登录用户
+
+注意，以上1-5这几步都是SSO的代码，不是Apollo的代码，Apollo的代码只需要你实现第6步。
 
 >注：运行时使用不同的实现是通过[Profiles](http://docs.spring.io/autorepo/docs/spring-boot/current/reference/html/boot-features-profiles.html)实现的，比如你自己的sso实现是在`custom` profile中的话，在打包脚本中可以指定-Dapollo_profile=github,custom。其中`github`是Apollo必须的一个profile，用于数据库的配置，`custom`是你自己实现的profile。同时需要注意在[AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)中修改默认实现的条件
 ，从`@ConditionalOnMissingProfile({"ctrip", "auth"})`改为`@ConditionalOnMissingProfile({"ctrip", "auth", "custom"})`。
