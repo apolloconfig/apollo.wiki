@@ -351,7 +351,7 @@ public class AnotherAppConfig {}
 
 #### 3.2.1.3 在Spring Boot初始bootstrap阶段注入配置
 
-上述两种方式的配置，Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
+使用上述两种方式的配置形式后，Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
 
 不过Spring Boot有一些场景需要配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以对于Spring Boot环境建议通过以下方式来接入Apollo(需要0.10.0及以上版本）。
 
