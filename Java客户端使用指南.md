@@ -226,6 +226,8 @@ Apollo也支持和Spring整合（Spring 3.1.1+），只需要做一些简单的�
 
 Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较流行的`基于Java（推荐）`的配置。
 
+如果是Spring Boot环境，建议建议参照[3.2.1.3-在spring-boot初始bootstrap阶段注入配置](#3213-在spring-boot初始bootstrap阶段注入配置)配置。
+
 需要注意的是，如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
 #### 3.2.1.1 基于XML的配置
@@ -294,7 +296,7 @@ Spring的配置是有顺序的，如果多个property source都有同一个key�
 ```
 
 #### 3.2.1.2 基于Java的配置（推荐）
-相对于基于XML的配置，基于Java的配置是目前比较流行的方式，也是Spring Boot的默认配置方式。
+相对于基于XML的配置，基于Java的配置是目前比较流行的方式。
 
 注意`@EnableApolloConfig`要和`@Configuration`一起使用，不然不会生效。
 
@@ -349,9 +351,9 @@ public class AnotherAppConfig {}
 
 #### 3.2.1.3 在Spring Boot初始bootstrap阶段注入配置
 
-Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
+上述两种方式的配置，Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
 
-不过Spring Boot有一些场景需要配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以Apollo提供了另一种配置方式来满足这种场景(需要0.10.0及以上版本）。
+不过Spring Boot有一些场景需要配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以对于Spring Boot环境建议通过以下方式来接入Apollo(需要0.10.0及以上版本）。
 
 使用方式很简单，只需要在application.properties/bootstrap.properties中按照如下样例配置即可。
 
