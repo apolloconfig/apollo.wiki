@@ -226,7 +226,7 @@ Apollo也支持和Spring整合（Spring 3.1.1+），只需要做一些简单的�
 
 Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较流行的`基于Java（推荐）`的配置。
 
-如果是Spring Boot环境，建议建议参照[3.2.1.3-在spring-boot初始bootstrap阶段注入配置](#3213-在spring-boot初始bootstrap阶段注入配置)配置。
+如果是Spring Boot环境，建议参照[3.2.1.3-在spring-boot初始bootstrap阶段注入配置](#3213-在spring-boot初始bootstrap阶段注入配置)配置。
 
 需要注意的是，如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
