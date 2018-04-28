@@ -377,6 +377,16 @@ Spring应用通常会使用Placeholder来注入配置，使用的格式形如${s
 
 从v0.10.0开始的版本支持placeholder在运行时自动更新，具体参见[PR #972](https://github.com/ctripcorp/apollo/pull/972)。
 
+如果需要关闭placeholder在运行时自动更新功能，可以通过以下两种方式关闭：
+
+1. 通过设置System Property `apollo.autoUpdateInjectedSpringProperties`，如启动时传入`-Dapollo.autoUpdateInjectedSpringProperties=false`
+
+2. 通过设置META-INF/app.properties中的`apollo.autoUpdateInjectedSpringProperties`属性，如
+```properties
+app.id=SampleApp
+apollo.autoUpdateInjectedSpringProperties=false
+```
+
 > 对于v0.10.0之前的版本，placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要运行时动态更新placeholder的值，有以下几种方式:
 
 > 1. 程序监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。
