@@ -118,7 +118,7 @@ k2 = v2
   Config appConfig = ConfigService.getAppConfig();
   appConfig.getProperty("k1", null); // k1 = v12
   appConfig.getProperty("k2", null); // k2 = null
-  appConfig.getProperty("k3", null); // k2 = v32
+  appConfig.getProperty("k3", null); // k3 = v32
   
   //NS-Private，由于没有NS-Private Namespace 所以获取到default value
   Config privateConfig = ConfigService.getConfig("NS-Private");
