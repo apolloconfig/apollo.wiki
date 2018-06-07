@@ -1,7 +1,12 @@
-### Apollo Go客户端
-项目地址：[agollo](https://github.com/zouyx/agollo)
+### Apollo Go客户端 1
+项目地址：[zouyx/agollo](https://github.com/zouyx/agollo)
 
 > 非常感谢网友@zouyx提供Go Apollo客户端的支持
+
+### Apollo Go客户端 2
+项目地址：[philchia/agollo](https://github.com/philchia/agollo)
+
+> 非常感谢网友@philchia提供Go Apollo客户端的支持
 
 ### Apollo Python客户端
 项目地址：[pyapollo](https://github.com/filamoon/pyapollo)
