@@ -15,6 +15,8 @@
 ![basic-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/basic-architecture.png)
 
 ## 1.2 架构模块
+
+下图是Apollo架构模块的概览，详细说明可以参考[Apollo配置中心架构剖析](https://mp.weixin.qq.com/s/-hUaQPzfsl9Lm3IqQW3VDQ)。
 ![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
 
 ## 1.3 各模块概要介绍
