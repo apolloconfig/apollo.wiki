@@ -230,6 +230,8 @@ Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较
 
 需要注意的是，如果之前有使用`org.springframework.beans.factory.config.PropertyPlaceholderConfigurer`的，请替换成`org.springframework.context.support.PropertySourcesPlaceholderConfigurer`。Spring 3.1以后就不建议使用PropertyPlaceholderConfigurer了，要改用PropertySourcesPlaceholderConfigurer。
 
+如果之前有使用`<context:property-placeholder>`，请注意xml中引入的`spring-context.xsd`版本需要是3.1以上（一般只要没有指定版本会自动升级的），建议使用不带版本号的形式引入，如：`http://www.springframework.org/schema/context/spring-context.xsd`
+
 #### 3.2.1.1 基于XML的配置
 >注：需要把apollo相关的xml namespace加到配置文件头上，不然会报xml语法错误。
 
