@@ -175,6 +175,7 @@ Apollo支持API方式和Spring整合方式，该怎么选择用哪一种方式�
     @ApolloConfig
     private Config config; //inject config for namespace application
     ```
+* 更多有意思的实际使用场景和示例代码，请参考[apollo-use-cases](https://github.com/ctripcorp/apollo-use-cases)
 
 ## 3.1 API使用方式
 
