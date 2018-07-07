@@ -166,6 +166,36 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
     * 在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置
 5. 应用程序可以从Apollo客户端获取最新的配置、订阅配置更新通知
 
+## 3.1 和Spring集成的原理
+
+Apollo除了支持API方式获取配置，也支持和Spring/Spring Boot集成，集成原理简述如下。
+
+Spring从3.1版本开始增加了`ConfigurableEnvironment`和`PropertySource`：
+
+* ConfigurableEnvironment
+    * Spring的ApplicationContext会包含一个Environment（实现ConfigurableEnvironment接口）
+    * ConfigurableEnvironment自身包含了很多个PropertySource
+* PropertySource
+    * 属性源
+    * 可以理解为很多个Key - Value的属性配置
+
+在运行时的结构形如：
+![Overview](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/environment.png)
+
+需要注意的是，PropertySource之间是有优先级顺序的，如果有一个Key在多个property source中都存在，那么在前面的property source优先。
+
+所以对上图的例子：
+
+* env.getProperty(“key1”) -> value1
+* **env.getProperty(“key2”) -> value2**
+* env.getProperty(“key3”) -> value4
+
+在理解了上述原理后，Apollo和Spring/Spring Boot集成的手段就呼之欲出了：在应用启动阶段，Apollo从远端获取配置，然后组装成PropertySource并插入到第一个即可，如下图所示：
+
+![Overview](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/environment-remote-source.png)
+
+相关代码可以参考[PropertySourcesProcessor](https://github.com/ctripcorp/apollo/blob/master/apollo-client/src/main/java/com/ctrip/framework/apollo/spring/config/PropertySourcesProcessor.java)
+
 # 四、可用性考虑
 
 <table>
