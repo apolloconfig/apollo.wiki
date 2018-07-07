@@ -6,7 +6,7 @@
 * [二、服务端设计](#%E4%BA%8C%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AE%BE%E8%AE%A1)
     * [2.1 配置发布后的实时推送设计](#21-%E9%85%8D%E7%BD%AE%E5%8F%91%E5%B8%83%E5%90%8E%E7%9A%84%E5%AE%9E%E6%97%B6%E6%8E%A8%E9%80%81%E8%AE%BE%E8%AE%A1)
 * [三、客户端设计](#%E4%B8%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%AE%BE%E8%AE%A1)
-    * [3.1 和spring集成的原理](#31-%E5%92%8Cspring%E9%9B%86%E6%88%90%E7%9A%84%E5%8E%9F%E7%90%86)
+    * [3.1 和Spring集成的原理](#31-%E5%92%8Cspring%E9%9B%86%E6%88%90%E7%9A%84%E5%8E%9F%E7%90%86)
 * [四、可用性考虑](#%E5%9B%9B%E5%8F%AF%E7%94%A8%E6%80%A7%E8%80%83%E8%99%91)
 * [五、监控相关](#%E4%BA%94%E7%9B%91%E6%8E%A7%E7%9B%B8%E5%85%B3)
 
@@ -213,58 +213,4 @@ Spring从3.1版本开始增加了`ConfigurableEnvironment`和`PropertySource`：
 <td>某台Config Service下线</td>
 <td>无影响</td>
 <td></td>
-<td>Config Service无状态，客户端重连其它Config Service</td>
-</tr>
-<tr>
-<td>所有Config Service下线</td>
-<td>客户端无法读取最新配置，Portal无影响</td>
-<td>客户端重启时，可以读取本地缓存配置文件。如果是新扩容的机器，可以从其它机器上获取已缓存的配置文件，具体信息可以参考<a href="https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#123-%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98%E8%B7%AF%E5%BE%84">Java客户端使用指南 - 1.2.3 本地缓存路径</a>
-</td>
-<td></td>
-</tr>
-<tr>
-<td>某台Admin Service下线</td>
-<td>无影响</td>
-<td></td>
-<td>Admin Service无状态，Portal重连其它Admin Service</td>
-</tr>
-<tr>
-<td>所有Admin Service下线</td>
-<td>客户端无影响，Portal无法更新配置</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>某台Portal下线</td>
-<td>无影响</td>
-<td></td>
-<td>Portal域名通过SLB绑定多台服务器，重试后指向可用的服务器</td>
-</tr>
-<tr>
-<td>全部Portal下线</td>
-<td>客户端无影响，Portal无法更新配置</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>某个数据中心下线</td>
-<td>无影响</td>
-<td></td>
-<td>多数据中心部署，数据完全同步，Meta Server/Portal域名通过SLB自动切换到其它存活的数据中心</td>
-</tr>
-<tr>
-<td>数据库宕机</td>
-<td>客户端无影响，Portal无法更新配置</td>
-<td>Config Service开启<a href="https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97#3config-servicecacheenabled---%E6%98%AF%E5%90%A6%E5%BC%80%E5%90%AF%E9%85%8D%E7%BD%AE%E7%BC%93%E5%AD%98">配置缓存</a>后，对配置的读取不受数据库宕机影响</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
-# 五、监控相关
-
-Apollo客户端和服务端目前支持[CAT](https://github.com/dianping/cat)自动打点，所以如果自己公司内部部署了CAT的话，只要引入cat-client后Apollo就会自动启用CAT打点。
-
-如果不使用CAT的话，也不用担心，只要不引入cat-client，Apollo是不会启用CAT打点的。
-
-更多信息，可以参考[v0.4.0 Release Note](https://github.com/ctripcorp/apollo/releases/tag/v0.4.0)
+<td>Config Service无状态
