@@ -599,6 +599,7 @@ public class AppConfig {
     * 如果原来是其它格式，如yml，请先转成properties格式
     * 如[http://www.toyaml.com/](http://www.toyaml.com/)
 4. 把原先的配置文件如bootstrap.properties, application.properties从项目中删除
+    * 如果需要保留本地配置文件，需要注意部分配置如`server.port`必须确保本地文件已经删除该配置项
 
 如：
 ```properties
