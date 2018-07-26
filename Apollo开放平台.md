@@ -184,7 +184,7 @@ name | true | String | Namespace的名字
 appId |	true | String | Namespace所属的AppId
 format	|true | String | Namespace的格式，**只能是以下类型： properties、xml、json、yml、yaml**
 isPublic  |true | boolean | 是否是公共文件
-commnet  |false | String | Namespace说明
+comment  |false | String | Namespace说明
 dataChangeCreatedBy | true | String | namespace的创建人，格式为域账号，也就是sso系统的User ID
 
 * **返回值 Sample** ： 
