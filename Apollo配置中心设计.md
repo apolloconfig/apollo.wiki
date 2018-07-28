@@ -13,12 +13,42 @@
 # 一、总体设计
 
 ## 1.1 基础模型
+
+如下即是Apollo的基础模型：
+
+1. 用户在配置中心对配置进行修改并发布
+2. 配置中心通知Apollo客户端有配置更新
+3. Apollo客户端从配置中心拉取最新的配置、更新本地配置并通知到应用
+
 ![basic-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/basic-architecture.png)
 
 ## 1.2 架构模块
 
 下图是Apollo架构模块的概览，详细说明可以参考[Apollo配置中心架构剖析](https://mp.weixin.qq.com/s/-hUaQPzfsl9Lm3IqQW3VDQ)。
 ![overall-architecture](https://github.com/ctripcorp/apollo/blob/master/doc/images/overall-architecture.png)
+
+上图简要描述了Apollo的总体设计，我们可以从下往上看：
+
+* Config Service提供配置的读取、推送等功能，服务对象是Apollo客户端
+* Admin Service提供配置的修改、发布等功能，服务对象是Apollo Portal（管理界面）
+* Config Service和Admin Service都是多实例、无状态部署，所以需要将自己注册到Eureka中并保持心跳
+* 在Eureka之上我们架了一层Meta Server用于封装Eureka的服务发现接口
+* Client通过域名访问Meta Server获取Config Service服务列表（IP+Port），而后直接通过IP+Port访问服务，同时在Client侧会做load balance、错误重试
+* Portal通过域名访问Meta Server获取Admin Service服务列表（IP+Port），而后直接通过IP+Port访问服务，同时在Portal侧会做load balance、错误重试
+* 为了简化部署，我们实际上会把Config Service、Eureka和Meta Server三个逻辑角色部署在同一个JVM进程中
+
+### 1.2.1 Why Eureka
+
+为什么我们采用Eureka作为服务注册中心，而不是使用传统的zk、etcd呢？我大致总结了一下，有以下几方面的原因：
+
+* 它提供了完整的Service Registry和Service Discovery实现
+	* 首先是提供了完整的实现，并且也经受住了Netflix自己的生产环境考验，相对使用起来会比较省心。
+* 和Spring Cloud无缝集成
+	* 我们的项目本身就使用了Spring Cloud和Spring Boot，同时Spring Cloud还有一套非常完善的开源代码来整合Eureka，所以使用起来非常方便。
+	* 另外，Eureka还支持在我们应用自身的容器中启动，也就是说我们的应用启动完之后，既充当了Eureka的角色，同时也是服务的提供者。这样就极大的提高了服务的可用性。
+	* **这一点是我们选择Eureka而不是zk、etcd等的主要原因，为了提高配置中心的可用性和降低部署复杂度，我们需要尽可能地减少外部依赖。**
+* Open Source
+	* 最后一点是开源，由于代码是开源的，所以非常便于我们了解它的实现原理和排查问题。
 
 ## 1.3 各模块概要介绍
 
