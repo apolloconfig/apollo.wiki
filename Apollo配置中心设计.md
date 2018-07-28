@@ -169,7 +169,7 @@ Admin Service在配置发布后，需要通知所有的Config Service有配置�
 
 示意图如下：
 
-<img src="https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/release-message-design.png" alt="release-message-design" style="max-width: 400px;">
+<img src="https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/release-message-design.png" alt="release-message-design" width="400px">
 
 ### 2.1.2 Config Service通知客户端的实现方式
 
