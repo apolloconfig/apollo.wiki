@@ -26,11 +26,15 @@
 >注：对于Apollo客户端，如果有需要的话，可以做少量代码修改来降级到Java 1.6，详细信息可以参考[Issue 483](https://github.com/ctripcorp/apollo/issues/483)
 
 ## 1.2 必选设置
-Apollo客户端依赖于`AppId`，`Environment`等环境信息来工作，所以请确保阅读下面的说明并且做正确的配置：
+Apollo客户端依赖于`AppId`，`Apollo Meta Server`等环境信息来工作，所以请确保阅读下面的说明并且做正确的配置：
 
 ### 1.2.1 AppId
 
 AppId是应用的身份信息，是从服务端获取配置的一个重要信息。
+
+有以下3种方式设置：
+
+1. app.properties
 
 请确保classpath:/META-INF/app.properties文件存在，并且其中内容形如：
 >app.id=YOUR-APP-ID
@@ -39,17 +43,88 @@ AppId是应用的身份信息，是从服务端获取配置的一个重要信息
 
 ![app-id-location](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/app-id-location.png)
 
-v0.7.0版本后，Apollo也支持通过System Property传入app.id信息，如
+2. System Property
+
+Apollo支持通过System Property传入app.id信息，如
 
 ```bash
 -Dapp.id=YOUR-APP-ID
 ```
 
+3. Spring Boot application.properties
+
+Apollo支持通过Spring Boot的application.properties文件配置，如
+
+```properties
+app.id=YOUR-APP-ID
+```
+
 > 注：app.id是用来标识应用身份的唯一id，格式为string。
 
-### 1.2.2 Environment
+### 1.2.2 Apollo Meta Server
 
-Apollo支持应用在不同的环境有不同的配置，所以Environment是另一个从服务器获取配置的重要信息。
+Apollo支持应用在不同的环境有不同的配置，所以需要在运行提供给Apollo客户端当前环境的[Apollo Meta Server](https://github.com/ctripcorp/apollo/wiki/Apollo%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%E8%AE%BE%E8%AE%A1#133-meta-server)信息。
+
+为了实现meta server的高可用，推荐通过SLB（Software Load Balancer）做动态负载均衡。Meta server地址也可以填入IP，如http://1.1.1.1:8080,http://2.2.2.2:8080，不过生产环境还是建议使用域名（走slb），因为机器扩容、缩容等都可能导致IP列表的变化。
+
+1.0.0版本开始支持以下方式配置apollo meta server信息，按照优先级从高到底排序：
+
+1. 通过Java System Property `apollo.meta`
+    * 可以通过Java的System Property `apollo.meta`来指定
+    * 在Java程序启动脚本中，可以指定`-Dapollo.meta=http://config-service-url`
+        * 如果是运行jar文件，需要注意格式是`java -Dapollo.meta=http://config-service-url -jar xxx.jar`
+    * 也可以通过程序指定`System.setProperty("apollo.meta", "http://config-service-url");`
+2. 通过Spring Boot的配置文件
+    * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.meta=http://config-service-url`
+3. 通过操作系统的System Environment`APOLLO_META`
+    * 可以通过操作系统的System Environment `APOLLO_META`来指定
+    * 注意key为全大写，且中间是`_`分隔
+4. 通过`server.properties`配置文件
+    * 在`server.properties`配置文件中指定`apollo.meta=http://config-service-url`
+    * 对于Mac/Linux，文件位置为`/opt/settings/server.properties`
+    * 对于Windows，文件位置为`C:\opt\settings\server.properties`
+5. 通过`app.properties`配置文件
+    * 在`classpath:/META-INF/app.properties`指定`-Dapollo.meta=http://config-service-url`
+5. 通过Java system property `${env}_meta`
+    * 如果当前env是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
+6. 通过`apollo-env.properties`文件
+    * 用户也可以创建一个`apollo-env.properties`，放在程序的classpath下，或者放在spring boot应用的config目录下
+    * 文件内容形如：
+    
+```properties
+dev.meta=http://1.1.1.1:8080
+fat.meta=http://apollo.fat.xxx.com
+uat.meta=http://apollo.uat.xxx.com
+pro.meta=http://apollo.xxx.com
+```
+
+### 1.2.3 本地缓存路径
+Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
+
+本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
+* **Mac/Linux**: /opt/data/{_appId_}/config-cache
+* **Windows**: C:\opt\data\\{_appId_}\config-cache
+
+本地配置文件会以下面的文件名格式放置于本地缓存路径下：
+
+**_{appId}+{cluster}+{namespace}.properties_**
+
+* appId就是应用自己的appId，如100004458
+* cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
+* namespace就是应用使用的配置namespace，一般是application
+![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
+
+文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
+```properties
+request.timeout=2000
+batch=2000
+```
+
+> 注：本地缓存路径也可用于容灾目录，如果应用在所有config service都挂掉的情况下需要扩容，那么也可以先把配置从已有机器上的缓存路径复制到新机器上的相同缓存路径
+
+### 1.2.4 可选设置
+
+### 1.2.4.1 Environment
 
 Environment可以通过以下3种方式的任意一个配置：
 
@@ -85,38 +160,9 @@ env=DEV
 
 更多环境定义，可以参考[Env.java](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/enums/Env.java)
 
-> 注：运行时会通过`env`信息匹配meta server信息，比如`env`是`DEV`的话，就会读取apollo-core.jar中apollo-env.properties中的`dev_meta`信息。如果希望在运行时覆盖meta server信息，有两个方法：
+> 注：运行时会通过`env`信息匹配meta server信息，比如`env`是`DEV`的话，就会读取apollo-core.jar中apollo-env.properties中的`dev.meta`信息。
 
-> 1. 通过-D{env}_meta=xxx来覆盖，如-Ddev_meta=http://someIp:8080
-> 2. 准备一份单独的apollo-env.properties，放在程序运行的`classpath`中，或者放在程序运行目录下，具体可以参考apollo-env.properties的加载逻辑 - [ResourceUtils](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/utils/ResourceUtils.java#L71)和[apollo-env.properties原始文件](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/resources/apollo-env.properties)，需要注意的是在apollo-env.properties中需要用形如{env}.meta=xxx来覆盖，如dev.meta=http://someIp:8080。
-
-### 1.2.3 本地缓存路径
-Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
-
-本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
-* **Mac/Linux**: /opt/data/{_appId_}/config-cache
-* **Windows**: C:\opt\data\\{_appId_}\config-cache
-
-本地配置文件会以下面的文件名格式放置于本地缓存路径下：
-
-**_{appId}+{cluster}+{namespace}.properties_**
-
-* appId就是应用自己的appId，如100004458
-* cluster就是应用使用的集群，一般在本地模式下没有做过配置的话，就是default
-* namespace就是应用使用的配置namespace，一般是application
-![client-local-cache](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/client-local-cache.png)
-
-文件内容以properties格式存储，比如如果有两个key，一个是request.timeout，另一个是batch，那么文件内容就是如下格式：
-```properties
-request.timeout=2000
-batch=2000
-```
-
-> 注：本地缓存路径也可用于容灾目录，如果应用在所有config service都挂掉的情况下需要扩容，那么也可以先把配置从已有机器上的缓存路径复制到新机器上的相同缓存路径
-
-### 1.2.4 可选设置
-
-**Cluster**（集群）
+### 1.2.4.2 Cluster（集群）
 
 Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
 
@@ -150,12 +196,12 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     * 我们会从默认的集群（`default`）加载配置
 
 # 二、Maven Dependency
-由于客户端jar包中会包含meta server信息，无法上传一个统一的jar包到中央仓库，所以请按照[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)的文档说明打包并上传到自己公司的Maven私服。应用在实际使用时只需要按照如下方式引入即可。
+Apollo的客户端jar包已经上传到中央仓库，应用在实际使用时只需要按照如下方式引入即可。
 ```xml
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
         <artifactId>apollo-client</artifactId>
-        <version>0.10.2</version>
+        <version>1.0.0</version>
     </dependency>
 ```
 
