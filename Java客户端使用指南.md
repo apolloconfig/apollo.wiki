@@ -98,6 +98,16 @@ uat.meta=http://apollo.uat.xxx.com
 pro.meta=http://apollo.xxx.com
 ```
 
+#### 1.2.2.1 自定义Apollo Meta Server地址定位逻辑
+
+在1.0.0版本中，Apollo提供了[MetaServerProvider SPI](https://github.com/ctripcorp/apollo/blob/1.x/apollo-core/src/main/java/com/ctrip/framework/apollo/core/spi/MetaServerProvider.java)，用户可以注入自己的MetaServerProvider来自定义Meta Server地址定位逻辑。
+
+由于我们使用典型的[Java Service Loader模式]（https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html），因此很容易实现。
+
+有一点需要注意的是，apollo会在运行时遍历所有的MetaServerProvider，直到任何一个MetaServerProvider提供提供了一个非空的Meta Server地址，因此用户需要格外注意自定义MetaServerProvider的Order。规则是较小的Order具有较高的优先级，因此Order=0的MetaServerProvider会排在Order=1的MetaServerProvider的前面。
+
+MetaServerProvider的实现可以参考[LegacyMetaServerProvider](https://github.com/ctripcorp/apollo/blob/1.x/apollo-core/src/main/java/com/ctrip/framework/apollo/core/internals/LegacyMetaServerProvider.java)和[DefaultMetaServerProvider](https://github.com/ctripcorp/apollo/blob/1.x/apollo-client/src/main/java/com/ctrip/framework/apollo/internals/DefaultMetaServerProvider.java)。
+
 ### 1.2.3 本地缓存路径
 Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
 
