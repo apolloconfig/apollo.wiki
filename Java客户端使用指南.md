@@ -45,7 +45,7 @@ AppId是应用的身份信息，是从服务端获取配置的一个重要信息
 
 2. System Property
 
-Apollo支持通过System Property传入app.id信息，如
+Apollo 0.7.0+支持通过System Property传入app.id信息，如
 
 ```bash
 -Dapp.id=YOUR-APP-ID
@@ -53,7 +53,7 @@ Apollo支持通过System Property传入app.id信息，如
 
 3. Spring Boot application.properties
 
-Apollo支持通过Spring Boot的application.properties文件配置，如
+Apollo 1.0.0+支持通过Spring Boot的application.properties文件配置，如
 
 ```properties
 app.id=YOUR-APP-ID
