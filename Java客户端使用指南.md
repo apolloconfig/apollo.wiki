@@ -98,7 +98,7 @@ uat.meta=http://apollo.uat.xxx.com
 pro.meta=http://apollo.xxx.com
 ```
 
-> 如果无法获取到Meta Server地址，会把http://apollo.meta作为Meta Server地址
+> 如果无法获取到Meta Server地址，会把`http://apollo.meta`作为Meta Server地址
 
 #### 1.2.2.1 自定义Apollo Meta Server地址定位逻辑
 
