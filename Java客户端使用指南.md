@@ -86,7 +86,7 @@ Apollo支持应用在不同的环境有不同的配置，所以需要在运行�
 5. 通过`app.properties`配置文件
     * 可以在`classpath:/META-INF/app.properties`指定`-Dapollo.meta=http://config-service-url`
 5. 通过Java system property `${env}_meta`
-    * 如果当前env是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
+    * 如果当前[env](#1241-environment)是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
 6. 通过`apollo-env.properties`文件
     * 用户也可以创建一个`apollo-env.properties`，放在程序的classpath下，或者放在spring boot应用的config目录下
     * 文件内容形如：
@@ -107,6 +107,8 @@ pro.meta=http://apollo.xxx.com
 有一点需要注意的是，apollo会在运行时按照顺序遍历所有的MetaServerProvider，直到某一个MetaServerProvider提供了一个非空的Meta Server地址，因此用户需要格外注意自定义MetaServerProvider的Order。规则是较小的Order具有较高的优先级，因此Order=0的MetaServerProvider会排在Order=1的MetaServerProvider的前面。
 
 MetaServerProvider的实现可以参考[LegacyMetaServerProvider](https://github.com/ctripcorp/apollo/blob/1.x/apollo-core/src/main/java/com/ctrip/framework/apollo/core/internals/LegacyMetaServerProvider.java)和[DefaultMetaServerProvider](https://github.com/ctripcorp/apollo/blob/1.x/apollo-client/src/main/java/com/ctrip/framework/apollo/internals/DefaultMetaServerProvider.java)。
+
+如果你的公司有很多应用需要接入Apollo，建议封装一个jar包，然后提供自定义的Apollo Meta Server定位逻辑，从而可以让接入Apollo的应用零配置使用。
 
 ### 1.2.3 本地缓存路径
 Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
