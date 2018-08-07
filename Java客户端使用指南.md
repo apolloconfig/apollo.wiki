@@ -32,18 +32,9 @@ Apollo客户端依赖于`AppId`，`Apollo Meta Server`等环境信息来工作�
 
 AppId是应用的身份信息，是从服务端获取配置的一个重要信息。
 
-有以下3种方式设置：
+有以下3种方式设置，按照优先级从高到底分别为：
 
-1. app.properties
-
-请确保classpath:/META-INF/app.properties文件存在，并且其中内容形如：
->app.id=YOUR-APP-ID
-
-文件位置参考如下：
-
-![app-id-location](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/app-id-location.png)
-
-2. System Property
+1. System Property
 
 Apollo 0.7.0+支持通过System Property传入app.id信息，如
 
@@ -51,7 +42,7 @@ Apollo 0.7.0+支持通过System Property传入app.id信息，如
 -Dapp.id=YOUR-APP-ID
 ```
 
-3. Spring Boot application.properties
+2. Spring Boot application.properties
 
 Apollo 1.0.0+支持通过Spring Boot的application.properties文件配置，如
 
@@ -59,32 +50,41 @@ Apollo 1.0.0+支持通过Spring Boot的application.properties文件配置，如
 app.id=YOUR-APP-ID
 ```
 
+3. app.properties
+
+确保classpath:/META-INF/app.properties文件存在，并且其中内容形如：
+>app.id=YOUR-APP-ID
+
+文件位置参考如下：
+
+![app-id-location](https://github.com/ctripcorp/apollo/blob/master/apollo-client/doc/pic/app-id-location.png)
+
 > 注：app.id是用来标识应用身份的唯一id，格式为string。
 
 ### 1.2.2 Apollo Meta Server
 
 Apollo支持应用在不同的环境有不同的配置，所以需要在运行提供给Apollo客户端当前环境的[Apollo Meta Server](https://github.com/ctripcorp/apollo/wiki/Apollo%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%E8%AE%BE%E8%AE%A1#133-meta-server)信息。
 
-为了实现meta server的高可用，推荐通过SLB（Software Load Balancer）做动态负载均衡。Meta server地址也可以填入IP，如http://1.1.1.1:8080,http://2.2.2.2:8080，不过生产环境还是建议使用域名（走slb），因为机器扩容、缩容等都可能导致IP列表的变化。
+为了实现meta server的高可用，推荐通过SLB（Software Load Balancer）做动态负载均衡。Meta server地址也可以填入IP，如`http://1.1.1.1:8080,http://2.2.2.2:8080`，不过生产环境还是建议使用域名（走slb），因为机器扩容、缩容等都可能导致IP列表的变化。
 
-1.0.0版本开始支持以下方式配置apollo meta server信息，按照优先级从高到底排序：
+1.0.0版本开始支持以下方式配置apollo meta server信息，按照优先级从高到底分别为：
 
 1. 通过Java System Property `apollo.meta`
     * 可以通过Java的System Property `apollo.meta`来指定
     * 在Java程序启动脚本中，可以指定`-Dapollo.meta=http://config-service-url`
         * 如果是运行jar文件，需要注意格式是`java -Dapollo.meta=http://config-service-url -jar xxx.jar`
-    * 也可以通过程序指定`System.setProperty("apollo.meta", "http://config-service-url");`
+    * 也可以通过程序指定，如`System.setProperty("apollo.meta", "http://config-service-url");`
 2. 通过Spring Boot的配置文件
     * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.meta=http://config-service-url`
 3. 通过操作系统的System Environment`APOLLO_META`
     * 可以通过操作系统的System Environment `APOLLO_META`来指定
     * 注意key为全大写，且中间是`_`分隔
 4. 通过`server.properties`配置文件
-    * 在`server.properties`配置文件中指定`apollo.meta=http://config-service-url`
+    * 可以在`server.properties`配置文件中指定`apollo.meta=http://config-service-url`
     * 对于Mac/Linux，文件位置为`/opt/settings/server.properties`
     * 对于Windows，文件位置为`C:\opt\settings\server.properties`
 5. 通过`app.properties`配置文件
-    * 在`classpath:/META-INF/app.properties`指定`-Dapollo.meta=http://config-service-url`
+    * 可以在`classpath:/META-INF/app.properties`指定`-Dapollo.meta=http://config-service-url`
 5. 通过Java system property `${env}_meta`
     * 如果当前env是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
 6. 通过`apollo-env.properties`文件
