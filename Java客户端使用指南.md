@@ -102,7 +102,7 @@ pro.meta=http://apollo.xxx.com
 
 在1.0.0版本中，Apollo提供了[MetaServerProvider SPI](https://github.com/ctripcorp/apollo/blob/1.x/apollo-core/src/main/java/com/ctrip/framework/apollo/core/spi/MetaServerProvider.java)，用户可以注入自己的MetaServerProvider来自定义Meta Server地址定位逻辑。
 
-由于我们使用典型的[Java Service Loader模式]（https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html），因此很容易实现。
+由于我们使用典型的[Java Service Loader模式](https://docs.oracle.com/javase/7/docs/api/java/util/ServiceLoader.html)，所以实现起来还是比较简单的。
 
 有一点需要注意的是，apollo会在运行时遍历所有的MetaServerProvider，直到任何一个MetaServerProvider提供提供了一个非空的Meta Server地址，因此用户需要格外注意自定义MetaServerProvider的Order。规则是较小的Order具有较高的优先级，因此Order=0的MetaServerProvider会排在Order=1的MetaServerProvider的前面。
 
