@@ -72,7 +72,7 @@
 * Client通过域名访问Meta Server获取Config Service服务列表（IP+Port）
 * Meta Server从Eureka获取Config Service和Admin Service的服务信息，相当于是一个Eureka Client
 * 增设一个Meta Server的角色主要是为了封装服务发现的细节，对Portal和Client而言，永远通过一个Http接口获取Admin Service和Config Service的服务信息，而不需要关心背后实际的服务注册和发现组件
-* Meta Server只是一个逻辑角色，在部署时和Config Service是在一个JVM进程中的
+* Meta Server只是一个逻辑角色，在部署时和Config Service是在一个JVM进程中的，所以IP、断开和Config Service一致
 
 ### 1.3.4 Eureka
 
