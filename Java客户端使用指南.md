@@ -172,8 +172,6 @@ env=DEV
 
 更多环境定义，可以参考[Env.java](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/enums/Env.java)
 
-> 注：运行时会通过`env`信息匹配meta server信息，比如`env`是`DEV`的话，就会读取apollo-core.jar中apollo-env.properties中的`dev.meta`信息。
-
 ### 1.2.4.2 Cluster（集群）
 
 Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
