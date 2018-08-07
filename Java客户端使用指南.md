@@ -85,9 +85,9 @@ Apollo支持应用在不同的环境有不同的配置，所以需要在运行�
     * 对于Windows，文件位置为`C:\opt\settings\server.properties`
 5. 通过`app.properties`配置文件
     * 可以在`classpath:/META-INF/app.properties`指定`-Dapollo.meta=http://config-service-url`
-5. 通过Java system property `${env}_meta`
+6. 通过Java system property `${env}_meta`
     * 如果当前[env](#1241-environment)是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
-6. 通过`apollo-env.properties`文件
+7. 通过`apollo-env.properties`文件
     * 用户也可以创建一个`apollo-env.properties`，放在程序的classpath下，或者放在spring boot应用的config目录下
     * 文件内容形如：
     
@@ -97,6 +97,8 @@ fat.meta=http://apollo.fat.xxx.com
 uat.meta=http://apollo.uat.xxx.com
 pro.meta=http://apollo.xxx.com
 ```
+
+> 如果无法获取到Meta Server地址，会把http://apollo.meta作为Meta Server地址
 
 #### 1.2.2.1 自定义Apollo Meta Server地址定位逻辑
 
