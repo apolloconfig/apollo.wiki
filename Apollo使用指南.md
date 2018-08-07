@@ -44,7 +44,7 @@
 
 创建项目时填写的应用负责人默认会成为项目的管理员之一，如果还需要其他人也成为项目管理员，可以按照下面步骤操作：
 
-1. 点击页面左侧的“项目权限”
+1. 点击页面左侧的“项目权限”（新版本已更名为“管理项目”）
     * ![app-permssion-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/app-permssion-entry.png)
 
 2. 搜索需要添加的成员并点击添加
