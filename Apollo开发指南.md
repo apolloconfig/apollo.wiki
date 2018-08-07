@@ -139,6 +139,8 @@ Apollo本地开发需要以下组件：
 
 > 对于公共Namespace的配置，没有AppId也可以获取到配置，但是就失去了应用覆盖公共Namespace配置的能力。
 
+> 更多配置AppId的方式可以参考[1.2.1 AppId](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#121-appid)
+
 ### 2.3.2 新建运行配置
 ![NewConfiguration-Application](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/NewConfiguration-Application.png)
 
@@ -148,12 +150,11 @@ Apollo本地开发需要以下组件：
 ### 2.3.4 VM options配置
 ![apollo-demo-vm-options](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/local-development/apollo-demo-vm-options.png)
 
-    -Denv=dev
-    -Ddev_meta=http://localhost:8080
+    -Dapollo.meta=http://localhost:8080
 
->注1：这里指定运行时环境是`dev`，所以会获取Portal中DEV环境的配置
->
->注2：对dev环境，需要指定dev环境的meta server地址，也就是`apollo-configservice`的地址。
+> 注：这里当前环境的meta server地址为`http://localhost:8080`，也就是`apollo-configservice`的地址。
+
+> 更多配置Apollo Meta Server的方式可以参考[1.2.2 Apollo Meta Server](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#122-apollo-meta-server)
 
 ### 2.3.5 概览
 
