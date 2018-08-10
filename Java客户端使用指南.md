@@ -115,7 +115,7 @@ MetaServerProvider的实现可以参考[LegacyMetaServerProvider](https://github
 ### 1.2.3 本地缓存路径
 Apollo客户端会把从服务端获取到的配置在本地文件系统缓存一份，用于在遇到服务不可用，或网络不通的时候，依然能从本地恢复配置，不影响应用正常运行。
 
-本地缓存路径位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
+本地缓存路径默认位于以下路径，所以请确保`/opt/data`或`C:\opt\data\`目录存在，且应用有读写权限。
 * **Mac/Linux**: /opt/data/{_appId_}/config-cache
 * **Windows**: C:\opt\data\\{_appId_}\config-cache
 
@@ -133,6 +133,25 @@ Apollo客户端会把从服务端获取到的配置在本地文件系统缓存�
 request.timeout=2000
 batch=2000
 ```
+
+#### 1.2.3.1 自定义缓存路径
+
+1.0.0版本开始支持以下方式自定义缓存路径，按照优先级从高到底分别为：
+
+1. 通过Java System Property `apollo.cacheDir`
+    * 可以通过Java的System Property `apollo.cacheDir`来指定
+    * 在Java程序启动脚本中，可以指定`-Dapollo.cacheDir=/opt/data/some-cache-dir`
+        * 如果是运行jar文件，需要注意格式是`java -Dapollo.cacheDir=/opt/data/some-cache-dir -jar xxx.jar`
+    * 也可以通过程序指定，如`System.setProperty("apollo.cacheDir", "/opt/data/some-cache-dir");`
+2. 通过Spring Boot的配置文件
+    * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.cacheDir=/opt/data/some-cache-dir`
+3. 通过操作系统的System Environment`APOLLO_CACHEDIR`
+    * 可以通过操作系统的System Environment `APOLLO_CACHEDIR`来指定
+    * 注意key为全大写，且中间是`_`分隔
+4. 通过`server.properties`配置文件
+    * 可以在`server.properties`配置文件中指定`apollo.cacheDir=/opt/data/some-cache-dir`
+    * 对于Mac/Linux，文件位置为`/opt/settings/server.properties`
+    * 对于Windows，文件位置为`C:\opt\settings\server.properties`
 
 > 注：本地缓存路径也可用于容灾目录，如果应用在所有config service都挂掉的情况下需要扩容，那么也可以先把配置从已有机器上的缓存路径复制到新机器上的相同缓存路径
 
@@ -178,16 +197,19 @@ env=DEV
 
 Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
 
-如果需要使用这个功能，你可以通过以下方式来指定运行时的集群：
+1.0.0版本开始支持以下方式集群，按照优先级从高到底分别为：
 
-1. 通过Java System Property
-    * 我们可以通过Java的System Property设置`apollo.cluster`来指定运行时集群（注意key为全小写）
-    * 例如，可以在程序启动时通过`-Dapollo.cluster=SomeCluster`来指定运行时的集群为SomeCluster
-
-2. 通过配置文件
-    * 首先确保`/opt/settings/server.properties`（Mac/Linux）或`C:\opt\settings\server.properties`（Windows）在目标机器上存在
-    * 在这个文件中，可以设置数据中心集群，如`idc=xxx`
-    * 注意key为全小写
+1. 通过Java System Property `apollo.cluster`
+    * 可以通过Java的System Property `apollo.cluster`来指定
+    * 在Java程序启动脚本中，可以指定`-Dapollo.cluster=SomeCluster`
+        * 如果是运行jar文件，需要注意格式是`java -Dapollo.cluster=SomeCluster -jar xxx.jar`
+    * 也可以通过程序指定，如`System.setProperty("apollo.cluster", "SomeCluster");`
+2. 通过Spring Boot的配置文件
+    * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.cluster=SomeCluster`
+3. 通过`server.properties`配置文件
+    * 可以在`server.properties`配置文件中指定`idc=xxx`
+    * 对于Mac/Linux，文件位置为`/opt/settings/server.properties`
+    * 对于Windows，文件位置为`C:\opt\settings\server.properties`
 
 **Cluster Precedence**（集群顺序）
 
