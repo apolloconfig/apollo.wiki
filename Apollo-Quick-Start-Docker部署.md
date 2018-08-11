@@ -38,7 +38,9 @@ apollo-quick-start    | Waiting for portal startup.......
 apollo-quick-start    | Portal started. You can visit http://localhost:8070 now!
 ```
 
-> 注：数据库的端口映射为13306，所以如果希望在宿主机上访问数据库，可以通过localhost:13306，用户名是root，密码留空。
+> 注1：数据库的端口映射为13306，所以如果希望在宿主机上访问数据库，可以通过localhost:13306，用户名是root，密码留空。
+
+> 注2：如要查看更多服务的日志，可以通过`docker exec -it apollo-quick-start bash`登录， 然后到`/apollo-quick-start/service`和`/apollo-quick-start/portal`下查看日志信息。
 
 ## 三、使用Apollo配置中心
 
