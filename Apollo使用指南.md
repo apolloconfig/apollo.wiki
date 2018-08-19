@@ -21,16 +21,21 @@
 
 1. 打开apollo-portal主页
 2. 点击“创建项目”
+
 ![create-app-entry](https://github.com/ctripcorp/apollo/blob/master/doc/images/create-app-entry.png)
+
 3. 输入项目信息
     * 部门：选择应用所在的部门
     * 应用AppId：用来标识应用身份的唯一id，格式为string，需要和客户端app.properties中配置的app.id对应
     * 应用名称：应用名，仅用于界面展示
     * 应用负责人：选择的人默认会成为该项目的管理员，具备项目权限管理、集群创建、Namespace创建等权限
+
 ![create-app](https://github.com/ctripcorp/apollo/blob/master/doc/images/create-app.png)
+
 4. 点击提交
 
     创建成功后，会自动跳转到项目首页
+
 ![app-created](https://github.com/ctripcorp/apollo/blob/master/doc/images/app-created.png)
 
 ## 1.2 项目权限分配
