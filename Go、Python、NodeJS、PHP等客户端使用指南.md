@@ -24,6 +24,6 @@
 > 非常感谢网友@t04041143提供PHP Apollo客户端的支持
 
 ### Apollo C++ 客户端
-项目地址：[apollo-c++-client](https://github.com/shiwendai/ApolloCppSDK/tree/master/Apollo)
+项目地址：[apollo-c++-client](https://github.com/shiwendai/ApolloCppSDK)
 
 > 非常感谢网友 @shiwendai 提供 C++ Apollo客户端的支持
