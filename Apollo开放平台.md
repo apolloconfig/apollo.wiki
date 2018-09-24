@@ -49,7 +49,7 @@ ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder()
                                                 .build();
 ```
 
-后续就可以通过`ApolloOpenApiClient`的接口直接操作Apollo Open API了。
+后续就可以通过`ApolloOpenApiClient`的接口直接操作Apollo Open API了，接口说明参见下面的Rest接口文档。
 
 ### 三、 接口文档
 
