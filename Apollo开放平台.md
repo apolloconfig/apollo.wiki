@@ -28,7 +28,7 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
  * Http Header的Content-Type字段需要设置成application/json;charset=UTF-8
  
 ##### 2.3.2 Java应用通过apollo-openapi调用Apollo Open API
-从1.1.0版本开始，Apollo提供了[apollo-openapi](xxxxx)客户端，所以Java语言的第三方应用可以更方便地调用Apollo Open API。
+从1.1.0版本开始（尚未发布），Apollo提供了[apollo-openapi](xxxxx)客户端，所以Java语言的第三方应用可以更方便地调用Apollo Open API。
 
 首先引入`apollo-openapi`依赖：
 ```xml
