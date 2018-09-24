@@ -20,11 +20,33 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
 #### 2.2 给已注册的第三方应用授权
 第三方应用不应该能操作任何Namespace的配置，所以需要给token绑定可以操作的Namespace。Apollo管理员在 http://{portal_address}/open/manage.html 页面给token赋权。赋权之后，第三方应用就可以通过Apollo提供的Http REST接口来管理已授权的Namespace的配置了。
 
-#### 2.3 第三方应用调用Http REST接口
-第三方应用在调用接口时，需要设置注意以下两点：
+#### 2.3 第三方应用调用Apollo Open API
+
+##### 2.3.1 调用Http REST接口
+任何语言的第三方应用都可以调用Apollo的Open API，在调用接口时，需要设置注意以下两点：
  * Http Header中增加一个Authorization字段，字段值为申请的token
  * Http Header的Content-Type字段需要设置成application/json;charset=UTF-8
  
+##### 2.3.2 Java应用通过apollo-openapi调用Apollo Open API
+从1.1.0版本开始，Apollo提供了[apollo-openapi](xxxxx)客户端，所以Java语言的第三方应用可以更方便地调用Apollo Open API。
+
+首先引入`apollo-openapi`依赖：
+```xml
+<dependency>
+    <groupId>com.ctrip.framework.apollo</groupId>
+    <artifactId>apollo-openapi</artifactId>
+    <version>1.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+在程序中构造`ApolloOpenApiClient`：
+```java
+String portalUrl = "http://localhost:8070"; // portal url
+String token = "e16e5cd903fd0c97a116c873b448544b9d086de9"; // 申请的token
+ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder().withPortalUrl(portalUrl).withToken(token).build();
+```
+
+后续就可以通过`ApolloOpenApiClient`的接口直接操作Apollo Open API了。
 
 ### 三、 接口文档
 
