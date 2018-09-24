@@ -43,7 +43,10 @@ Apollo管理员在 http://{portal_address}/open/manage.html 创建第三方应�
 ```java
 String portalUrl = "http://localhost:8070"; // portal url
 String token = "e16e5cd903fd0c97a116c873b448544b9d086de9"; // 申请的token
-ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder().withPortalUrl(portalUrl).withToken(token).build();
+ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder()
+                                                .withPortalUrl(portalUrl)
+                                                .withToken(token)
+                                                .build();
 ```
 
 后续就可以通过`ApolloOpenApiClient`的接口直接操作Apollo Open API了。
