@@ -783,7 +783,10 @@ batch=2000
 
 ```
 
-## 6.2 在test的resources下放置mock的数据，文件名格式约定为 mockdata-{namespace}.properties
+## 6.2 在test的resources下放置mock的数据
+
+文件名格式约定为`mockdata-{namespace}.properties`
+
 ![image](https://user-images.githubusercontent.com/17842829/44515526-5e0e6480-a6f5-11e8-9c3c-4ff2ec737c8d.png)
 
 ## 6.3 写测试类
