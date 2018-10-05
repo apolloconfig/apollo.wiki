@@ -599,12 +599,14 @@ public class AppConfig {
 需要注意的是，`@ConfigurationProperties`如果需要在Apollo配置变化时自动更新注入的值，需要配合Spring Cloud的[RefreshScope](http://cloud.spring.io/spring-cloud-static/docs/1.0.x/spring-cloud.html#_refresh_scope)使用。相关代码实现，可以参考apollo-demo项目中的[SampleRedisConfig.java](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/springBootDemo/config/SampleRedisConfig.java)和[SpringBootApolloRefreshConfig.java](https://github.com/ctripcorp/apollo/blob/master/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/springBootDemo/refresh/SpringBootApolloRefreshConfig.java)
 
 ### 3.2.3 Spring Annotation支持
-Apollo同时还增加了两个新的Annotation来简化在Spring环境中的使用。
+Apollo同时还增加了几个新的Annotation来简化在Spring环境中的使用。
 
 1. @ApolloConfig
     * 用来自动注入Config对象
 2. @ApolloConfigChangeListener
     * 用来自动注册ConfigChangeListener
+3. @ApolloJsonValue
+    * 用来把配置的json字符串自动注入为对象
 
 使用样例如下：
 
@@ -617,6 +619,14 @@ public class TestApolloAnnotationBean {
   @ApolloConfig("FX.apollo")
   private Config yetAnotherConfig; //inject config for namespace FX.apollo
  
+  /**
+   * ApolloJsonValue annotated on fields example, the default value is specified as empty list - []
+   * <br />
+   * jsonBeanProperty=[{"someString":"hello","someInt":100},{"someString":"world!","someInt":200}]
+   */
+  @ApolloJsonValue("${jsonBeanProperty:[]}")
+  private List<JsonBean> anotherJsonBeans;
+
   @Value("${batch:100}")
   private int batch;
   
