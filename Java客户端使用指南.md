@@ -767,3 +767,74 @@ batch=2000
 
 ### 5.3 修改配置
 在本地开发模式下，Apollo不会实时监测文件内容是否有变化，所以如果修改了配置，需要重启应用生效。
+
+# 六、测试模式
+
+1.1.0版本开始增加了`apollo-mockserver`，从而可以很好地支持单元测试时需要mock配置的场景，使用方法如下：
+
+## 6.1 引入pom依赖
+```
+<dependency>
+    <groupId>com.ctrip.framework.apollo</groupId>
+    <artifactId>apollo-mockserver</artifactId>
+    <version>1.1.0</version>
+</dependency>
+
+```
+
+## 6.2 在test的resources下放置mock的数据，文件名格式约定为 mockdata-{namespace}.properties
+![image](https://user-images.githubusercontent.com/17842829/44515526-5e0e6480-a6f5-11e8-9c3c-4ff2ec737c8d.png)
+
+## 6.3 写测试类
+
+更多使用demo可以参考[ApolloMockServerApiTest.java](https://github.com/ctripcorp/apollo/blob/master/apollo-mockserver/src/test/java/com/ctrip/framework/apollo/mockserver/ApolloMockServerApiTest.java)和[ApolloMockServerSpringIntegrationTest.java](https://github.com/ctripcorp/apollo/blob/master/apollo-mockserver/src/test/java/com/ctrip/framework/apollo/mockserver/ApolloMockServerSpringIntegrationTest.java)。
+
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes = TestConfiguration.class)
+public class SpringIntegrationTest {
+  // 启动apollo的mockserver
+  @ClassRule
+  public static EmbeddedApollo embeddedApollo = new EmbeddedApollo();
+
+  @Test
+  @DirtiesContext  // 这个注解很有必要，因为配置注入会弄脏应用上下文
+  public void testPropertyInject(){
+    assertEquals("value1", testBean.key1);
+    assertEquals("value2", testBean.key2);
+  }
+
+  @Test
+  @DirtiesContext
+  public void testListenerTriggeredByAdd() throws InterruptedException, ExecutionException, TimeoutException {
+    String otherNamespace = "othernamespace";
+    embeddedApollo.addOrModifyPropery(otherNamespace,"someKey","someValue");
+    ConfigChangeEvent changeEvent = testBean.futureData.get(5000, TimeUnit.MILLISECONDS);
+    assertEquals(otherNamespace, changeEvent.getNamespace());
+    assertEquals("someValue", changeEvent.getChange("someKey").getNewValue());
+  }
+
+  @EnableApolloConfig("application")
+  @Configuration
+  static class TestConfiguration{
+    @Bean
+    public TestBean testBean(){
+      return new TestBean();
+    }
+  }
+
+  static class TestBean{
+    @Value("${key1:default}")
+    String key1;
+    @Value("${key2:default}")
+    String key2;
+
+    SettableFuture<ConfigChangeEvent> futureData = SettableFuture.create();
+
+    @ApolloConfigChangeListener("othernamespace")
+    private void onChange(ConfigChangeEvent changeEvent) {
+      futureData.set(changeEvent);
+    }
+  }
+}
+```
