@@ -793,7 +793,7 @@ batch=2000
 <dependency>
     <groupId>com.ctrip.framework.apollo</groupId>
     <artifactId>apollo-mockserver</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.0-SNAPSHOT</version>
 </dependency>
 
 ```
