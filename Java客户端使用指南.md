@@ -662,6 +662,11 @@ public class TestApolloAnnotationBean {
   public int getBatch() {
     return this.batch;
   }
+
+  private static class JsonBean{
+    private String someString;
+    private int someInt;
+  }
 }
 ```
 
