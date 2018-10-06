@@ -471,17 +471,6 @@ app.id=SampleApp
 apollo.autoUpdateInjectedSpringProperties=false
 ```
 
-> 对于v0.10.0之前的版本，placeholder只会在启动的时候赋值，在运行过程中即便在Apollo上修改发布了配置，placeholder的值也不会更新。如果需要运行时动态更新placeholder的值，有以下几种方式:
-
-> 1. 程序监听Apollo的ConfigChangeListener（如@ApolloConfigChangeListener），然后通过自己的代码来更新placeholder的值。
-> 2. 不使用placeholder方式获取配置，而是直接从config对象中获取配置。样例代码可以参考[3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)的`getBatch`和`getTimeout`方法。
-> 3. 【推荐】使用Spring Cloud的[RefreshScope](http://cloud.spring.io/spring-cloud-static/docs/1.0.x/spring-cloud.html#_refresh_scope)
->     * 在需要刷新配置的bean上加@RefreshScope
->     * 加一个Apollo的ConfigChangeListener，然后在配置变化时调用RefreshScope的refreshAll()或者refresh(String name)的方法。
->     * 如果要刷新的不是自己的bean，而是spring cloud的bean，如spring cloud zuul，那么可以调用[org.springframework.cloud.context.refresh.ContextRefresher#refresh](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-context/src/main/java/org/springframework/cloud/context/refresh/ContextRefresher.java#L51)来刷新配置
->     * 相关代码实现，可以参考apollo-demo项目中的[AnnotatedBean.java](https://github.com/ctripcorp/apollo/blob/v0.9.1/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/common/bean/AnnotatedBean.java)和[ApolloRefreshConfig.java](https://github.com/ctripcorp/apollo/blob/v0.9.1/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/common/refresh/ApolloRefreshConfig.java)
->     * 在非Spring Boot环境使用RefreshScope需要引入[RefreshAutoConfiguration](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-context/src/main/java/org/springframework/cloud/autoconfigure/RefreshAutoConfiguration.java)，引入方式可以参考apollo-demo项目中的相关配置代码：[JavaConfig示例](https://github.com/ctripcorp/apollo/blob/v0.9.1/apollo-demo/src/main/java/com/ctrip/framework/apollo/demo/spring/javaConfigDemo/config/RefreshScopeConfig.java)，[XmlConfig示例](https://github.com/ctripcorp/apollo/blob/v0.9.1/apollo-demo/src/main/resources/spring.xml)
-
 #### 3.2.2.1 XML使用方式
 假设我有一个TestXmlBean，它有两个配置项需要注入：
 
