@@ -236,7 +236,7 @@ Apollo的客户端jar包已经上传到中央仓库，应用在实际使用时�
     <dependency>
         <groupId>com.ctrip.framework.apollo</groupId>
         <artifactId>apollo-client</artifactId>
-        <version>1.0.0</version>
+        <version>1.1.0</version>
     </dependency>
 ```
 
@@ -782,7 +782,7 @@ batch=2000
 <dependency>
     <groupId>com.ctrip.framework.apollo</groupId>
     <artifactId>apollo-mockserver</artifactId>
-    <version>1.1.0-SNAPSHOT</version>
+    <version>1.1.0</version>
 </dependency>
 
 ```
