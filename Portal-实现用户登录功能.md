@@ -41,7 +41,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
 3. springsecurity: spring security实现，可以新增用户，修改用户密码等
 4. ldap: [@pandalin](https://github.com/pandalin)贡献的ldap参考实现
-  * 配置说明参见LdapProperties中各属性说明因各个公司ldap中定义的属性不同，需对com.ctrip.framework.apollo.portal.entity.bo.LdapUserInfo做属性调整
+    * 配置说明参见LdapProperties中各属性说明因各个公司ldap中定义的属性不同，需对com.ctrip.framework.apollo.portal.entity.bo.LdapUserInfo做属性调整
 
 实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)在运行时替换默认的实现。
 
