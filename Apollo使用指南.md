@@ -412,3 +412,17 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 ![view-release-history](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/gray-release/view-release-history.png)
 
 ![view-release-history-detail](https://raw.githubusercontent.com/ctripcorp/apollo/master/doc/images/gray-release/view-release-history-detail.png)
+
+# 六、其它功能配置
+
+## 6.1 配置查看权限
+
+从1.1.0版本开始，apollo-portal增加了查看权限的支持，可以支持配置某个环境只允许项目成员查看私有Namespace的配置。
+
+这里的项目成员是指：
+1. 项目的管理员
+2. 具备该私有Namespace在该环境下的修改或发布权限
+
+配置方式很简单，用超级管理员账号登录后，进入`管理员工具 - 系统参数`页面新增或修改`configView.memberOnly.envs`配置项即可。
+
+![configView.memberOnly.envs](https://user-images.githubusercontent.com/837658/46456519-c155e100-c7e1-11e8-969b-8f332379fa29.png)
