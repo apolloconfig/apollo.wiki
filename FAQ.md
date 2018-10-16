@@ -30,7 +30,7 @@ Apollo是支持的。请参考[Apollo使用指南](https://github.com/ctripcorp/
 
 ![configView.memberOnly.envs](https://user-images.githubusercontent.com/837658/46456519-c155e100-c7e1-11e8-969b-8f332379fa29.png)
 
-配置加密可以参考[spring-boot-encrypt](https://github.com/ctripcorp/apollo-use-cases/tree/master/spring-boot-encrypt)demo项目
+配置加密可以参考[spring-boot-encrypt demo项目](https://github.com/ctripcorp/apollo-use-cases/tree/master/spring-boot-encrypt)
 
 ## 8. 如果有多个config server，打包时如何配置meta server地址？
 有多台meta server可以通过nginx反向代理，通过一个域名代理多个meta server实现ha。
