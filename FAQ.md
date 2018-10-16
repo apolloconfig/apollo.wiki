@@ -20,10 +20,17 @@ Apollo是支持的。请参考[Apollo使用指南](https://github.com/ctripcorp/
 Apollo是支持的。请参考[Apollo使用指南](https://github.com/ctripcorp/apollo/wiki/Apollo%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#%E5%9B%9B%E5%A4%9A%E4%B8%AAappid%E4%BD%BF%E7%94%A8%E5%90%8C%E4%B8%80%E4%BB%BD%E9%85%8D%E7%BD%AE)中的`四、多个AppId使用同一份配置`
 
 ## 7. Apollo是否支持查看权限控制或者配置加密？
-由于Apollo Client获取配置没有做任何授权，也就是说只要Client换一个appId就能拿到对应的配置。所以如果只在Portal层面做配置项的隐藏并没有起到实质性的效果。不过一定程度上能更安全一些，后面我们会考虑加入查看权限。
-目前阶段，我们建议对于敏感配置，比如数据库连接串等，把加密之后的配置存储在Apollo上，然后自己去解密。
-Apollo只做配置的存储和推送。
+从1.1.0版本开始，apollo-portal增加了查看权限的支持，可以支持配置某个环境只允许项目成员查看私有Namespace的配置。
 
+这里的项目成员是指：
+1. 项目的管理员
+2. 具备该私有Namespace在该环境下的修改或发布权限
+
+配置方式很简单，用超级管理员账号登录后，进入`管理员工具 - 系统参数`页面新增或修改`configView.memberOnly.envs`配置项即可。
+
+![configView.memberOnly.envs](https://user-images.githubusercontent.com/837658/46456519-c155e100-c7e1-11e8-969b-8f332379fa29.png)
+
+配置加密可以参考[spring-boot-encrypt](https://github.com/ctripcorp/apollo-use-cases/tree/master/spring-boot-encrypt)demo项目
 
 ## 8. 如果有多个config server，打包时如何配置meta server地址？
 有多台meta server可以通过nginx反向代理，通过一个域名代理多个meta server实现ha。
