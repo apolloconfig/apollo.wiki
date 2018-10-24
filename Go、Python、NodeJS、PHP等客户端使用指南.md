@@ -8,6 +8,11 @@
 
 > 非常感谢网友@philchia提供Go Apollo客户端的支持
 
+### Apollo Go 客户端 3
+项目地址：[shima-park/agollo](https://github.com/shima-park/agollo)
+
+> 非常感谢网友@shima-park提供Go Apollo客户端的支持
+
 ### Apollo Python 客户端
 项目地址：[pyapollo](https://github.com/filamoon/pyapollo)
 
