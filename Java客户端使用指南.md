@@ -5,6 +5,7 @@
         * [3.1.1 获取默认namespace的配置](#311-%E8%8E%B7%E5%8F%96%E9%BB%98%E8%AE%A4namespace%E7%9A%84%E9%85%8D%E7%BD%AEapplication)
         * [3.1.2 监听配置变化事件](#312-%E7%9B%91%E5%90%AC%E9%85%8D%E7%BD%AE%E5%8F%98%E5%8C%96%E4%BA%8B%E4%BB%B6)
         * [3.1.3 获取公共Namespace的配置](#313-%E8%8E%B7%E5%8F%96%E5%85%AC%E5%85%B1namespace%E7%9A%84%E9%85%8D%E7%BD%AE)
+        * [3.1.4 获取非properties格式namespace的配置](#314-%E8%8E%B7%E5%8F%96%E9%9D%9Eproperties%E6%A0%BC%E5%BC%8Fnamespace%E7%9A%84%E9%85%8D%E7%BD%AE)
     * [3.2 Spring整合方式](#32-spring%E6%95%B4%E5%90%88%E6%96%B9%E5%BC%8F)
         * [3.2.1 配置](#321-%E9%85%8D%E7%BD%AE)
         * [3.2.2 Spring Placeholder的使用](#322-spring-placeholder%E7%9A%84%E4%BD%BF%E7%94%A8)
