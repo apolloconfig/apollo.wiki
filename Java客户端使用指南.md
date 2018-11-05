@@ -304,7 +304,7 @@ String value = config.getProperty(someKey, someDefaultValue);
 
 ### 3.1.4 获取非properties格式namespace的配置
 
-非properties的namespace在获取时需要指定Format，如`test.yml`。
+非properties的namespace在获取时需要使用`ConfigService.getConfigFile`接口并指定Format，如`ConfigFileFormat.YML`。
 
 ```java
 String someNamespace = "test";
