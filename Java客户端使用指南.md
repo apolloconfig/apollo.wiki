@@ -34,7 +34,7 @@ Apollo客户端依赖于`AppId`，`Apollo Meta Server`等环境信息来工作�
 
 AppId是应用的身份信息，是从服务端获取配置的一个重要信息。
 
-有以下3种方式设置，按照优先级从高到底分别为：
+有以下3种方式设置，按照优先级从高到低分别为：
 
 1. System Property
 
@@ -69,7 +69,7 @@ Apollo支持应用在不同的环境有不同的配置，所以需要在运行�
 
 为了实现meta server的高可用，推荐通过SLB（Software Load Balancer）做动态负载均衡。Meta server地址也可以填入IP，如`http://1.1.1.1:8080,http://2.2.2.2:8080`，不过生产环境还是建议使用域名（走slb），因为机器扩容、缩容等都可能导致IP列表的变化。
 
-1.0.0版本开始支持以下方式配置apollo meta server信息，按照优先级从高到底分别为：
+1.0.0版本开始支持以下方式配置apollo meta server信息，按照优先级从高到低分别为：
 
 1. 通过Java System Property `apollo.meta`
     * 可以通过Java的System Property `apollo.meta`来指定
@@ -138,7 +138,7 @@ batch=2000
 
 #### 1.2.3.1 自定义缓存路径
 
-1.0.0版本开始支持以下方式自定义缓存路径，按照优先级从高到底分别为：
+1.0.0版本开始支持以下方式自定义缓存路径，按照优先级从高到低分别为：
 
 1. 通过Java System Property `apollo.cacheDir`
     * 可以通过Java的System Property `apollo.cacheDir`来指定
@@ -199,7 +199,7 @@ env=DEV
 
 Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
 
-1.0.0版本开始支持以下方式集群，按照优先级从高到底分别为：
+1.0.0版本开始支持以下方式集群，按照优先级从高到低分别为：
 
 1. 通过Java System Property `apollo.cluster`
     * 可以通过Java的System Property `apollo.cluster`来指定
