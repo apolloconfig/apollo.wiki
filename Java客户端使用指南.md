@@ -451,7 +451,7 @@ public class SomeAppConfig {
 public class AnotherAppConfig {}
 ```
 
-#### 3.2.1.3 Spring Boot集成方式
+#### 3.2.1.3 Spring Boot集成方式（推荐）
 
 Spring Boot除了支持上述两种集成方式以外，还支持通过application.properties/bootstrap.properties来配置，该方式能使配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以对于Spring Boot环境建议通过以下方式来接入Apollo(需要0.10.0及以上版本）。
 
