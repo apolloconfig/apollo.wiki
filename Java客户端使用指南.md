@@ -8,6 +8,9 @@
         * [3.1.4 获取非properties格式namespace的配置](#314-%E8%8E%B7%E5%8F%96%E9%9D%9Eproperties%E6%A0%BC%E5%BC%8Fnamespace%E7%9A%84%E9%85%8D%E7%BD%AE)
     * [3.2 Spring整合方式](#32-spring%E6%95%B4%E5%90%88%E6%96%B9%E5%BC%8F)
         * [3.2.1 配置](#321-%E9%85%8D%E7%BD%AE)
+            * [3.2.1.1 基于XML的配置](#3211-%E5%9F%BA%E4%BA%8Exml%E7%9A%84%E9%85%8D%E7%BD%AE)
+            * [3.2.1.2 基于Java的配置（推荐）](#3212-%E5%9F%BA%E4%BA%8Ejava%E7%9A%84%E9%85%8D%E7%BD%AE%E6%8E%A8%E8%8D%90)
+            * [3.2.1.3 在Spring Boot初始bootstrap阶段注入配置（推荐）](#3211-%E5%9F%BA%E4%BA%8Exml%E7%9A%84%E9%85%8D%E7%BD%AE)
         * [3.2.2 Spring Placeholder的使用](#322-spring-placeholder%E7%9A%84%E4%BD%BF%E7%94%A8)
         * [3.2.3 Spring Annotation支持](#323-spring-annotation%E6%94%AF%E6%8C%81)
         * [3.2.4 已有配置迁移](#324-%E5%B7%B2%E6%9C%89%E9%85%8D%E7%BD%AE%E8%BF%81%E7%A7%BB)
@@ -448,21 +451,19 @@ public class SomeAppConfig {
 public class AnotherAppConfig {}
 ```
 
-#### 3.2.1.3 在Spring Boot初始bootstrap阶段注入配置
+#### 3.2.1.3 Spring Boot集成方式
 
-使用上述两种方式的配置形式后，Apollo会在Spring的[postProcessBeanFactory](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/BeanFactoryPostProcessor.html)阶段注入配置到Spring的Environment中，早于bean的初始化阶段，所以对于普通的bean注入配置场景已经能很好的满足。
-
-不过Spring Boot有一些场景需要配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以对于Spring Boot环境建议通过以下方式来接入Apollo(需要0.10.0及以上版本）。
+Spring Boot除了支持上述两种集成方式以外，还支持通过application.properties/bootstrap.properties来配置，该方式能使配置在更早的阶段注入，比如使用`@ConditionalOnProperty`的场景或者是有一些spring-boot-starter在启动阶段就需要读取配置做一些事情（如[spring-boot-starter-dubbo](https://github.com/teaey/spring-boot-starter-dubbo/blob/master/src/main/java/io/dubbo/springboot/DubboConfigurationApplicationContextInitializer.java#L14))，所以对于Spring Boot环境建议通过以下方式来接入Apollo(需要0.10.0及以上版本）。
 
 使用方式很简单，只需要在application.properties/bootstrap.properties中按照如下样例配置即可。
 
-1. 在bootstrap阶段注入默认`application` namespace的配置示例
+1. 注入默认`application` namespace的配置示例
 ```properties
      # will inject 'application' namespace in bootstrap phase
      apollo.bootstrap.enabled = true
 ```
    
-2. 在bootstrap阶段注入非默认`application` namespace或多个namespace的配置示例
+2. 注入非默认`application` namespace或多个namespace的配置示例
 ```properties
      apollo.bootstrap.enabled = true
      # will inject 'application' and 'FX.apollo' namespaces in bootstrap phase
