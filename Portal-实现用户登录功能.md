@@ -20,10 +20,11 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 如果是IDE启动的话，确保`-Dapollo_profile=github,auth`
 
 ### 3. 添加用户
-登录系统后在 http://{portal地址}/user-manage.html 页面添加用户，只有超级管理员才能添加用户，
-否则会报403错误。
+超级管理员登录系统后打开`管理员工具 - 用户管理`即可添加用户。
 
-建议同时修改apollo的密码。修改方式是在user-manage.html页面对apollo用户密码进行覆盖。user-manager.html创建用户的逻辑是create or update，所以直接覆盖即可。
+### 4. 修改用户密码
+
+超级管理员登录系统后打开`管理员工具 - 用户管理`，输入用户名和密码后即可修改用户密码，建议同时修改超级管理员apollo的密码。
 
 ## 实现方式二： 接入公司的统一登录认证系统
 
