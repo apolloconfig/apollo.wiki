@@ -26,7 +26,38 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 超级管理员登录系统后打开`管理员工具 - 用户管理`，输入用户名和密码后即可修改用户密码，建议同时修改超级管理员apollo的密码。
 
-## 实现方式二： 接入公司的统一登录认证系统
+## 实现方式二： 接入LDAP
+
+从1.2.0版本开始，Apollo支持了ldap协议的登录，按照如下方式配置即可。
+
+### 1. 默认LDAP接入方式
+
+#### 1.1 配置`application-ldap.yml`
+
+解压`apollo-portal-x.x.x-github.zip`后，在`config`目录下创建`application-ldap.yml`，内容参考如下，相关的内容需要按照具体情况调整：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=org"
+    username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索用户
+    password: "admin"
+    searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://localhost:389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "inetOrgPerson" # ldap 用户 objectClass 配置
+    loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
+    userDisplayName: "cn" # ldap 用户名，用来作为显示名
+    email: "mail" # ldap 邮箱属性
+```
+
+### 2. Active Directory接入方式
+
+
+## 实现方式三： 接入公司的统一登录认证系统
 
 这种实现方式的前提是公司已经有统一的登录认证系统，最常见的比如SSO、LDAP等。接入时，实现以下SPI。其中UserService和UserInfoHolder是必须要实现的。
 
@@ -41,12 +72,11 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 1. defaultimpl：默认实现，全局只有apollo一个账号
 2. ctrip：ctrip实现，接入了SSO并实现用户搜索、查询接口
 3. springsecurity: spring security实现，可以新增用户，修改用户密码等
-4. ldap: [@pandalin](https://github.com/pandalin)贡献的ldap参考实现
-    * 配置说明参见LdapProperties中各属性说明因各个公司ldap中定义的属性不同，需对com.ctrip.framework.apollo.portal.entity.bo.LdapUserInfo做属性调整
+4. ldap: [@pandalin](https://github.com/pandalin)和[codepiano](https://github.com/codepiano)贡献的ldap实现
 
 实现了相关接口后，可以通过[com.ctrip.framework.apollo.portal.configuration.AuthConfiguration](https://github.com/ctripcorp/apollo/blob/master/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/configuration/AuthConfiguration.java)在运行时替换默认的实现。
 
-接入SSO的思路如下（LDAP啥的应该也差不多）：
+接入SSO的思路如下：
 
 1. SSO会提供一个jar包，需要配置一个filter
 2. filter会拦截所有请求，检查是否已经登录
