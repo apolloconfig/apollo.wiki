@@ -41,7 +41,7 @@ spring:
   ldap:
     base: "dc=example,dc=org"
     username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索用户
-    password: "admin"
+    password: "password"
     searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
     urls:
     - "ldap://localhost:389"
@@ -79,7 +79,7 @@ spring:
   ldap:
     base: "dc=example,dc=com"
     username: "admin" # 配置管理员账号，用于搜索用户
-    password: "passwod"
+    password: "password"
     searchFilter: "(sAMAccountName={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
     urls:
     - "ldap://1.1.1.1:389"
