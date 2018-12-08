@@ -93,7 +93,11 @@ Apollo支持应用在不同的环境有不同的配置，所以需要在运行�
 6. 通过Java system property `${env}_meta`
     * 如果当前[env](#1241-environment)是`dev`，那么用户可以配置`-Ddev_meta=http://config-service-url`
     * 使用该配置方式，那么就必须要正确配置Environment，详见[1.2.4.1 Environment](#1241-environment)
-7. 通过`apollo-env.properties`文件
+7. 通过操作系统的System Environment `${ENV}_META` (1.2.0版本开始支持)
+    * 如果当前[env](#1241-environment)是`dev`，那么用户可以配置操作系统的System Environment `DEV_META=http://config-service-url`
+    * 注意key为全大写
+    * 使用该配置方式，那么就必须要正确配置Environment，详见[1.2.4.1 Environment](#1241-environment)
+8. 通过`apollo-env.properties`文件
     * 用户也可以创建一个`apollo-env.properties`，放在程序的classpath下，或者放在spring boot应用的config目录下
     * 使用该配置方式，那么就必须要正确配置Environment，详见[1.2.4.1 Environment](#1241-environment)
     * 文件内容形如：
