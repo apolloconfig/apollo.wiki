@@ -54,8 +54,59 @@ ldap:
     email: "mail" # ldap 邮箱属性
 ```
 
+#### 1.2 配置`startup.sh`
+
+修改`scripts/startup.sh`，指定`spring.profiles.active`为`github,ldap`。
+
+```bash
+SERVICE_NAME=apollo-portal
+## Adjust log dir if necessary
+LOG_DIR=/opt/logs/100003173
+## Adjust server port if necessary
+SERVER_PORT=8070
+
+export JAVA_OPTS="$JAVA_OPTS -Dspring.profiles.active=github,ldap"
+```
+
 ### 2. Active Directory接入方式
 
+#### 2.1 配置`application-ldap.yml`
+
+解压`apollo-portal-x.x.x-github.zip`后，在`config`目录下创建`application-ldap.yml`，内容参考如下，相关的内容需要按照具体情况调整：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=com"
+    username: "admin" # 配置管理员账号，用于搜索用户
+    password: "passwod"
+    searchFilter: "(sAMAccountName={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://1.1.1.1:389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "user" # ldap 用户 objectClass 配置
+    loginId: "sAMAccountName" # ldap 用户惟一 id，用来作为登录的 id
+    userDisplayName: "cn" # ldap 用户名，用来作为显示名
+    email: "userPrincipalName" # ldap 邮箱属性
+  filter: # 可选项，配置过滤，目前只支持 memberOf
+    memberOf: "CN=ServiceDEV,OU=test,DC=example,DC=com|CN=WebDEV,OU=test,DC=example,DC=com" # 只允许 memberOf 属性为 ServiceDEV 和 WebDEV 的用户访问
+```
+
+#### 2.2 配置`startup.sh`
+
+修改`scripts/startup.sh`，指定`spring.profiles.active`为`github,ldap`。
+
+```bash
+SERVICE_NAME=apollo-portal
+## Adjust log dir if necessary
+LOG_DIR=/opt/logs/100003173
+## Adjust server port if necessary
+SERVER_PORT=8070
+
+export JAVA_OPTS="$JAVA_OPTS -Dspring.profiles.active=github,ldap"
+```
 
 ## 实现方式三： 接入公司的统一登录认证系统
 
