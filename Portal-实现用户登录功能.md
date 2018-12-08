@@ -40,7 +40,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 spring:
   ldap:
     base: "dc=example,dc=org"
-    username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索用户
+    username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索、匹配用户
     password: "password"
     searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
     urls:
@@ -78,7 +78,7 @@ export JAVA_OPTS="$JAVA_OPTS -Dspring.profiles.active=github,ldap"
 spring:
   ldap:
     base: "dc=example,dc=com"
-    username: "admin" # 配置管理员账号，用于搜索用户
+    username: "admin" # 配置管理员账号，用于搜索、匹配用户
     password: "password"
     searchFilter: "(sAMAccountName={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
     urls:
