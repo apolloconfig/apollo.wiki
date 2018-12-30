@@ -30,7 +30,7 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 从1.2.0版本开始，Apollo支持了ldap协议的登录，按照如下方式配置即可。
 
-### 1. 默认LDAP接入方式
+### 1. OpenLDAP接入方式
 
 #### 1.1 配置`application-ldap.yml`
 
@@ -52,6 +52,30 @@ ldap:
     loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
     userDisplayName: "cn" # ldap 用户名，用来作为显示名
     email: "mail" # ldap 邮箱属性
+```
+
+##### 1.1.1 用户搜索配置filter
+
+OpenLDAP[开启memberOf特性](https://myanbin.github.io/post/enable-memberof-in-openldap.html)后，可以配置filter从而缩小用户搜索的范围：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=org"
+    username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索、匹配用户
+    password: "password"
+    searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://localhost:389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "inetOrgPerson" # ldap 用户 objectClass 配置
+    loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
+    userDisplayName: "cn" # ldap 用户名，用来作为显示名
+    email: "mail" # ldap 邮箱属性
+  filter: # 配置过滤，目前只支持 memberOf，
+    memberOf: "cn=ServiceDEV,ou=DEV,dc=example,dc=org|cn=WebDEV,ou=DEV,dc=example,dc=org" # 只允许 memberOf 属性为 ServiceDEV 和 WebDEV 的用户访问
 ```
 
 #### 1.2 配置`startup.sh`
