@@ -74,7 +74,7 @@ ldap:
     loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
     userDisplayName: "cn" # ldap 用户名，用来作为显示名
     email: "mail" # ldap 邮箱属性
-  filter: # 配置过滤，目前只支持 memberOf，
+  filter: # 配置过滤，目前只支持 memberOf
     memberOf: "cn=ServiceDEV,ou=DEV,dc=example,dc=org|cn=WebDEV,ou=DEV,dc=example,dc=org" # 只允许 memberOf 属性为 ServiceDEV 和 WebDEV 的用户访问
 ```
 
