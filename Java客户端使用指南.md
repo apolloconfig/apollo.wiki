@@ -313,11 +313,19 @@ String value = config.getProperty(someKey, someDefaultValue);
 
 ### 3.1.4 获取非properties格式namespace的配置
 
-非properties的namespace在获取时需要使用`ConfigService.getConfigFile`接口并指定Format，如`ConfigFileFormat.YML`。
+#### 3.1.4.1 yaml/yml格式的namespace
+apollo-client 1.3.0版本开始对yaml/yml做了更好的支持，使用起来和properties格式一致。
+
+```java
+Config config = ConfigService.getConfig("application.yml");
+```
+
+#### 3.1.4.2 非yaml/yml格式的namespace
+获取时需要使用`ConfigService.getConfigFile`接口并指定Format，如`ConfigFileFormat.XML`。
 
 ```java
 String someNamespace = "test";
-ConfigFile configFile = ConfigService.getConfigFile("test", ConfigFileFormat.YML);
+ConfigFile configFile = ConfigService.getConfigFile("test", ConfigFileFormat.XML);
 String content = configFile.getContent();
 ```
 
@@ -334,7 +342,8 @@ Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较
 
 如果之前有使用`<context:property-placeholder>`，请注意xml中引入的`spring-context.xsd`版本需要是3.1以上（一般只要没有指定版本会自动升级的），建议使用不带版本号的形式引入，如：`http://www.springframework.org/schema/context/spring-context.xsd`
 
-> 注：非properties格式（如xml，yml等）的namespace暂不支持和Spring整合。
+> 注1：yaml/yml格式的namespace从1.3.0版本开始支持和Spring整合
+> 注2：非properties、非yaml/yml格式（如xml，json等）的namespace暂不支持和Spring整合。
 
 #### 3.2.1.1 基于XML的配置
 >注：需要把apollo相关的xml namespace加到配置文件头上，不然会报xml语法错误。
@@ -369,8 +378,8 @@ Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较
        http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
     <!-- 这个是最简单的配置形式，一般应用用这种形式就可以了，用来指示Apollo注入application namespace的配置到Spring环境中 -->
     <apollo:config/>
-    <!-- 这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中 -->
-    <apollo:config namespaces="FX.apollo,FX.soa"/>
+    <!-- 这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和application.yml namespace的配置到Spring环境中 -->
+    <apollo:config namespaces="FX.apollo,application.yml"/>
     <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
         <property name="timeout" value="${timeout:100}"/>
         <property name="batch" value="${batch:200}"/>
@@ -392,8 +401,8 @@ Spring的配置是有顺序的，如果多个property source都有同一个key�
        xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
        http://www.ctrip.com/schema/apollo http://www.ctrip.com/schema/apollo.xsd">
     <apollo:config order="2"/>
-    <!-- 这个是最复杂的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中，并且顺序在application前面 -->
-    <apollo:config namespaces="FX.apollo,FX.soa" order="1"/>
+    <!-- 这个是最复杂的配置形式，指示Apollo注入FX.apollo和application.yml namespace的配置到Spring环境中，并且顺序在application前面 -->
+    <apollo:config namespaces="FX.apollo,application.yml" order="1"/>
     <bean class="com.ctrip.framework.apollo.spring.TestXmlBean">
         <property name="timeout" value="${timeout:100}"/>
         <property name="batch" value="${batch:200}"/>
@@ -432,16 +441,16 @@ public class SomeAppConfig {
   }
 }
    
-//这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中
+//这个是稍微复杂一些的配置形式，指示Apollo注入FX.apollo和application.yml namespace的配置到Spring环境中
 @Configuration
-@EnableApolloConfig({"FX.apollo", "FX.soa"})
+@EnableApolloConfig({"FX.apollo", "application.yml"})
 public class AnotherAppConfig {}
 ```
 
 3.注入多个namespace，并且指定顺序
 
 ```java
-//这个是最复杂的配置形式，指示Apollo注入FX.apollo和FX.soa namespace的配置到Spring环境中，并且顺序在application前面
+//这个是最复杂的配置形式，指示Apollo注入FX.apollo和application.yml namespace的配置到Spring环境中，并且顺序在application前面
 @Configuration
 @EnableApolloConfig(order = 2)
 public class SomeAppConfig {
@@ -451,7 +460,7 @@ public class SomeAppConfig {
   }
 }
 @Configuration
-@EnableApolloConfig(value = {"FX.apollo", "FX.soa"}, order = 1)
+@EnableApolloConfig(value = {"FX.apollo", "application.yml"}, order = 1)
 public class AnotherAppConfig {}
 ```
 
@@ -470,8 +479,8 @@ Spring Boot除了支持上述两种集成方式以外，还支持通过applicati
 2. 注入非默认`application` namespace或多个namespace的配置示例
 ```properties
      apollo.bootstrap.enabled = true
-     # will inject 'application' and 'FX.apollo' namespaces in bootstrap phase
-     apollo.bootstrap.namespaces = application,FX.apollo
+     # will inject 'application', 'FX.apollo' and 'application.yml' namespaces in bootstrap phase
+     apollo.bootstrap.namespaces = application,FX.apollo,application.yml
 ```
 
 3. 将Apollo配置加载提到初始化日志系统之前(1.2.0+)
@@ -638,6 +647,8 @@ public class TestApolloAnnotationBean {
   private Config anotherConfig; //inject config for namespace application
   @ApolloConfig("FX.apollo")
   private Config yetAnotherConfig; //inject config for namespace FX.apollo
+  @ApolloConfig("application.yml")
+  private Config ymlConfig; //inject config for namespace application.yml
  
   /**
    * ApolloJsonValue annotated on fields example, the default value is specified as empty list - []
@@ -665,8 +676,8 @@ public class TestApolloAnnotationBean {
     //do something
   }
  
-  //config change listener for namespaces application and FX.apollo
-  @ApolloConfigChangeListener({"application", "FX.apollo"})
+  //config change listener for namespaces application, FX.apollo and application.yml
+  @ApolloConfigChangeListener({"application", "FX.apollo", "application.yml"})
   private void yetAnotherOnChange(ConfigChangeEvent changeEvent) {
     //do something
   }
@@ -705,16 +716,18 @@ public class AppConfig {
 
 ### 3.2.4 已有配置迁移
 
-很多情况下，应用可能已经有不少配置了，比如Spring Boot的应用，就会有bootstrap.properties, application.properties等配置。
+很多情况下，应用可能已经有不少配置了，比如Spring Boot的应用，就会有bootstrap.properties/yml, application.properties/yml等配置。
 
 在应用接入Apollo之后，这些配置是可以非常方便的迁移到Apollo的，具体步骤如下：
 
 1. 在Apollo为应用新建项目
 2. 在应用中配置好META-INF/app.properties
-3. 把原先配置（**_必须是properties格式_**）复制一下，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
+3.1 建议把原先配置先转为properties格式，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
     * 如果原来是其它格式，如yml，请先转成properties格式
     * 如[http://www.toyaml.com/](http://www.toyaml.com/)
-4. 把原先的配置文件如bootstrap.properties, application.properties从项目中删除
+3.2 如果原来是yml，想继续使用yml来编辑配置，那么可以创建私有的application.yml namespace，把原来的配置全部粘贴进去，发布配置
+    * 需要apollo-client是1.3.0及以上版本
+4. 把原先的配置文件如bootstrap.properties/yml, application.properties/yml从项目中删除
     * 如果需要保留本地配置文件，需要注意部分配置如`server.port`必须确保本地文件已经删除该配置项
 
 如：
