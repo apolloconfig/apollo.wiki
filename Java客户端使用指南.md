@@ -318,6 +318,9 @@ apollo-client 1.3.0版本开始对yaml/yml做了更好的支持，使用起来�
 
 ```java
 Config config = ConfigService.getConfig("application.yml");
+String someKey = "someKeyFromYmlNamespace";
+String someDefaultValue = "someDefaultValueForTheKey";
+String value = config.getProperty(someKey, someDefaultValue);
 ```
 
 #### 3.1.4.2 非yaml/yml格式的namespace
@@ -343,6 +346,7 @@ Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较
 如果之前有使用`<context:property-placeholder>`，请注意xml中引入的`spring-context.xsd`版本需要是3.1以上（一般只要没有指定版本会自动升级的），建议使用不带版本号的形式引入，如：`http://www.springframework.org/schema/context/spring-context.xsd`
 
 > 注1：yaml/yml格式的namespace从1.3.0版本开始支持和Spring整合
+
 > 注2：非properties、非yaml/yml格式（如xml，json等）的namespace暂不支持和Spring整合。
 
 #### 3.2.1.1 基于XML的配置
@@ -722,12 +726,11 @@ public class AppConfig {
 
 1. 在Apollo为应用新建项目
 2. 在应用中配置好META-INF/app.properties
-3.1 建议把原先配置先转为properties格式，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
-    * 如果原来是其它格式，如yml，请先转成properties格式
-    * 如[http://www.toyaml.com/](http://www.toyaml.com/)
-3.2 如果原来是yml，想继续使用yml来编辑配置，那么可以创建私有的application.yml namespace，把原来的配置全部粘贴进去，发布配置
+3. 建议把原先配置先转为properties格式，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
+    * 如果原来格式是yml，可以使用[YamlParser.yamlToProperties](https://github.com/ctripcorp/apollo/blob/master/apollo-client/src/main/java/com/ctrip/framework/apollo/util/yaml/YamlParser.java#L31)转成properties格式
+4. 如果原来是yml，想继续使用yml来编辑配置，那么可以创建私有的application.yml namespace，把原来的配置全部粘贴进去，发布配置
     * 需要apollo-client是1.3.0及以上版本
-4. 把原先的配置文件如bootstrap.properties/yml, application.properties/yml从项目中删除
+5. 把原先的配置文件如bootstrap.properties/yml, application.properties/yml从项目中删除
     * 如果需要保留本地配置文件，需要注意部分配置如`server.port`必须确保本地文件已经删除该配置项
 
 如：
