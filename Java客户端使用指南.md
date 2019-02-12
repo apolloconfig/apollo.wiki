@@ -727,7 +727,7 @@ public class AppConfig {
 1. 在Apollo为应用新建项目
 2. 在应用中配置好META-INF/app.properties
 3. 建议把原先配置先转为properties格式，然后通过Apollo提供的文本编辑模式全部粘帖到应用的application namespace，发布配置
-    * 如果原来格式是yml，可以使用[YamlParser.yamlToProperties](https://github.com/ctripcorp/apollo/blob/master/apollo-client/src/main/java/com/ctrip/framework/apollo/util/yaml/YamlParser.java#L31)转成properties格式
+    * 如果原来格式是yml，可以使用[YamlPropertiesFactoryBean.getObject](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/beans/factory/config/YamlPropertiesFactoryBean.html#getObject--)转成properties格式
 4. 如果原来是yml，想继续使用yml来编辑配置，那么可以创建私有的application.yml namespace，把原来的配置全部粘贴进去，发布配置
     * 需要apollo-client是1.3.0及以上版本
 5. 把原先的配置文件如bootstrap.properties/yml, application.properties/yml从项目中删除
