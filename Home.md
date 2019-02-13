@@ -101,8 +101,8 @@ Java客户端不依赖任何框架，能够运行于所有Java运行时环境，
 <table>
   <thead>
     <th>Apollo配置中心技术支持③群<br />群号：742035428</th>
-    <th>Apollo配置中心技术支持②群<br />群号：904287263（<font style="color:red">已满</font>）</th>
-    <th>Apollo配置中心技术支持①群<br />群号：375526581（<font style="color:red">已满</font>）</th>
+    <th>Apollo配置中心技术支持②群<br />群号：904287263（已满）</th>
+    <th>Apollo配置中心技术支持①群<br />群号：375526581（已满）</th>
   </thead>
   <tbody>
     <tr>
