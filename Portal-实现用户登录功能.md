@@ -78,6 +78,34 @@ ldap:
     memberOf: "cn=ServiceDEV,ou=DEV,dc=example,dc=org|cn=WebDEV,ou=DEV,dc=example,dc=org" # 只允许 memberOf 属性为 ServiceDEV 和 WebDEV 的用户访问
 ```
 
+##### 1.1.2 基于Group过滤用户
+
+从1.3.0版本开始支持基于Group过滤用户，从而可以控制只有特定Group的用户可以登录和使用apollo：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=org"
+    username: "cn=admin,dc=example,dc=org" # 配置管理员账号，用于搜索、匹配用户
+    password: "password"
+    searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://localhost:389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "inetOrgPerson" # ldap 用户 objectClass 配置
+    loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
+    rdnKey: "uid" # ldap rdn key
+    userDisplayName: "cn" # ldap 用户名，用来作为显示名
+    email: "mail" # ldap 邮箱属性
+  group: # 启用group search，可选配置，启用后只有特定group的用户可以登录apollo
+    objectClass: "posixGroup"  # 配置groupClassName
+    groupBase: "ou=group" # group search base
+    groupSearch: "(&(cn=dev))" # group filter
+    groupMembership: "memberUid" # group memberShip eg. member or memberUid
+```
+
 #### 1.2 配置`startup.sh`
 
 修改`scripts/startup.sh`，指定`spring.profiles.active`为`github,ldap`。
@@ -119,6 +147,72 @@ ldap:
 ```
 
 #### 2.2 配置`startup.sh`
+
+修改`scripts/startup.sh`，指定`spring.profiles.active`为`github,ldap`。
+
+```bash
+SERVICE_NAME=apollo-portal
+## Adjust log dir if necessary
+LOG_DIR=/opt/logs/100003173
+## Adjust server port if necessary
+SERVER_PORT=8070
+
+export JAVA_OPTS="$JAVA_OPTS -Dspring.profiles.active=github,ldap"
+```
+
+### 3. ApacheDS接入方式
+
+#### 3.1 配置`application-ldap.yml`
+
+解压`apollo-portal-x.x.x-github.zip`后，在`config`目录下创建`application-ldap.yml`，内容参考如下，相关的内容需要按照具体情况调整：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=com"
+    username: "uid=admin,ou=system" # 配置管理员账号，用于搜索、匹配用户
+    password: "password"
+    searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://localhost:10389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "inetOrgPerson" # ldap 用户 objectClass 配置
+    loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
+    userDisplayName: "displayName" # ldap 用户名，用来作为显示名
+    email: "mail" # ldap 邮箱属性
+```
+
+##### 3.1.1 基于Group过滤用户
+
+从1.3.0版本开始支持基于Group过滤用户，从而可以控制只有特定Group的用户可以登录和使用apollo：
+
+```yml
+spring:
+  ldap:
+    base: "dc=example,dc=com"
+    username: "uid=admin,ou=system" # 配置管理员账号，用于搜索、匹配用户
+    password: "password"
+    searchFilter: "(uid={0})"  # 用户过滤器，登录的时候用这个过滤器来搜索用户
+    urls:
+    - "ldap://localhost:10389"
+
+ldap:
+  mapping: # 配置 ldap 属性
+    objectClass: "inetOrgPerson" # ldap 用户 objectClass 配置
+    loginId: "uid" # ldap 用户惟一 id，用来作为登录的 id
+    rdnKey: "cn" # ldap rdn key
+    userDisplayName: "displayName" # ldap 用户名，用来作为显示名
+    email: "mail" # ldap 邮箱属性
+  group: # 配置ldap group，启用后只有特定group的用户可以登录apollo
+    objectClass: "groupOfNames"  # 配置groupClassName
+    groupBase: "ou=group" # group search base
+    groupSearch: "(&(cn=dev))" # group filter
+    groupMembership: "member" # group memberShip eg. member or memberUid
+```
+
+#### 3.2 配置`startup.sh`
 
 修改`scripts/startup.sh`，指定`spring.profiles.active`为`github,ldap`。
 
