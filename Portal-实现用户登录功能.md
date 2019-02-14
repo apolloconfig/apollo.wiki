@@ -61,7 +61,7 @@ ldap:
     email: "mail" # ldap 邮箱属性
 ```
 
-##### 1.1.1 用户搜索配置filter
+##### 1.1.1 基于memberOf过滤用户
 
 OpenLDAP[开启memberOf特性](https://myanbin.github.io/post/enable-memberof-in-openldap.html)后，可以配置filter从而缩小用户搜索的范围：
 
