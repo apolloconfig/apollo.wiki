@@ -99,7 +99,7 @@ ldap:
     rdnKey: "uid" # ldap rdn key
     userDisplayName: "cn" # ldap 用户名，用来作为显示名
     email: "mail" # ldap 邮箱属性
-  group: # 启用group search，可选配置，启用后只有特定group的用户可以登录apollo
+  group: # 启用group search，启用后只有特定group的用户可以登录apollo
     objectClass: "posixGroup"  # 配置groupClassName
     groupBase: "ou=group" # group search base
     groupSearch: "(&(cn=dev))" # group filter
