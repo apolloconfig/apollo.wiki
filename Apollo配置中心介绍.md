@@ -182,15 +182,9 @@ public class AppConfig {}
 ```java
 @Component
 public class SomeBean {
+    //timeout的值会自动更新
     @Value("${request.timeout:200}")
     private int timeout;
-
-    @ApolloConfigChangeListener
-    private void someChangeHandler(ConfigChangeEvent changeEvent) {
-        if (changeEvent.isChanged("request.timeout")) {
-            refreshTimeout();
-        }
-    }
 }
 ```
 
@@ -330,15 +324,9 @@ public class AppConfig {}
 ```java
 @Component
 public class SomeBean {
+    //timeout的值会自动更新
     @Value("${request.timeout:200}")
     private int timeout;
-
-    @ApolloConfigChangeListener("FX.Hermes.Producer")
-    private void someChangeHandler(ConfigChangeEvent changeEvent) {
-        if (changeEvent.isChanged("request.timeout")) {
-            refreshTimeout();
-        }
-    }
 }
 ```
 
