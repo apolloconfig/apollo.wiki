@@ -55,6 +55,8 @@ Apollo 1.0.0+支持通过Spring Boot的application.properties文件配置，如
 app.id=YOUR-APP-ID
 ```
 
+> 该配置方式不适用于多个war包部署在同一个tomcat的使用场景
+
 3. app.properties
 
 确保classpath:/META-INF/app.properties文件存在，并且其中内容形如：
