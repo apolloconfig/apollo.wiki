@@ -83,6 +83,7 @@ Apollo支持应用在不同的环境有不同的配置，所以需要在运行�
     * 也可以通过程序指定，如`System.setProperty("apollo.meta", "http://config-service-url");`
 2. 通过Spring Boot的配置文件
     * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.meta=http://config-service-url`
+> 该配置方式不适用于多个war包部署在同一个tomcat的使用场景
 3. 通过操作系统的System Environment`APOLLO_META`
     * 可以通过操作系统的System Environment `APOLLO_META`来指定
     * 注意key为全大写，且中间是`_`分隔
