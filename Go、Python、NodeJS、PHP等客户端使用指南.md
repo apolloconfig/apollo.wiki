@@ -18,10 +18,15 @@
 
 > 非常感谢网友@filamoon提供Python Apollo客户端的支持
 
-### Apollo NodeJS 客户端
+### Apollo NodeJS 客户端 1
 项目地址：[node-apollo](https://github.com/Quinton/node-apollo)
 
 > 非常感谢网友@Quinton提供NodeJS Apollo客户端的支持
+
+### Apollo NodeJS 客户端 2
+项目地址：[ctrip-apollo](https://github.com/kaelzhang/ctrip-apollo)
+
+> 非常感谢网友@kaelzhang提供NodeJS Apollo客户端的支持
 
 ### Apollo PHP 客户端
 项目地址：[apollo-php-client](https://github.com/multilinguals/apollo-php-client)
