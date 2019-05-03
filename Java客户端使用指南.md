@@ -47,7 +47,15 @@ Apollo 0.7.0+支持通过System Property传入app.id信息，如
 -Dapp.id=YOUR-APP-ID
 ```
 
-2. Spring Boot application.properties
+2. 操作系统的System Environment
+
+Apollo 1.4.0+支持通过操作系统的System Environment `APP_ID`来传入app.id信息，如
+
+```bash
+APP_ID=YOUR-APP-ID
+```
+
+3. Spring Boot application.properties
 
 Apollo 1.0.0+支持通过Spring Boot的application.properties文件配置，如
 
@@ -57,7 +65,7 @@ app.id=YOUR-APP-ID
 
 > 该配置方式不适用于多个war包部署在同一个tomcat的使用场景
 
-3. app.properties
+4. app.properties
 
 确保classpath:/META-INF/app.properties文件存在，并且其中内容形如：
 >app.id=YOUR-APP-ID
