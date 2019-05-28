@@ -228,7 +228,15 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
     * 也可以通过程序指定，如`System.setProperty("apollo.cluster", "SomeCluster");`
 2. 通过Spring Boot的配置文件
     * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.cluster=SomeCluster`
-3. 通过`server.properties`配置文件
+3. 通过Java System Property
+    * 可以通过Java的System Property `idc`来指定环境
+    * 在Java程序启动脚本中，可以指定`-Didc=xxx`
+        * 如果是运行jar文件，需要注意格式是`java -Didc=xxx -jar xxx.jar`
+    * 注意key为全小写
+4. 通过操作系统的System Environment
+    * 还可以通过操作系统的System Environment `IDC`来指定
+    * 注意key为全大写
+5. 通过`server.properties`配置文件
     * 可以在`server.properties`配置文件中指定`idc=xxx`
     * 对于Mac/Linux，文件位置为`/opt/settings/server.properties`
     * 对于Windows，文件位置为`C:\opt\settings\server.properties`
