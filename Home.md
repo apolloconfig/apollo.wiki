@@ -120,7 +120,7 @@ Java客户端不依赖任何框架，能够运行于所有Java运行时环境，
 
 Please make sure to read the [Contributing Guide](https://github.com/ctripcorp/apollo/blob/master/CONTRIBUTING.md) before making a pull request.
 
-Thanks for all the people who already contributed to Apollo!
+Thanks for all the people who contributed to Apollo!
 
 <a href="https://github.com/ctripcorp/apollo/graphs/contributors"><img src="https://opencollective.com/apollo/contributors.svg?width=880&button=false" /></a>
 
