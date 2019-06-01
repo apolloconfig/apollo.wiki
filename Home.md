@@ -124,8 +124,6 @@ Thanks for all the people who contributed to Apollo!
 
 <a href="https://github.com/ctripcorp/apollo/graphs/contributors"><img src="https://opencollective.com/apollo/contributors.svg?width=880&button=false" /></a>
 
-<img src="https://opencollective.com/apollo/contributors.svg?width=880&button=false" />
-
 # License
 The project is licensed under the [Apache 2 license](https://github.com/ctripcorp/apollo/blob/master/LICENSE).
 
