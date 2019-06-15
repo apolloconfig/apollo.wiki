@@ -60,7 +60,7 @@ ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder()
 env | 所管理的配置环境
 appId | 所管理的配置AppId
 clusterName | 所管理的配置集群名， 一般情况下传入 default 即可。如果是特殊集群，传入相应集群的名称即可
-namespaceName | 所管理的Namespace的名称
+namespaceName | 所管理的Namespace的名称，如果是非properties格式，需要加上后缀名，如`sample.yml`
   
 #### 3.2 API接口列表
 
@@ -269,8 +269,8 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 
 参数名 | 必选 | 类型 | 说明
 ---- | --- | --- | ---
-key | true | String | 配置的key，长度不能超过128个字符
-value |	true | String | 配置的value，长度不能超过20000个字符
+key | true | String | 配置的key，长度不能超过128个字符。非properties格式，key固定为`content`
+value |	true | String | 配置的value，长度不能超过20000个字符，非properties格式，value为文件全部内容
 comment	| false | String | 配置的备注,长度不能超过1024个字符
 dataChangeCreatedBy | true | String | item的创建人，格式为域账号，也就是sso系统的User ID
 
@@ -309,8 +309,8 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 
 参数名 | 必选 | 类型 | 说明
 ---- | --- | --- | ---
-key | true | String | 配置的key，长度不能超过128个字符。需和url中的key值一致
-value |	true | String | 配置的value，长度不能超过20000个字符
+key | true | String | 配置的key，需和url中的key值一致。非properties格式，key固定为`content`
+value |	true | String | 配置的value，长度不能超过20000个字符，非properties格式，value为文件全部内容
 comment	| false | String | 配置的备注,长度不能超过1024个字符
 dataChangeLastModifiedBy | true | String | item的修改人，格式为域账号，也就是sso系统的User ID
 
@@ -335,6 +335,7 @@ dataChangeLastModifiedBy | true | String | item的修改人，格式为域账号
 
 参数名 | 必选 | 类型 | 说明
 --- | --- | --- | ---
+key | true | String | 配置的key。非properties格式，key固定为`content`
 operator | true | String | 删除配置的操作者，域账号
 
 * **返回值** ： 无
