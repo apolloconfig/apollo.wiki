@@ -137,7 +137,7 @@ Apollo支持4个维度管理Key-Value格式的配置：
 
 ![publish-items](https://github.com/ctripcorp/apollo/blob/master/doc/images/publish-items.png)
 
-## 3.5 客户端监听配置变化（Java API样例）
+## 3.5 客户端获取配置（Java API样例）
 
 配置发布后，就能在客户端获取到了，以Java为例，获取配置的示例代码如下。Apollo客户端还支持和Spring整合，更多客户端使用说明请参见[Java客户端使用指南](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)和[.Net客户端使用指南](https://github.com/ctripcorp/apollo/wiki/.Net%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)。
 
