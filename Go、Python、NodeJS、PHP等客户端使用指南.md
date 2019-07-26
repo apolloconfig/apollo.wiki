@@ -28,6 +28,11 @@
 
 > 非常感谢网友@kaelzhang提供NodeJS Apollo客户端的支持
 
+### Apollo NodeJS 客户端 3
+项目地址：[node-apollo-client](https://github.com/shinux/node-apollo-client)
+
+> 非常感谢网友@shinux提供NodeJS Apollo客户端的支持
+
 ### Apollo PHP 客户端
 项目地址：[apollo-php-client](https://github.com/multilinguals/apollo-php-client)
 
