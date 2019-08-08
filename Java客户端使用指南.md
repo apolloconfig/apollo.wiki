@@ -365,7 +365,7 @@ Apollo目前既支持比较传统的`基于XML`的配置，也支持目前比较
 
 如果之前有使用`<context:property-placeholder>`，请注意xml中引入的`spring-context.xsd`版本需要是3.1以上（一般只要没有指定版本会自动升级的），建议使用不带版本号的形式引入，如：`http://www.springframework.org/schema/context/spring-context.xsd`
 
-> 注1：yaml/yml格式的namespace从1.3.0版本开始支持和Spring整合
+> 注1：yaml/yml格式的namespace从1.3.0版本开始支持和Spring整合，注入时需要填写带后缀的完整名字，比如application.yml
 
 > 注2：非properties、非yaml/yml格式（如xml，json等）的namespace暂不支持和Spring整合。
 
