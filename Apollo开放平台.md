@@ -51,6 +51,10 @@ ApolloOpenApiClient client = ApolloOpenApiClient.newBuilder()
 
 后续就可以通过`ApolloOpenApiClient`的接口直接操作Apollo Open API了，接口说明参见下面的Rest接口文档。
 
+##### 2.3.3 .Net core应用调用Apollo Open API
+
+.Net core也提供了open api的客户端，详见https://github.com/ctripcorp/apollo.net/pull/77
+
 ### 三、 接口文档
 
 #### 3.1 URL路径参数说明
