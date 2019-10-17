@@ -294,11 +294,17 @@ Spring从3.1版本开始增加了`ConfigurableEnvironment`和`PropertySource`：
 # 五、监控相关
 
 ## 5.1 Tracing
+
+### 5.1.1 CAT
 Apollo客户端和服务端目前支持[CAT](https://github.com/dianping/cat)自动打点，所以如果自己公司内部部署了CAT的话，只要引入cat-client后Apollo就会自动启用CAT打点。
 
 如果不使用CAT的话，也不用担心，只要不引入cat-client，Apollo是不会启用CAT打点的。
 
 更多信息，可以参考[v0.4.0 Release Note](https://github.com/ctripcorp/apollo/releases/tag/v0.4.0)
+
+### 5.1.2 SkyWalking
+
+可以参考[@hepyu](https://github.com/hepyu)贡献的[apollo-skywalking-pro样例](https://github.com/hepyu/k8s-app-config/tree/master/product/standard/apollo-skywalking-pro)。
 
 ## 5.2 Metrics
 
