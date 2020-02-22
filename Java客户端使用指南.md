@@ -37,7 +37,7 @@ Apollo客户端依赖于`AppId`，`Apollo Meta Server`等环境信息来工作�
 
 AppId是应用的身份信息，是从服务端获取配置的一个重要信息。
 
-有以下3种方式设置，按照优先级从高到低分别为：
+有以下几种方式设置，按照优先级从高到低分别为：
 
 1. System Property
 
@@ -204,7 +204,7 @@ batch=2000
 
 ### 1.2.4 可选设置
 
-### 1.2.4.1 Environment
+#### 1.2.4.1 Environment
 
 Environment可以通过以下3种方式的任意一个配置：
 
@@ -240,7 +240,7 @@ env=DEV
 
 更多环境定义，可以参考[Env.java](https://github.com/ctripcorp/apollo/blob/master/apollo-core/src/main/java/com/ctrip/framework/apollo/core/enums/Env.java)
 
-### 1.2.4.2 Cluster（集群）
+#### 1.2.4.2 Cluster（集群）
 
 Apollo支持配置按照集群划分，也就是说对于一个appId和一个环境，对不同的集群可以有不同的配置。
 
@@ -283,6 +283,23 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 
 4. 如果`apollo.cluster`和`idc`都没有指定：
     * 我们会从默认的集群（`default`）加载配置
+
+#### 1.2.4.3 设置内存中的配置项是否保持和页面上的顺序一致
+
+> 适用于1.6.0及以上版本
+
+默认情况下，apollo client内存中的配置存放在Properties中（底下是Hashtable），不会刻意保持和页面上看到的顺序一致，对绝大部分的场景是没有影响的。不过有些场景会强依赖配置项的顺序（如spring cloud zuul的路由规则），针对这种情况，可以开启OrderedProperties特性来使得内存中的配置顺序和页面上看到的一致。
+
+配置方式按照优先级从高到低分别为：
+1. 通过Java System Property `apollo.property.order.enable`
+    * 可以通过Java的System Property `apollo.property.order.enable`来指定
+    * 在Java程序启动脚本中，可以指定`-Dapollo.property.order.enable=true`
+        * 如果是运行jar文件，需要注意格式是`java -Dapollo.property.order.enable=true -jar xxx.jar`
+    * 也可以通过程序指定，如`System.setProperty("apollo.property.order.enable", "true");`
+2. 通过Spring Boot的配置文件
+    * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.property.order.enable=true`
+3. 通过`app.properties`配置文件
+    * 可以在`classpath:/META-INF/app.properties`指定`apollo.property.order.enable=true`
 
 # 二、Maven Dependency
 Apollo的客户端jar包已经上传到中央仓库，应用在实际使用时只需要按照如下方式引入即可。
