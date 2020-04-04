@@ -301,6 +301,26 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 3. 通过`app.properties`配置文件
     * 可以在`classpath:/META-INF/app.properties`指定`apollo.property.order.enable=true`
 
+#### 1.2.4.4 配置访问秘钥
+
+> 适用于1.6.0及以上版本
+
+Apollo从1.6.0版本开始增加访问秘钥机制，从而只有经过身份验证的客户端才能访问敏感配置。如果应用开启了访问秘钥，客户端需要配置秘钥，否则无法获取配置。
+
+配置方式按照优先级从高到低分别为：
+1. 通过Java System Property `apollo.accesskey.secret`
+    * 可以通过Java的System Property `apollo.accesskey.secret`来指定
+    * 在Java程序启动脚本中，可以指定`-Dapollo.accesskey.secret=1cf998c4e2ad4704b45a98a509d15719`
+        * 如果是运行jar文件，需要注意格式是`java -Dapollo.accesskey.secret=1cf998c4e2ad4704b45a98a509d15719 -jar xxx.jar`
+    * 也可以通过程序指定，如`System.setProperty("apollo.accesskey.secret", "1cf998c4e2ad4704b45a98a509d15719");`
+2. 通过Spring Boot的配置文件
+    * 可以在Spring Boot的`application.properties`或`bootstrap.properties`中指定`apollo.accesskey.secret=1cf998c4e2ad4704b45a98a509d15719`
+3. 通过操作系统的System Environment
+    * 还可以通过操作系统的System Environment `APOLLO_ACCESSKEY_SECRET`来指定
+    * 注意key为全大写
+4. 通过`app.properties`配置文件
+    * 可以在`classpath:/META-INF/app.properties`指定`apollo.accesskey.secret=1cf998c4e2ad4704b45a98a509d15719`
+
 # 二、Maven Dependency
 Apollo的客户端jar包已经上传到中央仓库，应用在实际使用时只需要按照如下方式引入即可。
 ```xml
