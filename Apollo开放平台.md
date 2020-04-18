@@ -308,7 +308,12 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
 * **Method** ： PUT
-* **Request Params** ：无
+* **Request Params** ：
+
+参数名 | 必选 | 类型 | 说明
+--- | --- | --- | ---
+createIfNotExists | false | Boolean | 当配置不存在时自动创建
+
 * **请求内容(Request Body, JSON格式)** ： 
 
 参数名 | 必选 | 类型 | 说明
@@ -317,6 +322,7 @@ key | true | String | 配置的key，需和url中的key值一致。非properties
 value |	true | String | 配置的value，长度不能超过20000个字符，非properties格式，value为文件全部内容
 comment	| false | String | 配置的备注,长度不能超过1024个字符
 dataChangeLastModifiedBy | true | String | item的修改人，格式为域账号，也就是sso系统的User ID
+dataChangeCreatedBy | false | String | 当createIfNotExists为true时必选。item的创建人，格式为域账号，也就是sso系统的User ID
 
 * **Request body sample** :
 ```json
