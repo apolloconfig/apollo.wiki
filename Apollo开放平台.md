@@ -312,7 +312,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 
 参数名 | 必选 | 类型 | 说明
 --- | --- | --- | ---
-createIfNotExists | false | Boolean | 当配置不存在时自动创建
+createIfNotExists | false | Boolean | 当配置不存在时是否自动创建
 
 * **请求内容(Request Body, JSON格式)** ： 
 
