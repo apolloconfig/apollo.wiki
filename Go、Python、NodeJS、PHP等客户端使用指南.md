@@ -13,6 +13,11 @@
 
 > 非常感谢网友@shima-park提供Go Apollo客户端的支持
 
+### Apollo Go 客户端 4
+项目地址：[go-microservices/php_conf_agent](https://github.com/go-microservices/php_conf_agent)
+
+> 非常感谢网友@GanymedeNil提供Go Apollo客户端的支持
+
 ### Apollo Python 客户端 1
 项目地址：[pyapollo](https://github.com/filamoon/pyapollo)
 
