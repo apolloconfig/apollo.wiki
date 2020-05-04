@@ -24,6 +24,11 @@
 
 > 非常感谢网友@hyperjiang提供Go Apollo客户端的支持
 
+### Apollo Go 客户端 6
+项目地址：[tagconfig/tagconfig](https://github.com/tagconfig/tagconfig)
+
+> 非常感谢网友@n0trace提供Go Apollo客户端的支持
+
 ## 2. Python
 
 ### Apollo Python 客户端 1
