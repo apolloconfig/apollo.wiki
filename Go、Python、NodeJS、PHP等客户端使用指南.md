@@ -30,7 +30,7 @@
 > 非常感谢网友@n0trace提供Go Apollo客户端的支持
 
 ### Apollo Go 客户端 7
-项目地址：[go-chassis/go-archaius](https://github.com/go-chassis/go-archaius/blob/master/examples/apollo/README.md)
+项目地址：[go-chassis/go-archaius](https://github.com/go-chassis/go-archaius/tree/master/examples/apollo)
 
 > 非常感谢网友@tianxiaoliang 和 @Shonminh提供Go Apollo客户端的支持
 
