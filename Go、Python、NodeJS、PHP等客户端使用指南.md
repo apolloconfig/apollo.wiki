@@ -63,6 +63,11 @@
 
 > 非常感谢网友@shinux提供NodeJS Apollo客户端的支持
 
+### Apollo NodeJS 客户端 4
+项目地址：[ctrip-apollo-client](https://github.com/lvgithub/ctrip-apollo-client)
+
+> 非常感谢网友@lvgithub提供NodeJS Apollo客户端的支持
+
 ## 4. PHP
 
 ### Apollo PHP 客户端
