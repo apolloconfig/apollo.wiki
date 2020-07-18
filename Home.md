@@ -382,6 +382,11 @@ The project is licensed under the [Apache 2 license](https://github.com/ctripcor
 ![惠农网](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/cnhnb.png) 
 ![成都道壳](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/daoklab.jpg) 
 ![澳优乳业](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/ausnutria.jpg) 
+![河南有态度信息科技有限公司](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/deiyoudian.png) 
+![智阳第一人力](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/ezhiyang.png) 
+![上海保险交易所](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/shie.png) 
+![万顺叫车](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/wsecar.png) 
+![收钱吧](https://raw.githubusercontent.com/ctripcorp/apollo-community/master/images/known-users/shouqinba.jpg) 
 
 # Awards
 
