@@ -106,6 +106,7 @@ namespaceName | 所管理的Namespace的名称，如果是非properties格式，
 * **URL** : http://{portal_address}/openapi/v1/apps
 * **Method** : GET
 * **Request Params** : 
+
 参数名 | 必选 | 类型 | 说明
 --- | --- | --- | ---
 appIds | false | String | appId列表，以逗号分隔，如果为空则返回所有App信息
@@ -145,7 +146,6 @@ appIds | false | String | appId列表，以逗号分隔，如果为空则返回�
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}
 * **Method** ： GET
 * **Request Params** ：无
-
 * **返回值Sample**：
 
 ``` json
