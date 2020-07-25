@@ -101,7 +101,92 @@ namespaceName | 所管理的Namespace的名称，如果是非properties格式，
 ]
 ```
 
-##### 3.2.2  获取集群下所有Namespace信息接口
+##### 3.2.2 获取App信息
+
+* **URL** : http://{portal_address}/openapi/v1/apps
+* **Method** : GET
+* **Request Params** : 
+参数名 | 必选 | 类型 | 说明
+--- | --- | --- | ---
+appIds | false | String | appId列表，以逗号分隔，如果为空则返回所有App信息
+* **返回值Sample**：
+
+``` json
+[
+    {
+        "name":"first_app",
+        "appId":"100003171",
+        "orgId":"development",
+        "orgName":"研发部",
+        "ownerName":"apollo",
+        "ownerEmail":"test@test.com",
+        "dataChangeCreatedBy":"apollo",
+        "dataChangeLastModifiedBy":"apollo",
+        "dataChangeCreatedTime":"2019-05-08T09:13:31.000+0800",
+        "dataChangeLastModifiedTime":"2019-05-08T09:13:31.000+0800"
+    },
+    {
+        "name":"apollo-demo",
+        "appId":"100004458",
+        "orgId":"development",
+        "orgName":"产品研发部",
+        "ownerName":"apollo",
+        "ownerEmail":"apollo@cmcm.com",
+        "dataChangeCreatedBy":"apollo",
+        "dataChangeLastModifiedBy":"apollo",
+        "dataChangeCreatedTime":"2018-12-23T12:35:16.000+0800",
+        "dataChangeLastModifiedTime":"2019-04-08T13:58:36.000+0800"
+    }
+]
+```
+
+##### 3.2.3 获取集群接口 
+
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}
+* **Method** ： GET
+* **Request Params** ：无
+
+* **返回值Sample**：
+
+``` json
+{
+    "name":"default",
+    "appId":"100004458",
+    "dataChangeCreatedBy":"apollo",
+    "dataChangeLastModifiedBy":"apollo",
+    "dataChangeCreatedTime":"2018-12-23T12:35:16.000+0800",
+    "dataChangeLastModifiedTime":"2018-12-23T12:35:16.000+0800"
+}
+```
+
+#### 3.2.4 创建集群接口
+可以通过此接口创建集群，调用此接口需要授予第三方APP对目标APP的管理权限。
+
+* **URL** ：  http://{portal_address}/openapi/v1/apps/{appId}/clusters
+* **Method** ： POST
+* **Request Params** ：无
+* **请求内容(Request Body, JSON格式)** ： 
+
+参数名 | 必选 | 类型 | 说明
+---- | --- | --- | ---
+name | true | String | Cluster的名字
+appId |	true | String | Cluster所属的AppId
+dataChangeCreatedBy | true | String | namespace的创建人，格式为域账号，也就是sso系统的User ID
+
+* **返回值 Sample** ： 
+
+``` json
+ {
+    "name":"someClusterName",
+    "appId":"100004458",
+    "dataChangeCreatedBy":"apollo",
+    "dataChangeLastModifiedBy":"apollo",
+    "dataChangeCreatedTime":"2018-12-23T12:35:16.000+0800",
+    "dataChangeLastModifiedTime":"2018-12-23T12:35:16.000+0800"
+}
+```
+
+##### 3.2.5 获取集群下所有Namespace信息接口
 
 * **URL** :  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces
 * **Method**: GET
@@ -168,7 +253,7 @@ namespaceName | 所管理的Namespace的名称，如果是非properties格式，
 ]
 ```
 
-##### 3.2.3 获取某个Namespace信息接口
+##### 3.2.6 获取某个Namespace信息接口
 
 * **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}
 * **Method** ： GET
@@ -199,10 +284,10 @@ namespaceName | 所管理的Namespace的名称，如果是非properties格式，
     "dataChangeLastModifiedTime": "2016-07-20T14:05:58.000+0800"
   }
 ```
-#### 3.2.4 创建Namespace
-可以通过此接口创建Namespace，调用此接口需要授予第三方APP，APP级别的权限。
+#### 3.2.7 创建Namespace
+可以通过此接口创建Namespace，调用此接口需要授予第三方APP对目标APP的管理权限。
 
-* **URL** ：  http://{portal_address} /openapi/v1/apps/{appId}/appnamespaces
+* **URL** ：  http://{portal_address}/openapi/v1/apps/{appId}/appnamespaces
 * **Method** ： POST
 * **Request Params** ：无
 * **请求内容(Request Body, JSON格式)** ： 
@@ -237,7 +322,7 @@ dataChangeCreatedBy | true | String | namespace的创建人，格式为域账号
 
 > 如果不是properties文件 name = ${appId所属的部门}.${传入的name值}.${format}，例如调用接口传入的name=xy-z, format=json，应用的部门为框架（FX）,那么name=FX.xy-z.json
 
-##### 3.2.5 获取某个Namespace当前编辑人接口 
+##### 3.2.8 获取某个Namespace当前编辑人接口 
 Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人编辑配置，且该次发布的人不能是该次发布的编辑人。
 也就是说如果一个用户A修改了某个namespace的配置，那么在这个namespace发布前，只能由A修改，其它用户无法修改。同时，该用户A无法发布自己修改的配置，必须找另一个有发布权限的人操作。
 这个接口就是用来获取当前namespace是否有人锁定的接口。在非生产环境（FAT、UAT），该接口始终返回没有人锁定。
@@ -264,7 +349,26 @@ Apollo在生产环境（PRO）有限制规则：每次发布只能有一个人�
 }
 ```
 
-##### 3.2.6 新增配置接口 
+##### 3.2.9 读取配置接口 
+
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
+* **Method** ： GET
+* **Request Params** ：无
+* **返回值Sample** ：
+
+``` json
+  {
+    "key": "timeout",
+    "value": "3000",
+    "comment": "超时时间",
+    "dataChangeCreatedBy": "zhanglea",
+    "dataChangeLastModifiedBy": "zhanglea",
+    "dataChangeCreatedTime": "2016-08-11T12:06:41.818+0800",
+    "dataChangeLastModifiedTime": "2016-08-11T12:06:41.818+0800"
+}
+```
+
+##### 3.2.10 新增配置接口 
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items
 * **Method** ： POST
@@ -304,7 +408,7 @@ dataChangeCreatedBy | true | String | item的创建人，格式为域账号，�
 }
 ```
 
-##### 3.2.7 修改配置接口
+##### 3.2.11 修改配置接口
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}
 * **Method** ： PUT
@@ -337,7 +441,7 @@ dataChangeCreatedBy | false | String | 当createIfNotExists为true时必选。it
 * **返回值** ：无
 
 
-##### 3.2.8 删除配置接口
+##### 3.2.12 删除配置接口
 
 * **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/items/{key}?operator={operator}
 * **Method** ： DELETE
@@ -350,7 +454,7 @@ operator | true | String | 删除配置的操作者，域账号
 
 * **返回值** ： 无
 
-##### 3.2.9 发布配置接口
+##### 3.2.11 发布配置接口
 
 * **URL** ： http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases
 * **Method** ： POST
@@ -392,7 +496,7 @@ releasedBy | true | String | 发布人，域账号，注意：如果`ApolloConfi
 }
 ```
 
-##### 3.2.10 获取某个Namespace当前生效的已发布配置接口 
+##### 3.2.12 获取某个Namespace当前生效的已发布配置接口 
 
 * **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters/{clusterName}/namespaces/{namespaceName}/releases/latest
 * **Method** ： GET
@@ -415,6 +519,19 @@ releasedBy | true | String | 发布人，域账号，注意：如果`ApolloConfi
     "dataChangeLastModifiedTime": "2016-08-11T14:03:46.235+0800"
 }
 ```
+
+##### 3.2.13 回滚已发布配置接口 
+
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/releases/{releaseId}/rollback
+* **Method** ： PUT
+* **Request Params** ：
+
+参数名 | 必选 | 类型 | 说明
+--- | --- | --- | ---
+operator | true | String | 删除配置的操作者，域账号
+
+* **返回值** ： 无
+
 ### 四、错误码说明
 
 正常情况下，接口返回的Http状态码是200，下面列举了Apollo会返回的非200错误码说明。
