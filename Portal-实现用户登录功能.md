@@ -37,6 +37,8 @@ Apollo是配置管理系统，会提供权限管理（Authorization），理论�
 
 从1.2.0版本开始，Apollo支持了ldap协议的登录，按照如下方式配置即可。
 
+> 如果采用helm chart部署方式，建议通过配置方式实现，不用修改镜像，可以参考[启用 LDAP 支持](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97#241449-%E5%90%AF%E7%94%A8-ldap-%E6%94%AF%E6%8C%81)
+
 ### 1. OpenLDAP接入方式
 
 #### 1.1 配置`application-ldap.yml`
