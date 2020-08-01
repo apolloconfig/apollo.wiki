@@ -300,6 +300,8 @@ Apollo客户端和服务端目前支持[CAT](https://github.com/dianping/cat)自
 
 如果不使用CAT的话，也不用担心，只要不引入cat-client，Apollo是不会启用CAT打点的。
 
+Apollo也提供了Tracer相关的SPI，可以方便地对接自己公司的监控系统。
+
 更多信息，可以参考[v0.4.0 Release Note](https://github.com/ctripcorp/apollo/releases/tag/v0.4.0)
 
 ### 5.1.2 SkyWalking
