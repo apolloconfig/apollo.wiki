@@ -141,6 +141,7 @@ MetaServerProvider的实现可以参考[LegacyMetaServerProvider](https://github
 一般情况下都建议使用Apollo的Meta Server机制来实现Config Service的服务发现，从而可以实现Config Service的高可用。不过apollo-client也支持跳过Meta Server服务发现，主要用于以下场景：
 
 1. Config Service部署在公有云上，注册到Meta Server的是内网地址，本地开发环境无法直接连接
+    * 如果通过公网 SLB 对外暴露 Config Service的话，记得要设置 IP 白名单，避免数据泄露
 2. Config Service部署在docker环境中，注册到Meta Server的是docker内网地址，本地开发环境无法直接连接
 3. Config Service部署在kubernetes中，希望使用kubernetes自带的服务发现能力（Service）
 
