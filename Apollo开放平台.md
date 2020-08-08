@@ -162,7 +162,7 @@ appIds | false | String | appId列表，以逗号分隔，如果为空则返回�
 #### 3.2.4 创建集群接口
 可以通过此接口创建集群，调用此接口需要授予第三方APP对目标APP的管理权限。
 
-* **URL** ：  http://{portal_address}/openapi/v1/apps/{appId}/clusters
+* **URL** ：  http://{portal_address}/openapi/v1/envs/{env}/apps/{appId}/clusters
 * **Method** ： POST
 * **Request Params** ：无
 * **请求内容(Request Body, JSON格式)** ： 
