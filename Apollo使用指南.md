@@ -473,4 +473,4 @@ Apollo 支持细粒度的权限控制，请务必根据实际情况做好权限�
 
 1. `apollo-configservice`和`apollo-adminservice`是基于内网可信网络设计的，所以出于安全考虑，禁止`apollo-configservice`和`apollo-adminservice`直接暴露在公网
 2. 对敏感配置可以考虑开启[访问秘钥](#62-%E9%85%8D%E7%BD%AE%E8%AE%BF%E9%97%AE%E7%A7%98%E9%92%A5)，从而只有经过身份验证的客户端才能访问敏感配置
-
+3. 1.7.1及以上版本可以考虑为`apollo-adminservice`开启[访问控制](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97#6-admin-serviceaccesscontrolenabled---%E9%85%8D%E7%BD%AEapollo-adminservice%E6%98%AF%E5%90%A6%E5%BC%80%E5%90%AF%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6)，从而只有合法的`apollo-portal`才能访问对应接口，增强安全性
