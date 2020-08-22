@@ -68,6 +68,11 @@
 
 > 非常感谢网友@lvgithub提供NodeJS Apollo客户端的支持
 
+### Apollo NodeJS 客户端 5
+项目地址：[apollo-node](https://github.com/lengyuxuan/apollo-node)
+
+> 非常感谢网友@lengyuxuan提供NodeJS Apollo客户端的支持
+
 ## 4. PHP
 
 ### Apollo PHP 客户端
