@@ -34,6 +34,11 @@
 
 > 非常感谢网友@tianxiaoliang 和 @Shonminh提供Go Apollo客户端的支持
 
+### Apollo Go 客户端 8
+项目地址：[xhrg-product/apollo-client-golang](https://github.com/xhrg-product/apollo-client-golang)
+
+> 非常感谢网友@xhrg提供Go Apollo客户端的支持
+
 ## 2. Python
 
 ### Apollo Python 客户端 1
@@ -45,6 +50,11 @@
 项目地址：[BruceWW-pyapollo](https://github.com/BruceWW/pyapollo)
 
 > 非常感谢网友@BruceWW提供Python Apollo客户端的支持
+
+### Apollo Python 客户端 3
+项目地址：[xhrg-product/apollo-client-python](https://github.com/xhrg-product/apollo-client-python)
+
+> 非常感谢网友@xhrg提供Python Apollo客户端的支持
 
 ## 3. NodeJS
 
