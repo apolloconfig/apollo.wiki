@@ -302,11 +302,11 @@ Apollo支持配置按照集群划分，也就是说对于一个appId和一个环
 3. 通过`app.properties`配置文件
     * 可以在`classpath:/META-INF/app.properties`指定`apollo.property.order.enable=true`
 
-#### 1.2.4.4 配置访问秘钥
+#### 1.2.4.4 配置访问密钥
 
 > 适用于1.6.0及以上版本
 
-Apollo从1.6.0版本开始增加访问秘钥机制，从而只有经过身份验证的客户端才能访问敏感配置。如果应用开启了访问秘钥，客户端需要配置秘钥，否则无法获取配置。
+Apollo从1.6.0版本开始增加访问密钥机制，从而只有经过身份验证的客户端才能访问敏感配置。如果应用开启了访问密钥，客户端需要配置密钥，否则无法获取配置。
 
 配置方式按照优先级从高到低分别为：
 1. 通过Java System Property `apollo.accesskey.secret`
