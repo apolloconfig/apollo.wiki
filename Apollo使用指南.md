@@ -432,17 +432,17 @@ Apollo目前提供Java客户端，具体信息请点击[Java客户端使用文�
 
 ![configView.memberOnly.envs](https://user-images.githubusercontent.com/837658/46456519-c155e100-c7e1-11e8-969b-8f332379fa29.png)
 
-## 6.2 配置访问秘钥
+## 6.2 配置访问密钥
 
-Apollo从1.6.0版本开始增加访问秘钥机制，从而只有经过身份验证的客户端才能访问敏感配置。如果应用开启了访问秘钥，客户端需要配置秘钥，否则无法获取配置。
+Apollo从1.6.0版本开始增加访问密钥机制，从而只有经过身份验证的客户端才能访问敏感配置。如果应用开启了访问密钥，客户端需要配置密钥，否则无法获取配置。
 
 1. 项目管理员打开管理密钥页面
-![管理密钥入口](https://user-images.githubusercontent.com/8198862/70444086-4a4a6580-1ad4-11ea-8bbf-dadee9fdb662.png)
+![管理密钥入口](https://user-images.githubusercontent.com/837658/94990081-f4d3cd80-05ab-11eb-9470-fed5ec6de92e.png)
 
-2. 为项目的每个环境生成访问秘钥，注意默认是禁用的，建议在客户端都配置完成后再开启
-![秘钥配置页面](https://user-images.githubusercontent.com/8198862/70444291-9e554a00-1ad4-11ea-905e-98bc229d1c89.png)
+2. 为项目的每个环境生成访问密钥，注意默认是禁用的，建议在客户端都配置完成后再开启
+![密钥配置页面](https://user-images.githubusercontent.com/837658/94990150-788dba00-05ac-11eb-9a12-727fdb872e42.png)
 
-3. 客户端侧[配置访问秘钥](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#1244-%E9%85%8D%E7%BD%AE%E8%AE%BF%E9%97%AE%E7%A7%98%E9%92%A5)
+3. 客户端侧[配置访问密钥](https://github.com/ctripcorp/apollo/wiki/Java%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97#1244-%E9%85%8D%E7%BD%AE%E8%AE%BF%E9%97%AE%E5%AF%86%E9%92%A5)
 
 # 七、最佳实践
 
