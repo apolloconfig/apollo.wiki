@@ -83,6 +83,11 @@
 
 > 非常感谢网友@lengyuxuan提供NodeJS Apollo客户端的支持
 
+### Apollo NodeJS 客户端 6
+项目地址：[egg-apollo-client](https://github.com/xuezier/egg-apollo-client)
+
+> 非常感谢网友@xuezier提供NodeJS Apollo客户端的支持
+
 ## 4. PHP
 
 ### Apollo PHP 客户端
