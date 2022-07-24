@@ -1,23 +1,23 @@
 ## 1. Apollo是什么？
 Apollo（阿波罗）是携程框架部门研发的配置管理平台，能够集中化管理应用不同环境、不同集群的配置，配置修改后能够实时推送到应用端，并且具备规范的权限、流程治理等特性。
 
-更多介绍，可以参考[Apollo配置中心介绍](https://ctripcorp.github.io/apollo/#/zh/design/apollo-introduction)
+更多介绍，可以参考[Apollo配置中心介绍](https://www.apolloconfig.com/#/zh/design/apollo-introduction)
 
 ## 2. Cluster是什么？
 一个应用下不同实例的分组，比如典型的可以按照数据中心分，把A机房的应用实例分为一个集群，把B机房的应用实例分为另一个集群。
 
 ## 3. Namespace是什么？
 一个应用下不同配置的分组。
-请参考[Apollo核心概念之“Namespace”](https://ctripcorp.github.io/apollo/#/zh/design/apollo-core-concept-namespace)
+请参考[Apollo核心概念之“Namespace”](https://www.apolloconfig.com/#/zh/design/apollo-core-concept-namespace)
 
 ## 4. 我想要接入Apollo，该如何操作？
-请参考[Apollo使用指南](https://ctripcorp.github.io/apollo/#/zh/usage/apollo-user-guide)
+请参考[Apollo使用指南](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide)
 
 ## 5. 我的应用需要不同机房的配置不一样，Apollo是否能支持？
-Apollo是支持的。请参考[Apollo使用指南](https://ctripcorp.github.io/apollo/#/zh/usage/apollo-user-guide)中的`三、集群独立配置说明`
+Apollo是支持的。请参考[Apollo使用指南](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide)中的`三、集群独立配置说明`
 
 ## 6. 我有多个应用需要使用同一份配置，Apollo是否能支持？
-Apollo是支持的。请参考[Apollo使用指南](https://ctripcorp.github.io/apollo/#/zh/usage/apollo-user-guide)中的`四、多个AppId使用同一份配置`
+Apollo是支持的。请参考[Apollo使用指南](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide)中的`四、多个AppId使用同一份配置`
 
 ## 7. Apollo是否支持查看权限控制或者配置加密？
 从1.1.0版本开始，apollo-portal增加了查看权限的支持，可以支持配置某个环境只允许项目成员查看私有Namespace的配置。
