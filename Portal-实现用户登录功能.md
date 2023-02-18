@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Portal实现用户登录功能](https://www.apolloconfig.com/#/zh/development/portal-how-to-implement-user-login-function) 获取最新文档。
+
+---
+
 * [实现方式一：使用Apollo提供的Spring Security简单认证](#%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%E4%B8%80%E4%BD%BF%E7%94%A8apollo%E6%8F%90%E4%BE%9B%E7%9A%84spring-security%E7%AE%80%E5%8D%95%E8%AE%A4%E8%AF%81)
 * [实现方式二： 接入LDAP](#%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F%E4%BA%8C-%E6%8E%A5%E5%85%A5ldap)
   * [OpenLDAP接入方式](#1-openldap%E6%8E%A5%E5%85%A5%E6%96%B9%E5%BC%8F)
