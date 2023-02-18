@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Apollo配置中心设计](https://www.apolloconfig.com/#/zh/design/apollo-design) 获取最新文档。
+
+---
+
 * [一、总体设计](#%E4%B8%80%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1)
     * [1.1 基础模型](#11-%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B)
     * [1.2 架构模块](#12-%E6%9E%B6%E6%9E%84%E6%A8%A1%E5%9D%97)
