@@ -1,6 +1,6 @@
 # 〇、重要提示！
 
-以下文档已不再维护，请转至 [Apollo核心概念之“Namespace”](https://www.apolloconfig.com/#/zh/design/apollo-core-concept-namespace) 获取最新文档。
+以下文档已不再维护，请转至 [Apollo配置中心介绍](https://www.apolloconfig.com/#/zh/design/apollo-introduction) 获取最新文档。
 
 ---
 
