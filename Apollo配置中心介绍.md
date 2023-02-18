@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Apollo核心概念之“Namespace”](https://www.apolloconfig.com/#/zh/design/apollo-core-concept-namespace) 获取最新文档。
+
+---
+
 * [1、What is Apollo](#1what-is-apollo)
 * [2、Why Apollo](#2why-apollo)
 * [3、Apollo at a glance](#3apollo-at-a-glance)
