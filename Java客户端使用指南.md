@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Java客户端使用指南](https://www.apolloconfig.com/#/zh/usage/java-sdk-user-guide) 获取最新文档。
+
+---
+
 * [一、准备工作](#%E4%B8%80%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
 * [二、Maven Dependency](#%E4%BA%8Cmaven-dependency)
 * [三、客户端用法](#%E4%B8%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%94%A8%E6%B3%95)
