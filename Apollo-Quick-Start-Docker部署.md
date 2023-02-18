@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Docker方式部署Quick Start](https://www.apolloconfig.com/#/zh/deployment/quick-start-docker) 获取最新文档。
+
+---
+
 如果您对Docker非常熟悉，可以使用Docker的方式快速部署Apollo，从而快速的了解Apollo。如果您对Docker并不是很了解，请参考[常规方式部署Quick Start](https://github.com/ctripcorp/apollo/wiki/Quick-Start)。
 
 另外需要说明的是，不管是Docker方式部署Quick Start还是常规方式部署的，Quick Start只是用来快速入门、了解Apollo。如果部署Apollo在公司中使用，请参考[分布式部署指南](https://github.com/ctripcorp/apollo/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)。
