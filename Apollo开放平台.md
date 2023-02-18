@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Apollo开放平台接入指南](https://www.apolloconfig.com/#/zh/usage/apollo-open-api-platform) 获取最新文档。
+
+---
+
 ### 一、 什么是开放平台？
 
 Apollo提供了一套的Http REST接口，使第三方应用能够自己管理配置。虽然Apollo系统本身提供了Portal来管理配置，但是在有些情景下，应用需要通过程序去管理配置。
