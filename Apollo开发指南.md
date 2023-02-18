@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Apollo开发指南](https://www.apolloconfig.com/#/zh/development/apollo-development-guide) 获取最新文档。
+
+---
+
 * [一、准备工作](#%E4%B8%80%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
 * [二、本地启动](#%E4%BA%8C%E6%9C%AC%E5%9C%B0%E5%90%AF%E5%8A%A8)
     * [2.1 Apollo Config Service和Apollo Admin Service](#21-apollo-config-service%E5%92%8Capollo-admin-service)
