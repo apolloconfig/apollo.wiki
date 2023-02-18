@@ -1,3 +1,9 @@
+# 〇、重要提示！
+
+以下文档已不再维护，请转至 [Go、Python、NodeJS、PHP等客户端使用指南](https://www.apolloconfig.com/#/zh/usage/third-party-sdks-user-guide) 获取最新文档。
+
+---
+
 ## 1. Go
 ### Apollo Go 客户端 1
 项目地址：[zouyx/agollo](https://github.com/zouyx/agollo)
