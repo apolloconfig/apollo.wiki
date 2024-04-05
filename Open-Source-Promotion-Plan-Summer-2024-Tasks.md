@@ -10,4 +10,4 @@ Apollo 社区作为开源力量的一份子，积极响应并报名参加，希�
 |-------|-------------|------------|--------|--------|------|---------|
 | 待补充 | 待补充 | 待定 |[贺张俭](https://github.com/shoothzj) shoothzj@gmail.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |
 | 待补充 | 待补充 | 待定 |[陈凯玲](https://github.com/klboke) 632104866@qq.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |
-| 待补充 | 待补充 | 待定 |[王小权](https://github.com/Anilople) wang-xiao-quan@foxmail.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |
+| 待补充 | 待补充 | 待定 |[王小权](https://github.com/Anilople) anilopj7@gmail.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |
