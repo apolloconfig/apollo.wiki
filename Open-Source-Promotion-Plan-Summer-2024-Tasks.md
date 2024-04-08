@@ -8,6 +8,6 @@ Apollo 社区作为开源力量的一份子，积极响应并报名参加，希�
 
 | 项目题目 | 项目描述 | 难度（基础/进阶） | 导师 | 项目产出要求 | 项目技术要求 | 项目成果仓库 | 报名学生 |
 |-------|-------------|------------|--------|--------|------|---------|---------|
-| 待补充 | 待补充 | 待定 |[贺张俭](https://github.com/shoothzj) shoothzj@gmail.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |         |
+| 为Apollo的客户端缓存支持Kubernetes ConfigMap | Apollo配置中心是一个分布式配置中心，广泛应用于各种微服务架构中。本项目旨在扩展Apollo客户端的缓存机制，使其支持Kubernetes的ConfigMap，从而提升在Kubernetes集群环境下的配置管理可靠性和灵活性。 | 待定 |[贺张俭](https://github.com/shoothzj) shoothzj@gmail.com | 设计文档、功能代码和测试代码、使用文档 | 熟悉 Java 开发语言、熟悉 Spring Boot、熟悉或愿意了解Kubernetes |         |         |
 | 待补充 | 待补充 | 待定 |[陈凯玲](https://github.com/klboke) 632104866@qq.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |         |
 | 待补充 | 待补充 | 待定 |[王小权](https://github.com/Anilople) anilopj7@gmail.com | 设计文档、功能代码和测试代码、使用文档 | 待补充 |         |         |
