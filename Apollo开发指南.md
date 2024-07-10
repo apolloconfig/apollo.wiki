@@ -1,6 +1,6 @@
 # 〇、重要提示！
 
-以下文档已不再维护，请转至 [Apollo开发指南](https://www.apolloconfig.com/#/zh/development/apollo-development-guide) 获取最新文档。
+以下文档已不再维护，请转至 [Apollo开发指南](https://www.apolloconfig.com/#/zh/contribution/apollo-development-guide) 获取最新文档。
 
 ---
 
