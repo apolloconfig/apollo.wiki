@@ -1,6 +1,6 @@
 # 〇、重要提示！
 
-以下文档已不再维护，请转至 [Apollo开放平台接入指南](https://www.apolloconfig.com/#/zh/usage/apollo-open-api-platform) 获取最新文档。
+以下文档已不再维护，请转至 [Apollo开放平台接入指南](https://www.apolloconfig.com/#/zh/portal/apollo-open-api-platform) 获取最新文档。
 
 ---
 
