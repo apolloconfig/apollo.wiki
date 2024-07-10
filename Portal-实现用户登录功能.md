@@ -1,6 +1,6 @@
 # 〇、重要提示！
 
-以下文档已不再维护，请转至 [Portal实现用户登录功能](https://www.apolloconfig.com/#/zh/development/portal-how-to-implement-user-login-function) 获取最新文档。
+以下文档已不再维护，请转至 [Portal实现用户登录功能](https://www.apolloconfig.com/#/zh/extension/portal-how-to-implement-user-login-function) 获取最新文档。
 
 ---
 
