@@ -1,6 +1,6 @@
 # 〇、重要提示！
 
-以下文档已不再维护，请转至 [Apollo使用指南](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide) 获取最新文档。
+以下文档已不再维护，请转至 [Apollo使用指南](https://www.apolloconfig.com/#/zh/portal/apollo-user-guide) 获取最新文档。
 
 ---
 
