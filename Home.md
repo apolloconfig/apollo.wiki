@@ -1,6 +1,6 @@
 <img src="https://cdn.jsdelivr.net/gh/apolloconfig/apollo@master/doc/images/logo/logo-simple.png" alt="apollo-logo" width="40%">
 
-English | [中文](https://www.apolloconfig.com/#/zh/README)
+English | [中文](https://www.apolloconfig.com/#/en/README)
 
 # Apollo - A reliable configuration management system
 
@@ -18,7 +18,7 @@ The Java SDK does not rely on any framework and can run in all Java runtime envi
 
 The .Net SDK does not rely on any framework and can run in all .Net runtime environments.
 
-For more details of the product introduction, please refer [Introduction to Apollo Configuration Center](https://www.apolloconfig.com/#/zh/design/apollo-introduction).
+For more details of the product introduction, please refer [Introduction to Apollo Configuration Center](https://www.apolloconfig.com/#/en/design/apollo-introduction).
 
 For local demo purpose, please refer [Quick Start](https://www.apolloconfig.com/#/zh/deployment/quick-start).
 
@@ -71,38 +71,38 @@ Demo Environment:
   * Apollo also provides a packaging script, which can generate all required installation packages with just one click, and supports customization of runtime parameters
 
 # Usage
-  1. [Apollo User Guide](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide)
-  2. [Java SDK User Guide](https://www.apolloconfig.com/#/zh/usage/java-sdk-user-guide)
-  3. [.Net SDK user Guide](https://www.apolloconfig.com/#/zh/usage/dotnet-sdk-user-guide)
-  4. [Third Party SDK User Guide](https://www.apolloconfig.com/#/zh/usage/third-party-sdks-user-guide)
-  5. [Other Language Client User Guide](https://www.apolloconfig.com/#/zh/usage/other-language-client-user-guide)
-  6. [Apollo Open APIs](https://www.apolloconfig.com/#/zh/usage/apollo-open-api-platform)
+  1. [Apollo User Guide](https://www.apolloconfig.com/#/en/portal/apollo-user-guide)
+  2. [Java SDK User Guide](https://www.apolloconfig.com/#/en/client/java-sdk-user-guide)
+  3. [.Net SDK user Guide](https://www.apolloconfig.com/#/en/client/dotnet-sdk-user-guide)
+  4. [Third Party SDK User Guide](https://www.apolloconfig.com/#/en/client/golang-sdks-user-guide)
+  5. [Other Language Client User Guide](https://www.apolloconfig.com/#/en/client/other-language-client-user-guide)
+  6. [Apollo Open APIs](https://www.apolloconfig.com/#/en/portal/apollo-open-api-platform)
   7. [Apollo Use Cases](https://github.com/apolloconfig/apollo-use-cases)
-  8. [Apollo User Practices](https://www.apolloconfig.com/#/zh/usage/apollo-user-practices)
-  9. [Apollo Security Best Practices](https://www.apolloconfig.com/#/zh/usage/apollo-user-guide?id=_71-%e5%ae%89%e5%85%a8%e7%9b%b8%e5%85%b3)
+  8. [Apollo User Practices](https://www.apolloconfig.com/#/en/portal/apollo-user-practices)
+  9. [Apollo Security Best Practices](https://www.apolloconfig.com/#/en/portal/apollo-user-guide?id=_71-security-related)
 
 # Design
-  * [Apollo Design](https://www.apolloconfig.com/#/zh/design/apollo-design)
-  * [Apollo Core Concept - Namespace](https://www.apolloconfig.com/#/zh/design/apollo-core-concept-namespace)
+  * [Apollo Design](https://www.apolloconfig.com/#/en/design/apollo-design)
+  * [Apollo Core Concept - Namespace](https://www.apolloconfig.com/#/en/design/apollo-core-concept-namespace)
   * [Apollo Architecture Analysis](https://mp.weixin.qq.com/s/-hUaQPzfsl9Lm3IqQW3VDQ)
   * [Apollo Source Code Explanation](http://www.iocoder.cn/categories/Apollo/)
 
 # Development
-  * [Apollo Development Guide](https://www.apolloconfig.com/#/zh/development/apollo-development-guide)
+  * [Apollo Development Guide](https://www.apolloconfig.com/#/en/contribution/apollo-development-guide)
   * Code Styles
     * [Eclipse Code Style](https://github.com/apolloconfig/apollo/blob/master/apollo-buildtools/style/eclipse-java-google-style.xml)
     * [Intellij Code Style](https://github.com/apolloconfig/apollo/blob/master/apollo-buildtools/style/intellij-java-google-style.xml)
 
 # Deployment
-  * [Quick Start](https://www.apolloconfig.com/#/zh/deployment/quick-start)
-  * [Distributed Deployment Guide](https://www.apolloconfig.com/#/zh/deployment/distributed-deployment-guide)
+  * [Quick Start](https://www.apolloconfig.com/#/en/deployment/quick-start)
+  * [Distributed Deployment Guide](https://www.apolloconfig.com/#/en/deployment/distributed-deployment-guide)
 
 # Release Notes
   * [Releases](https://github.com/apolloconfig/apollo/releases)
 
 # FAQ
-  * [FAQ](https://www.apolloconfig.com/#/zh/faq/faq)
-  * [Common Issues in Deployment & Development Phase](https://www.apolloconfig.com/#/zh/faq/common-issues-in-deployment-and-development-phase)
+  * [FAQ](https://www.apolloconfig.com/#/en/faq/faq)
+  * [Common Issues in Deployment & Development Phase](https://www.apolloconfig.com/#/en/faq/common-issues-in-deployment-and-development-phase)
 
 # Presentation
   * [Design and Implementation Details of Apollo](http://www.itdks.com/dakalive/detail/3420)
