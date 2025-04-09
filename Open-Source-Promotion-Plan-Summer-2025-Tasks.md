@@ -10,4 +10,3 @@ Apollo 社区作为开源力量的一份子，积极响应并报名参加，希�
 |-------|-------------|------------|--------|--------|------|---------|---------|
 | XX | XX | XX |[魏知乐](https://github.com/spaceluke) spaceluke@qq.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
 | XX | XX | XX |[贺张俭](https://github.com/shoothzj) shoothzj@gmail.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
-| XX | XX | XX |[倪思勇](https://github.com/nisiyong) stephen.ni@outlook.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
