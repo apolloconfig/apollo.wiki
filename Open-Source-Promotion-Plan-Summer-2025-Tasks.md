@@ -9,4 +9,4 @@ Apollo 社区作为开源力量的一份子，积极响应并报名参加，希�
 | 项目题目 | 项目描述 | 难度（基础/进阶） | 导师 | 项目产出要求 | 项目技术要求 | 项目成果仓库 | 报名学生 |
 |-------|-------------|------------|--------|--------|------|---------|---------|
 | XX | XX | XX |[魏知乐](https://github.com/spaceluke) spaceluke@qq.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
-| ApolloConfig API First演进 | 随着ApolloConfig | XX |[贺张俭](https://github.com/hezhangjian) hezhangjian97@gmail.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
+| ApolloConfig API First演进 | 随着ApolloConfig项目的发展，原有的portal、openapi两套接口演进，导致很多功能都要重复开发，功能演进慢。对Apollo的API资源树进行梳理，将portal接口归一到openapi | XX |[贺张俭](https://github.com/hezhangjian) hezhangjian97@gmail.com | 设计文档、功能代码和测试代码、使用文档 | XX |  https://github.com/apolloconfig/apollo       |        |
